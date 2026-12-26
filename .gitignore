@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.state/
+.env*
+*.sqlite*
+.ruff_cache/
+.next/
+node_modules/
+out/
+.vercel/
+*.log
+.DS_Store

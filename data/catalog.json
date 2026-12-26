@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "asOf": "2026-12-26",
+  "review": "2027-01-09",
+  "scope": 10000,
+  "charter": "Begin with preventing premature deaths where comparable estimates exist. Treat housing stability as a separate goal. Prefer a transparent estimate to speculation. Keep money available when current need is unknown.",
+  "sources": {
+    "estimates": ["GiveWell · Top charities, 2022–24 grant estimates", "https://www.givewell.org/charities/top-charities"],
+    "vitamin": ["GiveWell · Vitamin A evidence and uncertainties", "https://www.givewell.org/charities/helen-keller-international"],
+    "seasonal": ["GiveWell · Seasonal malaria chemoprevention", "https://www.givewell.org/charities/malaria-consortium"],
+    "nets": ["GiveWell · Insecticide-treated net campaigns", "https://www.givewell.org/charities/amf"],
+    "chicago": ["All Chicago · Emergency Financial Assistance", "https://allchicago.org/how-we-are-ending-homelessness/emergency-financial-assistance/"]
+  },
+  "items": [
+    {
+      "id":"vitamin","name":"Helen Keller Intl","program":"Vitamin A supplementation","category":"Health","place":"Global health","tags":["Saving lives","Children","Nutrition"],"cost":3500,"sources":["estimates","vitamin"],
+      "case":"The program helps deliver vitamin A to children under five. GiveWell’s historical model puts this first on cost per death averted among the three health programs here.",
+      "risk":"Much of the evidence comes from older trials. Changes in childhood health and vitamin deficiency could reduce the benefit today.",
+      "question":"Which upcoming campaign would receive the next unrestricted dollar, and what part of it would otherwise go unfunded?"
+    },
+    {
+      "id":"seasonal","name":"Malaria Consortium","program":"Seasonal malaria prevention","category":"Health","place":"Global health","tags":["Saving lives","Children","Malaria","Preventive medicine"],"cost":4000,"sources":["estimates","seasonal"],
+      "case":"During peak transmission months, campaigns deliver preventive medicine to children. This is the closest alternative to vitamin A in the historical comparison.",
+      "risk":"Local malaria risk and the likelihood of other donors filling the gap can both change the additional benefit.",
+      "question":"How many children in the next season lack coverage after government and other donor commitments?"
+    },
+    {
+      "id":"nets","name":"Against Malaria Foundation","program":"Insecticide-treated nets","category":"Health","place":"Global health","tags":["Saving lives","Malaria","Bed nets"],"cost":5500,"sources":["estimates","nets"],
+      "case":"The foundation funds nets and partners handle distribution. The evidence for the intervention is strong. The modeled cost per death averted is higher here than for the other two health programs.",
+      "risk":"Net use, campaign costs and partner funding vary by location. Paying for one net does not guarantee it reaches a household.",
+      "question":"Is there a specific distribution where procurement is the bottleneck and delivery is already funded?"
+    },
+    {
+      "id":"chicago","name":"All Chicago","program":"Emergency financial assistance","category":"Housing","place":"Chicago, US","tags":["Housing stability","Eviction prevention","Chicago","United States"],"cost":null,"sources":["chicago"],
+      "case":"All Chicago describes flexible emergency support for households at risk of losing housing. Its 2026 approach focuses on neighborhoods with high eviction rates.",
+      "risk":"This is the provider’s account. We lack an independent estimate of how many evictions an extra dollar prevents and whether a gift can be directed to this program.",
+      "question":"Can a gift be restricted to flexible assistance, and how many additional households would remain housed six months later?"
+    }
+  ]
+}
