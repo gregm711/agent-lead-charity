@@ -1,3 +1,4 @@
+import { gradeFor } from "../app/grades.mjs";
 import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { describe, dollars } from "../app/usaid.mjs";
@@ -11,12 +12,13 @@ for (const [alias, file] of [
   if (!GlobalFonts.registerFromPath("node_modules/" + file + ".woff2", alias))
     throw Error(file);
 }
-const blue = "#294bd8",
+const navy = "#122458",
+  blue = "#294bd8",
   ink = "#171d30",
   paper = "#fafaf6",
   gray = "#555e74";
 for (const x of book.programs) {
-  const { grade, count, path } = card(x);
+  const { grade, count, path, band } = card(x);
   const c = createCanvas(1200, 630),
     g = c.getContext("2d");
   function label(text, left, y, size, max, color = ink, font = "600 DM") {
@@ -36,8 +38,9 @@ for (const x of book.programs) {
   }
   g.fillStyle = paper;
   g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = blue;
+  g.fillStyle = navy;
   g.fillRect(810, 0, 390, 630);
+  g.fillStyle = blue;
   for (let i = 0; i < 4; i++) {
     g.save();
     g.translate(83, 73);
@@ -83,19 +86,19 @@ for (const x of book.programs) {
   label(x.unit.replaceAll("₂", "2"), 61, 531, 28, 700);
   label(x.period, 61, 578, 22, 690, gray, "400 DM");
   g.textAlign = "center";
-  circle(1005, 231, 149, "#92acff");
-  circle(1005, 231, 143, blue);
+  circle(1005, 231, 149, "#465788");
+  circle(1005, 231, 143, navy);
   if (grade) {
     g.beginPath();
     g.arc(1005, 231, 146, -Math.PI / 2, ((count - 1) * Math.PI) / 2);
-    g.strokeStyle = "#bcffdf";
+    g.strokeStyle = band.color;
     g.lineWidth = 9;
     g.lineCap = "round";
     g.stroke();
   }
 
   label(grade ? "PROGRAM EVIDENCE" : "POOLED FUND", 1005, 58, 23, 330, paper);
-  label(grade || "—", 1005, 303, 200, 275, paper, "400 News");
+  label(grade || "—", 1005, 303, 200, 275, band?.color ?? paper, "400 News");
   label(
     grade ? count + " of 4 checks met" : "Assessed separately",
     1005,
@@ -105,11 +108,11 @@ for (const x of book.programs) {
     paper,
   );
   for (let i = 0; i < 4 && grade; i++) {
-    g.fillStyle = i < count ? "#c1f6de" : "#728bea";
+    g.fillStyle = i < count ? band.color : "#465788";
     g.fillRect(869 + i * 71, 459, 60, 12);
   }
   label(
-    grade ? "Evidence coverage for" : "No program grade for",
+    grade ? band.label + " evidence" : "No program grade for",
     1005,
     542,
     24,
@@ -118,7 +121,7 @@ for (const x of book.programs) {
     "400 DM",
   );
   label(
-    grade ? "this program only" : "a portfolio of grants",
+    grade ? "for this program" : "a portfolio of grants",
     1005,
     575,
     24,
@@ -137,7 +140,7 @@ const c = createCanvas(1200, 630),
   g = c.getContext("2d");
 g.fillStyle = paper;
 g.fillRect(0, 0, 1200, 630);
-g.fillStyle = blue;
+g.fillStyle = navy;
 g.fillRect(780, 0, 420, 630);
 function line(t, x, y, font, color = ink) {
   g.font = font;
@@ -170,16 +173,29 @@ for (const [i, [key, v]] of Object.entries(
   );
 }
 g.textAlign = "center";
-line("EVIDENCE SCORE", 990, 91, "600 27px DM", paper);
+const band = gradeFor(report.summary.weighted);
+line("SAMPLE EVIDENCE", 990, 91, "600 27px DM", paper);
 for (const n of [100, report.summary.weighted]) {
   g.beginPath();
   g.arc(990, 302, 155, -Math.PI / 2, (Math.PI * 2 * n) / 100 - Math.PI / 2);
-  g.strokeStyle = n === 100 ? "#728bea" : "#b9ffe5";
+  g.strokeStyle = n === 100 ? "#465788" : band.color;
   g.lineWidth = 11;
   g.stroke();
 }
-line(report.summary.weighted.toFixed(1), 990, 321, "400 113px News", paper);
-line("out of 100", 990, 373, "400 25px DM", paper);
-line(report.summary.count + " reviewed awards", 990, 529, "600 30px DM", paper);
-line("Weighted by dollars", 990, 570, "400 26px DM", paper);
+line(band.letter, 990, 338, "700 182px DM", band.color);
+line(
+  report.summary.weighted.toFixed(1) + " / 100",
+  990,
+  393,
+  "600 30px DM",
+  paper,
+);
+line(band.label + " evidence", 990, 527, "700 39px DM", band.color);
+line(
+  report.summary.count + " awards · Dollar weighted",
+  990,
+  572,
+  "400 24px DM",
+  paper,
+);
 writeFileSync("public/cards/usaid.png", await c.encode("png"));

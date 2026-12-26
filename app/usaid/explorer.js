@@ -11,6 +11,7 @@ import {
   Download,
   X,
 } from "lucide-react";
+import { bands, gradeFor, gradeStyle } from "../grades.mjs";
 import { findPrograms } from "../search.mjs";
 import { cite } from "../reports";
 import { Changes } from "../feedback";
@@ -26,8 +27,6 @@ import {
   rubric,
 } from "../usaid.mjs";
 const num = (n) => n.toLocaleString("en-US");
-const short = (s) =>
-  s === null ? "Unscored" : s.toFixed(1).replace(/\.0$/, "") + "/100";
 const themes = {
   mandate: "What did USAID do?",
   outcomes: "What changed for people?",
@@ -56,7 +55,11 @@ function Proof({ r }) {
       </p>
       {r.reasons?.map((t, i) => (
         <div key={i} className="proofCheck">
-          {r.checks[i] ? <Check size={16} /> : <Minus size={16} />}
+          {r.checks[i] ? (
+            <Check size={16} />
+          ) : (
+            <Minus size={16} className="openCheck" />
+          )}
           <p>
             <strong>
               {rubric[i]} · {r.checks[i] ? "+25" : "Open"}
@@ -91,24 +94,107 @@ function Branch({ header, children, initial = false, level = "" }) {
   );
 }
 function Score({ value }) {
+  const band = gradeFor(value);
+  if (!band) return <span className="bScore emptyScore">Unscored</span>;
+  const score = Number(value.toFixed(1));
   return (
     <span
-      className={
-        "bScore" +
-        (value === null ? " emptyScore" : value < 50 ? " partialScore" : "")
+      className="bScore"
+      style={gradeStyle(band)}
+      aria-label={
+        band.letter + " · " + band.label + " evidence · " + score + "/100"
       }
+      role="img"
     >
-      {short(value)}
+      <b>{band.letter}</b>
+      <span>
+        {band.label}
+        <small>{score}/100</small>
+      </span>
     </span>
   );
 }
+function EvidenceCard({ summary, weight, pick }) {
+  const score = summary[weight];
+  const band = gradeFor(score);
+  if (!band)
+    return <section className="uScore">Unscored · No reviewed awards</section>;
+  return (
+    <section
+      className="uScore"
+      style={gradeStyle(band)}
+      aria-label="Sample evidence grade"
+    >
+      <div className="uGrade" aria-live="polite">
+        <div className="uDial" style={{ "--score": score + "%" }}>
+          <span>
+            <strong>{band.letter}</strong>
+            <span>
+              <b>{score.toFixed(1)}</b> / 100
+            </span>
+          </span>
+        </div>
+        <div>
+          <h3>{band.label} evidence</h3>
+          <p>
+            {summary.count} reviewed awards · {dollars(summary.covered)}
+          </p>
+          <p>
+            <b>{(score / 25).toFixed(1)} of 4</b> checks met on average
+          </p>
+          <select
+            aria-label="Aggregate score weighting"
+            value={weight}
+            onChange={(e) => pick(e.target.value)}
+          >
+            <option value="weighted">Weighted by dollars</option>
+            <option value="equal">Equal per award</option>
+          </select>
+        </div>
+      </div>
+      <div className="uScale" aria-label="Evidence grade thresholds">
+        {bands.map((item) => (
+          <span
+            key={item.letter}
+            style={gradeStyle(item)}
+            aria-current={band === item ? "true" : undefined}
+            title={item.label + " evidence"}
+          >
+            <b>{item.letter}</b> {item.min}+
+          </span>
+        ))}
+      </div>
+      <div className="uChecks">
+        <div className="uCheckHead">
+          <b>Awards meeting each check</b>
+        </div>
+        {rubric.map((t, i) => (
+          <div key={t} className="uCheck">
+            <span>{t}</span>
+            <span aria-hidden="true">
+              <i
+                style={{ width: percentage(summary.checks[i], summary.count) }}
+              />
+            </span>
+            <b>
+              {summary.checks[i]} / {summary.count}
+            </b>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 function Batch({ list, render, step = 12 }) {
-  const [count, set] = useState(step);
+  const [count, setCount] = useState(step);
   return (
     <>
       {list.slice(0, count).map(render)}
       {list.length > count && (
-        <button className="bMore" onClick={() => set(count(count + step))}>
+        <button
+          className="bMore"
+          onClick={() => setCount((current) => current + step)}
+        >
           Show {Math.min(step, list.length - count)} more ·{" "}
           {num(list.length - count)} remaining
         </button>
@@ -353,6 +439,17 @@ function Directory({ data, report, weight }) {
           still cover each full branch.
         </p>
       )}
+      <div className="gradeHint">
+        <b>
+          Evidence for reviewed awards ·{" "}
+          {weight === "weighted" ? "Weighted by dollars" : "Equal per award"}
+        </b>
+        {bands.map((item) => (
+          <span key={item.letter} style={gradeStyle(item)}>
+            <b>{item.letter}</b> {item.label}
+          </span>
+        ))}
+      </div>
       <div
         className="treeList"
         key={JSON.stringify([target, q, view, children])}
@@ -448,7 +545,7 @@ export default function Explorer({ report }) {
           new URLSearchParams(location.search).get("award")
         )
           requestAnimationFrame(() =>
-            document.querySelector(".treeList")?.scrollIntoView(),
+            document.querySelector(".gradeHint")?.scrollIntoView(),
           );
       })
       .catch((e) => {
@@ -525,37 +622,7 @@ export default function Explorer({ report }) {
             ))}
           </details>
         </section>
-        <section className="uScore">
-          <div className="uDial" style={{ "--score": summary[weight] + "%" }}>
-            <span>
-              <b>{summary[weight].toFixed(1)}</b> / 100
-            </span>
-          </div>
-          <div>
-            <b>Sample evidence score</b>
-            <p>
-              {summary.count} reviewed awards · {dollars(summary.covered)}
-            </p>
-            <select
-              aria-label="Aggregate score weighting"
-              value={weight}
-              onChange={(e) => pick(e.target.value)}
-            >
-              <option value="weighted">Weighted by dollars</option>
-              <option value="equal">Equal per award</option>
-            </select>
-          </div>
-          <div className="uChecks">
-            {rubric.map((t, i) => (
-              <div key={t}>
-                <span>{t}</span>
-                <b>
-                  {summary.checks[i]} / {summary.count}
-                </b>
-              </div>
-            ))}
-          </div>
-        </section>
+        <EvidenceCard summary={summary} weight={weight} pick={pick} />
       </div>
       <details className="uMethod">
         <summary>
@@ -563,11 +630,19 @@ export default function Explorer({ report }) {
           positive commitments reviewed
         </summary>
         <p>
-          Each documented check adds 25 points. Outside evaluation counts even
-          when critical. Benefit requires a credible comparison or a model with
-          explicit assumptions. Value requires cost per attributable outcome. A
-          missing check means insufficient evidence. A zero score means none of
-          these checks cleared our bar. It cannot establish zero impact.
+          Each documented check adds 25 points. A single award earns A for four
+          checks, B for three, C for two, D for one and F for zero. For
+          averages, each letter spans 20 points. For example, 40/100 is a C, or
+          1.6 checks met on average. The score tells you how much we could
+          verify. It cannot tell you what fraction of the money helped people.
+        </p>
+        <p>
+          {" "}
+          Outside evaluation counts even when critical. Benefit requires a
+          credible comparison or a model with explicit assumptions. Value
+          requires cost per attributable outcome. A missing check means
+          insufficient evidence. A zero score means none of these checks cleared
+          our bar. It cannot establish zero impact.
         </p>
         <p>
           We reviewed every named award with net FY2024 commitments of at least

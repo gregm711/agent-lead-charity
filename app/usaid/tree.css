@@ -7,7 +7,7 @@
 .uLead,
 .uTop,
 .uScore,
-.uChecks > div,
+.uGrade,
 .uSplit,
 .uRoot,
 .bTools,
@@ -22,7 +22,6 @@
   gap: 16px;
 }
 .uLead,
-.uChecks > div,
 .treeHint {
   justify-content: space-between;
 }
@@ -72,19 +71,38 @@
   margin-top: 11px;
 }
 .uScore {
-  width: 39%;
-  background: #172b68;
+  width: 43%;
+  background: #122458;
   color: white;
-  flex-wrap: wrap;
-  align-content: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
   align-self: flex-start;
-  min-height: 365px;
 }
-.uScore p {
+.uGrade {
+  gap: clamp(14px, 1.55vw, 24px);
+}
+.uGrade h3 {
+  color: var(--grade-color);
+  font-size: clamp(21px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0 0 7px;
+}
+.uGrade p,
+.uGrade p + p {
   font-size: 14px;
   color: #dce5ff;
-  max-width: 185px;
-  margin: 6px 0 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+.uGrade p b {
+  color: white;
+}
+.uScore select {
+  margin-top: 12px;
+  max-width: 100%;
 }
 .uScore select,
 .bTools select {
@@ -98,39 +116,84 @@
   cursor: pointer;
 }
 .uDial {
-  background: conic-gradient(#a5f8d9 var(--score), #5268a2 0);
-  width: 136px;
-  height: 136px;
+  background: conic-gradient(var(--grade-color) var(--score), #ffffff25 0);
+  width: clamp(110px, 10vw, 146px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  justify-content: center;
+  padding: 8px;
   flex: none;
 }
-.uDial span {
+.uDial > span {
   border-radius: 50%;
-  background: #172b68;
-  height: 118px;
-  width: 118px;
-  text-align: center;
+  background: #122458;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
   font-size: 14px;
-  padding-top: 25px;
+  color: #dce5ff;
 }
-.uDial b {
-  display: block;
-  font: 400 48px/1.08 var(--serif);
-  letter-spacing: -0.04em;
+.uDial strong {
+  color: var(--grade-color);
+  font-size: clamp(58px, 5.3vw, 78px);
+  line-height: 1;
+}
+.uScale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.uScale span {
+  border-top: 4px solid var(--grade-color);
+  background: #ffffff0e;
+  color: #dce5ff;
+  font-size: 13px;
+  border-radius: 5px;
+  padding: 6px 0 9px;
+  text-align: center;
+}
+.uScale b {
+  color: var(--grade-color);
+  font-size: 17px;
+  margin-right: 3px;
+}
+.uScale [aria-current],
+.uScale [aria-current] b {
+  color: var(--grade-ink);
+  background: var(--grade-color);
+  font-weight: 750;
 }
 .uChecks {
-  width: 100%;
-}
-.uChecks > div {
-  padding: 12px 0;
-  border-top: 1px solid #ffffff33;
+  display: grid;
+  gap: 8px;
   font-size: 14px;
 }
-.uChecks b {
+.uCheckHead {
+  margin-bottom: 3px;
+}
+.uCheck {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 23% 52px;
+  gap: 12px;
+  color: #e3eaff;
+}
+.uCheck > span:nth-child(2),
+.uCheck i {
+  display: block;
+  height: 6px;
+  background: #ffffff25;
+  border-radius: 6px;
+}
+.uCheck i {
+  background: #a7bcff;
+}
+.uCheck b {
+  text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: #b8f6df;
+  color: white;
 }
 .uMethod {
   padding-bottom: 25px;
@@ -262,22 +325,64 @@
   margin-top: 7px;
   opacity: 0.7;
 }
-.bRow > .bScore {
-  width: 95px;
+.gradeHint {
+  scroll-margin-top: 86px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 8px 0 16px;
   font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  padding: 6px;
-  border-radius: 8px;
-  background: #e0f4ec;
-  text-align: center;
-  font-weight: 650;
-  color: #145343;
 }
-.bRow > .emptyScore {
-  background: transparent;
+.gradeHint span {
   color: var(--muted);
+}
+.gradeHint span b,
+.bScore > b {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  background: var(--grade-color);
+  color: var(--grade-ink);
+}
+.bScore {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 132px;
+  font-size: 14px;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--grade-tint);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--grade-ink);
+}
+.bScore > b {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  border-radius: 8px;
+}
+.bScore small {
+  color: inherit;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.emptyScore {
+  background: #f3f5f8;
+  color: var(--muted);
+  justify-content: center;
   font-size: 13px;
-  font-weight: 400;
+  padding: 10px 0;
+  font-weight: 500;
+}
+.proofCheck .openCheck {
+  color: #9b4708;
 }
 .prime + .prime {
   border-top: 1px solid #e7e9ef;
@@ -359,23 +464,11 @@
   margin-top: 15px;
 }
 @media (max-width: 1050px) {
-  .uScore {
-    width: 43%;
-  }
   .uTop > section {
     padding: 22px;
   }
-  .uDial {
-    width: 114px;
-    height: 114px;
-  }
-  .uDial span {
-    height: 98px;
-    width: 98px;
-    padding-top: 18px;
-  }
-  .uDial b {
-    font-size: 40px;
+  .uScore {
+    width: 46%;
   }
 }
 @media (max-width: 930px) {
@@ -383,15 +476,17 @@
   .uLead {
     flex-direction: column;
   }
+  .uLead .jumpLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
   .uLead {
     align-items: flex-start;
   }
   .uScore {
     width: 100%;
-    min-height: 0;
-  }
-  .uScore p {
-    max-width: none;
+    order: -1;
   }
   .uTop {
     gap: 12px;
@@ -410,24 +505,48 @@
     padding: 19px;
   }
   .uDial {
-    height: 102px;
-    width: 102px;
+    width: clamp(82px, 26vw, 115px);
+    padding: 6px;
   }
-  .uDial span {
-    height: 88px;
-    width: 88px;
+  .uDial strong {
+    font-size: clamp(40px, 13vw, 57px);
   }
-  .uDial b {
-    font-size: 34px;
+  .uDial > span {
+    font-size: 12px;
   }
-  .uScore > div:nth-child(2) {
-    flex: 1;
-    min-width: 140px;
+  .uGrade h3 {
+    font-size: clamp(18px, 5.4vw, 22px);
+  }
+  .uGrade p,
+  .uGrade p + p {
+    font-size: 13px;
+  }
+  .uGrade > div + div {
+    min-width: 0;
   }
   .uScore select {
     width: 100%;
-    padding: 9px 4px;
+    padding: 8px 3px;
     font-size: 13px;
+  }
+  .uScale span {
+    font-size: 12px;
+  }
+  .uScale b {
+    display: block;
+    margin: 0;
+  }
+  .uCheck {
+    font-size: 13px;
+    gap: 6px;
+    grid-template-columns: 1fr 18% 48px;
+  }
+  .gradeHint {
+    font-size: 12px;
+    gap: 6px 10px;
+  }
+  .gradeHint > b {
+    width: 100%;
   }
   .uRoot {
     padding: 16px;
@@ -461,9 +580,17 @@
     grid-column: 2;
   }
   .bRow > .bScore {
-    width: auto;
+    width: 113px;
     font-size: 13px;
     padding: 5px;
+  }
+  .bScore > b {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  .bScore small {
+    font-size: 12px;
   }
   .limb {
     margin: 0 5px 7px 10px;
@@ -503,8 +630,4 @@
 }
 .treeList .bLinks .link {
   gap: 6px;
-}
-.bRow > .partialScore {
-  background: #f2f3fa;
-  color: #414f75;
 }

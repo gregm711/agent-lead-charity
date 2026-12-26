@@ -1080,9 +1080,9 @@ details .chips {
 .ungraded {
   display: inline-grid;
   place-items: center;
-  font-size: 14px;
-  color: #1a6d5b;
-  background: #e6f6ee;
+  font-size: 17px;
+  color: var(--grade-ink);
+  background: var(--grade-color);
   border-radius: 7px;
   width: 31px;
   height: 30px;
@@ -1097,16 +1097,72 @@ details .chips {
   background: #e5e8ec;
 }
 .grade .pass {
-  background: #32907a;
+  background: color-mix(in srgb, var(--grade-color) 76%, var(--grade-ink));
 }
-.g2 .pass,
-.g1 .pass {
-  background: #c79045;
+.grade.detailed {
+  background: var(--grade-tint);
+  border-radius: 14px;
+  padding: 10px;
+  flex: none;
 }
-.g2 b,
-.g1 b {
-  background: #fff3dc;
-  color: #8b5b15;
+.grade.detailed > b {
+  width: 56px;
+  height: 56px;
+  font-size: 34px;
+  border-radius: 10px;
+}
+.grade.detailed > span {
+  display: none;
+}
+.grade.detailed small {
+  margin: 0;
+  color: var(--grade-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.methodGrades {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.methodGrades > div {
+  flex: 1;
+  min-width: 95px;
+  display: grid;
+  text-align: center;
+  padding: 10px;
+  gap: 4px;
+  border-radius: 10px;
+  background: var(--grade-tint);
+  color: var(--grade-ink);
+  font-weight: 650;
+  font-size: 14px;
+}
+.methodGrades > div b {
+  background: var(--grade-color);
+  border-radius: 7px;
+  font-size: 22px;
+  padding: 4px;
+  color: inherit;
+}
+.methodGrades > div small {
+  margin: 0;
+  color: inherit;
+}
+@media (max-width: 650px) {
+  .prose .person:has(.detailed) {
+    flex-wrap: wrap;
+  }
+  .grade.detailed {
+    width: 100%;
+    gap: 12px;
+  }
+  .grade.detailed > b {
+    width: 46px;
+    height: 46px;
+    font-size: 28px;
+  }
 }
 .ungraded {
   width: auto;

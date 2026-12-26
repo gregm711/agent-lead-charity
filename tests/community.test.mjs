@@ -43,7 +43,7 @@ test("Program-specific preview URLs and honest grade scope", () => {
       c.grade,
       x.category === "Fund"
         ? null
-        : ["–", "D", "C", "B", "A"][x.checks.filter(Boolean).length],
+        : ["F", "D", "C", "B", "A"][x.checks.filter(Boolean).length],
     );
     assert.ok(c.description.includes(x.metric));
   }

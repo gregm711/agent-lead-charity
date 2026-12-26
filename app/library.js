@@ -35,6 +35,7 @@ import {
 import { Changes } from "./feedback";
 import Lookup, { agency } from "./lookup";
 import Share from "./share";
+import { bands, gradeFor, gradeStyle } from "./grades.mjs";
 import { findPrograms } from "./search.mjs";
 import { cite, Account, ratio } from "./reports";
 import book from "../public/reviews.json";
@@ -98,12 +99,28 @@ function Icon({ x }) {
     </span>
   );
 }
-function Grade({ x }) {
+function Grade({ x, detailed = false }) {
   const score = x.checks.reduce((n, i) => n + i, 0);
   if (x.category === "Fund") return <span className="ungraded">Separate</span>;
+  const band = gradeFor(score * 25);
+  const label =
+    band.letter + " · " + band.label + " evidence · " + score + " of 4 checks";
   return (
-    <span className={"grade g" + score} aria-label={score + " of 4 checks"}>
-      <b>{["–", "D", "C", "B", "A"][score]}</b>
+    <span
+      className={detailed ? "grade detailed" : "grade"}
+      style={gradeStyle(band)}
+      role="img"
+      aria-label={label}
+      title={label}
+    >
+      <b>{band.letter}</b>
+      {detailed && (
+        <small>
+          {band.label} evidence
+          <br />
+          {score} of 4 checks met
+        </small>
+      )}
       <span>
         {[1, 2, 3, 4].map((i) => (
           <i key={i} className={score >= i ? "pass" : ""} />
@@ -309,11 +326,13 @@ export function Library({ discover = false }) {
             onChange={(e) => rank(e.target.value)}
           >
             <option value="All">All grades</option>
-            {[4, 3, 2, 1].map((v, i) => (
-              <option key={v} value={v}>
-                {"ABCD"[i]} · {v}/4
-              </option>
-            ))}
+            {[4, 3, 2, 1, 0]
+              .filter((v) => scoreCount(v))
+              .map((v) => (
+                <option key={v} value={v}>
+                  {gradeFor(v * 25).letter} · {v}/4
+                </option>
+              ))}
           </select>
         </div>
       </div>
@@ -450,7 +469,7 @@ export function Profile({ x }) {
             <b>{x.metric}</b>
             <small>{x.unit}</small>
           </div>
-          <Grade x={x} />
+          <Grade x={x} detailed />
         </div>
         <small className="period">{x.period}</small>
         {x.verdict && (
@@ -763,11 +782,19 @@ export function Method() {
           </section>
         ))}
         <div className="callout">
-          <b>A = 4 · B = 3 · C = 2 · D = 1 · Ungraded = 0</b>
+          <div className="methodGrades">
+            {bands.toReversed().map((band, index) => (
+              <div key={band.letter} style={gradeStyle(band)}>
+                <b>{band.letter}</b> {band.label}{" "}
+                <small>{4 - index} of 4</small>
+              </div>
+            ))}
+          </div>
           <p>
-            Missing evidence earns no point. A pooled fund delegates decisions
-            across interventions, so we show its checks separately without a
-            letter grade. We never score a charity’s worth.
+            Missing evidence earns no point. F means a review found no checks
+            met. Unreviewed work stays unscored. A pooled fund delegates
+            decisions across interventions, so we show its checks separately
+            without a letter grade. We never score a charity’s worth.
           </p>
         </div>
         <h3>What can $10,000 change?</h3>
