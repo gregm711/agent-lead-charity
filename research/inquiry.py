@@ -21,10 +21,25 @@ def main():
     parser.add_argument(
         "--resume",
         type=Path,
-        help="Replay a private first submission under the same objective",
+        help="Replay the latest private submission under the same objective",
     )
     args = parser.parse_args()
-    prior = json.loads(args.resume.read_text())["result"] if args.resume else None
+    prior = None
+    if args.resume:
+        saved = json.loads(args.resume.read_text())
+        if saved.get("goal") != GOAL + " " + BOUNDARY:
+            parser.error("Only replay a trace for this same objective.")
+        for turn in reversed(saved["rounds"]):
+            for rec in turn["records"].values():
+                if rec.get("status") == "submitted" and rec.get("answer", {}).get(
+                    "result"
+                ):
+                    prior = rec["answer"]["result"]
+                    break
+            if prior:
+                break
+        if not prior:
+            parser.error("Trace contains no proposal to reassess.")
     desk = Desk()
     if desk.paused():
         raise SystemExit("Paused")

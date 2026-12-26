@@ -1006,6 +1006,25 @@ export function Activity() {
           and the narrow scope of the government-funded examples. More searching
           alone did not resolve those problems.
         </p>
+        <h3>Final outcome · rejected</h3>
+        <p>
+          The investigator again worked alone. Another 34 web actions brought
+          its total to 95, plus ten by the checking sessions. The third review
+          still found missing public funding amounts and overlooked studies. For
+          example, the draft relied on a 2005 cohort for Doctors Without
+          Borders. Our{" "}
+          <a href="#msf" className="text">
+            published program review
+          </a>{" "}
+          examines the later randomized trial involving 2,399 children and
+          explains what that comparison can establish.
+        </p>
+        <p>
+          We stopped after three assessments. The proposal stayed private. This
+          single test shows that a broad goal and spare capacity did not
+          reliably produce thorough research. It does not establish whether more
+          agents would solve that problem.
+        </p>
         <p>
           This test is separate from the published directory. The directory used
           assigned cases, independently checked by other AI sessions. We keep

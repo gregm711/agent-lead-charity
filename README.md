@@ -26,7 +26,7 @@ Open http://localhost:3000. For production run `npm run build` and `npm start`. 
 
 ## Self-directed research
 
-Run `python -m research.inquiry` to give Civilization the broad donor question and no preselected organizations, team or research method. It has up to 20 planning and research calls, plus up to three independent evaluations. A fresh session can return substantive objections through Civilization’s revision interface. The investigator chooses what to do next. `--resume PATH_TO_TRACE` replays the first answer of a trusted local experiment under the same objective before deciding whether to revise. Keep these private files off the website. A passing answer remains a candidate for publication.
+Run `python -m research.inquiry` to give Civilization the broad donor question and no preselected organizations, team or research method. It has up to 20 planning and research calls, plus up to three independent evaluations. A fresh session can return substantive objections through Civilization’s revision interface. The investigator chooses what to do next. `--resume PATH_TO_TRACE` replays the latest proposal of a trusted local experiment under the same objective before deciding whether to revise. Keep these private files off the website. A passing answer remains a candidate for publication.
 
 The live allocation worker also checks proposal quality after its existing deterministic source, budget and eligibility tests. A revision cannot bypass those controls. Live rounds reserve three of 32 calls for assessments. The same model family may review its own work in a separate context, so agreement is weak evidence. Neither process automates publication, external messages or gifts.
 
