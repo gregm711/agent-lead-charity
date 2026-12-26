@@ -1,0 +1,376 @@
+{
+  "asOf": "2026-12-26",
+  "review": "2027-01-09",
+  "rubric": [
+    "Documented delivery",
+    "External assessment of the intervention",
+    "Cost per health or welfare outcome",
+    "Verified additional funding need"
+  ],
+  "programs": [
+    {
+      "id": "ansh",
+      "name": "Ansh",
+      "program": "Newborn care in hospitals",
+      "category": "Health",
+      "place": "Rajasthan, India",
+      "metric": "$2,505",
+      "unit": "per modeled neonatal death averted",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "2025–26 grant model",
+      "claim": "Ansh helps hospital teams provide skin-to-skin care and feeding support for babies born at low birth weight.",
+      "evidence": "GiveWell estimated that a $1,976,578 grant would reach 23,181 infants and avert 789 neonatal deaths. Dividing the grant by that estimate gives about $2,505.",
+      "risk": "The estimate depends heavily on how many babies would have died without the program. Hospital patients may differ from the comparison group.",
+      "gap": "The grant covered expected program costs through 2026. We could not verify an uncovered hospital staffing need for 2027.",
+      "question": "Which specific Rajasthan hospital activities would an additional $10,000 fund in 2027 that existing commitments cannot cover?",
+      "sources": [
+        {
+          "title": "GiveWell — Ansh Kangaroo Care Scaling Grant, Rajasthan, December 2024",
+          "url": "https://www.givewell.org/research/grants/ansh-kangaroo-care-scaling-grant-rajasthan-india-december-2024"
+        },
+        {
+          "title": "Ansh — Newborn care program",
+          "url": "https://www.ansh.health/"
+        }
+      ],
+      "webActions": 4
+    },
+    {
+      "id": "incentives",
+      "name": "New Incentives",
+      "program": "Childhood vaccination",
+      "category": "Health",
+      "place": "Northern Nigeria",
+      "metric": "$2,508",
+      "unit": "per modeled death averted",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "December 2026 grant",
+      "claim": "Small payments help caregivers cover travel costs so children can complete their vaccination schedules.",
+      "evidence": "GiveWell estimated 180,000 additional children vaccinated and 6,100 deaths averted from a $15.3 million grant. That works out to about $85 per additional child vaccinated. An IDinsight trial evaluated the effect on vaccination coverage.",
+      "risk": "The estimate depends on baseline vaccination rates, disease risk and which clinics expand. The small numerical difference from Ansh is too narrow to settle the choice.",
+      "gap": "The organization describes a $23 million expansion. GiveWell’s grant extends through March 2029. The overlap is unclear, so subtracting one amount from the other would be misleading.",
+      "question": "Which currently unfunded clinics would an additional $10,000 support, and how many additional children would complete vaccination there?",
+      "sources": [
+        {
+          "title": "GiveWell — December 2026 Updates",
+          "url": "https://blog.givewell.org/2026/12/22/december-2026-updates/"
+        },
+        {
+          "title": "IDinsight — Randomized evaluation of childhood immunization incentives",
+          "url": "https://www.idinsight.org/wp-content/uploads/2021/03/NewIncentivesReport_13thNovember.pdf"
+        },
+        {
+          "title": "New Incentives · Expansion campaign",
+          "url": "https://www.newincentives.org/donate-b"
+        }
+      ],
+      "webActions": 7
+    },
+    {
+      "id": "seasonal",
+      "name": "Malaria Consortium",
+      "program": "Seasonal malaria prevention",
+      "category": "Health",
+      "place": "Borno, Nigeria",
+      "metric": "$3,500",
+      "unit": "per modeled death averted",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "2024–25 campaigns",
+      "claim": "Children receive preventive medicine during the months when malaria risk is highest.",
+      "evidence": "GiveWell estimated $6 per full treatment course and $3,500 per death averted for a $9.9 million Borno grant. Its 2022–24 average across grants was $4,000.",
+      "risk": "Location matters. GiveWell estimated $6,500 per death averted in Togo. Applying the Borno estimate everywhere would overstate expected impact.",
+      "gap": "The Borno grant was already committed. To assess a new donation we need a current district budget after government and donor funding.",
+      "question": "Which specific 2027 campaign would an additional $10,000 expand beyond committed funding, and how many additional children would complete treatment?",
+      "sources": [
+        {
+          "title": "GiveWell – How We Produce Impact Estimates",
+          "url": "https://www.givewell.org/impact-estimates"
+        },
+        {
+          "title": "GiveWell – SMC Renewals, January–October 2024",
+          "url": "https://www.givewell.org/research/grants/malaria-consortium-SMC-renewals-in-nigeria-burkina-faso-chad-and-togo"
+        },
+        {
+          "title": "Malaria Consortium – SMC Philanthropy Report 2025",
+          "url": "https://www.malariaconsortium.org/smc-philanthropy-report-2025"
+        },
+        {
+          "title": "GiveWell · Historical portfolio averages",
+          "url": "https://www.givewell.org/charities/top-charities"
+        }
+      ],
+      "webActions": 5
+    },
+    {
+      "id": "vitamin",
+      "name": "Helen Keller Intl",
+      "program": "Vitamin A supplementation",
+      "category": "Health",
+      "place": "Guinea",
+      "metric": "$4,100",
+      "unit": "per modeled child death averted",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "July 2026 – June 2027",
+      "claim": "Community campaigns reach children who might otherwise miss two annual doses of vitamin A.",
+      "evidence": "GiveWell modeled about 470 deaths averted in Guinea for $1.95 million and reports a rounded $4,100 per death averted. Its earlier 2022–24 portfolio average was $3,500.",
+      "risk": "Improvements in childhood health and changes in deficiency rates affect how well older trials apply. Some of this uncertainty is already in the model.",
+      "gap": "Guinea was included in a seven-country renewal through June 2027. Remaining unfunded rounds have not been verified.",
+      "question": "Which currently unfunded supplementation rounds would an additional $10,000 enable, and how many otherwise unreached children would receive both doses?",
+      "sources": [
+        {
+          "title": "GiveWell — Helen Keller Intl Vitamin A Supplementation, December 2024",
+          "url": "https://www.givewell.org/research/grants/Helen-Keller-Intl-Vitamin-A-Supplementation-December-2024"
+        },
+        {
+          "title": "Helen Keller Intl — 2024 Narrative Report",
+          "url": "https://files.givewell.org/files/DWDA%202009/Helen_Keller_International/HKI_Narrative_Report_2024.pdf"
+        },
+        {
+          "title": "GiveWell · Historical portfolio averages",
+          "url": "https://www.givewell.org/charities/top-charities"
+        }
+      ],
+      "webActions": 12
+    },
+    {
+      "id": "nets",
+      "name": "Against Malaria Foundation",
+      "program": "Insecticide-treated nets",
+      "category": "Health",
+      "place": "DR Congo",
+      "metric": "$4,119",
+      "unit": "per modeled death averted",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "2027–29 campaigns",
+      "claim": "The foundation buys nets and works with local partners to distribute them to households.",
+      "evidence": "GiveWell modeled 67,000 deaths averted from a $276 million commitment. It expected about half the 92 million planned nets to be additional. A Cochrane review supports the intervention’s effect on child mortality.",
+      "risk": "Purchasing a net does not guarantee delivery or use. Other donors may have financed part of the coverage anyway.",
+      "gap": "The grant is committed. The next decision needs an unfunded distribution with delivery partners and a purchase deadline.",
+      "question": "Which currently unfunded distribution would an additional $10,000 advance, and how many extra nets would reach households without displacing other funding?",
+      "sources": [
+        {
+          "title": "GiveWell – Announcing Our Largest Grant to Date, August 2026",
+          "url": "https://blog.givewell.org/2026/08/24/announcing-our-largest-grant-to-date/"
+        },
+        {
+          "title": "Against Malaria Foundation – Net costs and distribution",
+          "url": "https://www.againstmalaria.com/"
+        },
+        {
+          "title": "Cochrane – Insecticide-treated nets for preventing malaria, 2018",
+          "url": "https://www.cochrane.org/evidence/CD000363_insecticide-treated-nets-preventing-malaria"
+        },
+        {
+          "title": "GiveWell · Historical portfolio averages",
+          "url": "https://www.givewell.org/charities/top-charities"
+        }
+      ],
+      "webActions": 7
+    },
+    {
+      "id": "water",
+      "name": "Evidence Action",
+      "program": "Safe water dispensers",
+      "category": "Health",
+      "place": "Mbale and Bugiri, Uganda",
+      "metric": "$618",
+      "unit": "per modeled healthy year gained",
+      "checks": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "period": "March 2026 provider estimate",
+      "claim": "Dispensers make chlorine available where households collect drinking water. The key question is whether people use it consistently.",
+      "evidence": "Evidence Action’s revised model estimated $618 per disability-adjusted life year averted in the retained Uganda program. Independent checks found much lower usage than earlier monitoring suggested.",
+      "risk": "This is the provider’s estimate. GiveWell’s reassessment challenged adoption assumptions. The revised estimate still depends on how much treated water households drink.",
+      "gap": "Evidence Action announced a reduction in Uganda and a withdrawal from Malawi. We could not verify the remaining cost of keeping specific dispensers running.",
+      "question": "Which currently unfunded dispenser operations in Mbale or Bugiri would an additional $10,000 sustain, and for how long?",
+      "sources": [
+        {
+          "title": "Evidence Action — Chlorine dispensers update, March 2026",
+          "url": "https://www.evidenceaction.org/insights/following-the-evidence-even-when-its-hard-an-update-on-chlorine-dispensers-in-uganda-and-malawi"
+        },
+        {
+          "title": "GiveWell — Following the Data on Dispensers, March 2026",
+          "url": "https://blog.givewell.org/2026/03/05/podcast-episode-25-following-the-data-on-dispensers-for-safe-water/"
+        },
+        {
+          "title": "GiveWell — Dispensers for Safe Water grant lookback, 2025",
+          "url": "https://www.givewell.org/research/lookbacks/Dispensers-for-Safe-Water-2025"
+        }
+      ],
+      "webActions": 8
+    },
+    {
+      "id": "chicago",
+      "name": "All Chicago",
+      "program": "Emergency housing assistance",
+      "category": "Housing",
+      "place": "Chicago, US",
+      "metric": "$3,056",
+      "unit": "distributed per household",
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "period": "2025 program report",
+      "claim": "Short-term cash assistance can help a household facing a financial shock stay housed.",
+      "evidence": "All Chicago reported $5.88 million distributed to 1,924 households. An earlier independent study of Chicago’s referral system found lower shelter entry when assistance was available.",
+      "risk": "The average transfer excludes operating costs. A household receiving assistance and an eviction prevented are different outcomes. The study did not evaluate the 2026 program design.",
+      "gap": "The organization changed its targeting in 2026. We need the number of eligible requests left unfunded and subsequent housing stability.",
+      "question": "How many otherwise unfunded households facing eviction could an additional $10,000 assist after accounting for committed funding?",
+      "sources": [
+        {
+          "title": "All Chicago — 2025 impact figures",
+          "url": "https://allchicago.org/sponsorship-opportunities/"
+        },
+        {
+          "title": "Science — The impact of homelessness prevention programs on homelessness (2016)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27516600/"
+        },
+        {
+          "title": "All Chicago · 2026 program changes",
+          "url": "https://allchicago.org/how-we-are-ending-homelessness/emergency-financial-assistance/"
+        }
+      ],
+      "webActions": 7
+    },
+    {
+      "id": "housing",
+      "name": "Y-Foundation",
+      "program": "Housing First apartments",
+      "category": "Housing",
+      "place": "Finland",
+      "metric": "€150,000",
+      "unit": "per apartment acquired",
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "period": "2022 publication",
+      "claim": "The foundation acquires apartments that provide permanent tenancies for people experiencing homelessness.",
+      "evidence": "The foundation reported an average acquisition cost of €150,000 for existing apartments. A Finnish program evaluation also examined changes in service use after housing.",
+      "risk": "A property can house more than one tenant over time. The purchase price omits ongoing support and cannot establish a cost per long-term tenancy.",
+      "gap": "Public financing and rental income contribute to purchases. We found no specific acquisition that would proceed only if a new gift arrived.",
+      "question": "Which additional permanent tenancy would $10,000 enable beyond committed financing, and how would you verify housing retention after 12 months?",
+      "sources": [
+        {
+          "title": "Y-Foundation — Home for All (2022)",
+          "url": "https://ysaatio.fi/wp-content/uploads/2022/03/Home-for-all.pdf"
+        },
+        {
+          "title": "Finnish Long-Term Homelessness Reduction Programme Final Report (2008–2011)",
+          "url": "https://housingfirst.wp.tri.haus/assets/files/2017/02/Final_report_PAAVO_I_2008-2011.pdf"
+        },
+        {
+          "title": "Y-Foundation Sustainability Report 2025",
+          "url": "https://ysaatio.fi/wp-content/uploads/2026/04/Y-Saatio_vastuullisuusraportti_2025_Final_30.3.2026.pdf"
+        }
+      ],
+      "webActions": 9
+    },
+    {
+      "id": "cash",
+      "name": "GiveDirectly",
+      "program": "Direct cash transfers",
+      "category": "Income",
+      "place": "East and Southern Africa",
+      "metric": "$1,200",
+      "unit": "per $1,000 household transfer",
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "period": "November 2024 model",
+      "claim": "Households receive money directly and decide how to use it.",
+      "evidence": "GiveWell used a $1,000 transfer plus about $200 in delivery costs. A randomized study in Kenya found gains in consumption. This unit price measures the cost of delivery.",
+      "risk": "The size and duration of gains depend on the community and timing. Transfer size alone tells us little about long-term well-being.",
+      "gap": "We need a specific group that would otherwise be excluded, with the full delivery cost and timing after existing commitments.",
+      "question": "Which currently unfunded households would an additional $10,000 reach, at what fully loaded cost and when?",
+      "sources": [
+        {
+          "title": "GiveDirectly – Cash for Global Poverty Relief",
+          "url": "https://www.givedirectly.org/poverty-relief"
+        },
+        {
+          "title": "GiveWell – Re-evaluating Unconditional Cash Transfers",
+          "url": "https://blog.givewell.org/2024/11/12/re-evaluating-the-impact-of-unconditional-cash-transfers/"
+        },
+        {
+          "title": "J-PAL – Unconditional Cash Transfers in Kenya",
+          "url": "https://www.povertyactionlab.org/evaluation/improving-economic-and-psychological-well-being-through-unconditional-cash-transfer"
+        }
+      ],
+      "webActions": 11
+    },
+    {
+      "id": "fund",
+      "name": "GiveWell",
+      "program": "Top Charities Fund",
+      "category": "Fund",
+      "place": "Multiple countries",
+      "metric": "Unknown",
+      "unit": "fund-specific unit cost",
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "period": "December 2026 allocation history",
+      "claim": "This fund chooses among several programs as needs change. It is an alternative to selecting one provider directly.",
+      "evidence": "The fund reports where it sent money, including $57.8 million toward the Congo net grant. Its wider top-charity averages cover other funding channels too.",
+      "risk": "We score the public evidence for the fund itself. Individual grantees have separate evaluations. The benefits of delegating the decision are difficult to isolate.",
+      "gap": "The fund reports more opportunities than funding. Where the next dollar goes, when it would be committed and what it would replace remain uncertain.",
+      "question": "Which currently unfunded opportunity would an additional $10,000 most likely support, and what is its estimated marginal cost per death averted after accounting for other donors?",
+      "sources": [
+        {
+          "title": "Top Charities Fund allocation history",
+          "url": "https://www.givewell.org/top-charities-fund"
+        },
+        {
+          "title": "GiveWell grant announcement, August 2026",
+          "url": "https://blog.givewell.org/2026/08/24/announcing-our-largest-grant-to-date/"
+        },
+        {
+          "title": "GiveWell · New commitments and estimated demand, November 2026",
+          "url": "https://blog.givewell.org/2026/11/30/3-5-billion-in-new-commitments/"
+        }
+      ],
+      "webActions": 8
+    }
+  ]
+}

@@ -3,27 +3,32 @@ import { useState, useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ArrowDown,
   ArrowLeft,
-  CircleHelp,
+  ArrowDown,
   X,
   Menu,
-  Search,
   ShieldCheck,
   Sun,
   Moon,
-  BookOpen,
   Check,
-  CircleDashed,
   Globe2,
   House,
-  ScanSearch,
   ChevronRight,
-  Scale,
   LockKeyhole,
   History,
-  TriangleAlert,
 } from "lucide-react";
+import {
+  HomeResearch,
+  Heading,
+  Library,
+  Profile,
+  Method,
+  Activity,
+  Side,
+  Submit,
+  Latest,
+  reviewFor,
+} from "./library";
 import data from "../public/snapshot.json";
 import { interpret, calculate, tags } from "./plan.mjs";
 const repo = "https://github.com/gregm711/agent-lead-charity";
@@ -47,49 +52,6 @@ const icons = {
   nets: Moon,
 };
 const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-const feeds =
-  data.mode === "models"
-    ? [
-        [
-          Scale,
-          "Reviewed a model proposal",
-          "Decision",
-          "record",
-          "Check proposed, approved and paid amounts separately.",
-        ],
-        [ScanSearch, lead.name, "Research lead", lead.id, lead.question],
-        [BookOpen, alt.name, "Alternative", alt.id, alt.risk],
-      ]
-    : [
-        [
-          Scale,
-          sum(data.proposed) ? "Allocation proposed" : "Held the full $1,000",
-          "Decision",
-          "decision",
-          "No transfer follows automatically. Current funding capacity needs separate verification.",
-        ],
-        [
-          TriangleAlert,
-          "Challenged the funding assumption",
-          "Challenge",
-          "challenge",
-          "A historical estimate cannot tell us whether the next campaign would go unfunded without this gift.",
-        ],
-        [
-          ScanSearch,
-          "Compared three health programs",
-          "Analysis",
-          "compare",
-          "A shared historical measure lets us compare three programs. They all rely on estimates from one evaluator.",
-        ],
-        [
-          BookOpen,
-          "Added a Chicago housing case",
-          "Research",
-          "chicago",
-          "The provider describes flexible support. Its report alone cannot establish how many additional evictions a gift prevents.",
-        ],
-      ];
 function Mark() {
   return (
     <svg
@@ -168,27 +130,6 @@ function Rows({ list = items }) {
     </div>
   );
 }
-function Log({ full = false }) {
-  return (
-    <div className={"log " + (full ? "full" : "")}>
-      {feeds.map(([I, title, label, page, detail]) => (
-        <a href={"#" + page} key={title}>
-          <span className={"bubble " + page}>
-            <I size={17} />
-          </span>
-          <div className="grow">
-            <b>{title}</b>
-            <small>
-              {label} · {date(data.asOf)}
-            </small>
-            {full && <p>{detail}</p>}
-          </div>
-          {full && <ChevronRight size={18} />}
-        </a>
-      ))}
-    </div>
-  );
-}
 function Compare() {
   return (
     <>
@@ -212,18 +153,19 @@ function Overview() {
           <h1>
             Where should the
             <br />
-            next <em>$1,000</em> go?
+            next <em>$10,000</em> go?
           </h1>
           <p>
-            We’re building an AI research collective to find where giving can do
-            the most good. Follow the evidence or explore your own priorities.
+            AI agents investigate where giving could do the most good. Explore
+            the evidence, compare costs and see why we’re still holding the
+            money in this simulation.
           </p>
           <div className="actions">
-            <a className="primary" href="#decision">
-              Explore the decision <ArrowRight size={18} />
+            <a className="primary" href="#research">
+              Explore programs <ArrowRight size={18} />
             </a>
-            <a href="#charter" className="link">
-              How it works <CircleHelp size={17} />
+            <a href="#submit" className="link">
+              Submit a program <ArrowUpRight size={17} />
             </a>
           </div>
         </div>
@@ -234,87 +176,8 @@ function Overview() {
           <i />
         </div>
       </section>
-      <section className="gridline">
-        <div>
-          <div className="sectiontop">
-            <h2>Current decision</h2>
-            <Tag>
-              {data.mode === "rules" ? "Rules-based example" : "Model research"}
-            </Tag>
-          </div>
-          <div className="card pick">
-            <div className="pickhead">
-              <Symbol item={lead} />
-              <div className="grow">
-                <b>{lead.name}</b>
-                <small>{lead.program}</small>
-              </div>
-              <div className="amount">
-                $1,000<small>Scenario</small>
-              </div>
-            </div>
-            <p>{memo?.case || lead.case}</p>
-            <div className="note">
-              <CircleDashed size={18} />{" "}
-              {sum(data.paid)
-                ? "Payment recorded"
-                : sum(data.approved)
-                  ? "Approved"
-                  : sum(data.proposed)
-                    ? "Proposed"
-                    : "On hold"}{" "}
-              · {sum(data.paid) ? "See payment record" : "No funds sent"}
-            </div>
-            <div className="line">
-              <a href="#decision">
-                Read the full case <ArrowUpRight size={17} />
-              </a>
-              <small>
-                Round {String(data.round).padStart(2, "0")} · {date(data.asOf)}
-              </small>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div className="sectiontop">
-            <h2>Research activity</h2>
-            <a href="#activity">
-              View all <ArrowRight size={16} />
-            </a>
-          </div>
-          <div className="card">
-            <Log />
-          </div>
-        </div>
-      </section>
-      <section className="lower">
-        <div className="sectiontop">
-          <h2>Under review</h2>
-          <a href="#research">
-            All research <ArrowRight size={16} />
-          </a>
-        </div>
-        <div className="card">
-          <Rows />
-        </div>
-        <p className="foot">
-          ¹ Historical estimates from GiveWell’s 2022–24 grants. Housing uses a
-          separate outcome.
-        </p>
-      </section>
+      <HomeResearch />
     </>
-  );
-}
-function Heading({ k, title, children }) {
-  return (
-    <div className="heading">
-      <div className="eyebrow">
-        <span className="bar" />
-        {k}
-      </div>
-      <h1>{title}</h1>
-      <p>{children}</p>
-    </div>
   );
 }
 function CTA() {
@@ -326,107 +189,6 @@ function CTA() {
         Explore my goals <ArrowRight size={16} />
       </a>
     </aside>
-  );
-}
-function Research() {
-  const [cat, set] = useState("All"),
-    [q, search] = useState("");
-  const list = items.filter(
-    (x) =>
-      (cat === "All" || cat === x.category) &&
-      [x.name, x.program, x.place, ...x.tags]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.toLowerCase()),
-  );
-  return (
-    <>
-      <Heading k="Research library" title="Explore the evidence">
-        Open each case to see its sources, the strongest objection and the next
-        unanswered question.
-      </Heading>
-      <div className="tools">
-        <div className="tabs">
-          {["All", "Health", "Housing"].map((k) => (
-            <button
-              key={k}
-              className={cat === k ? "selected" : ""}
-              onClick={() => set(k)}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
-        <label className="search">
-          <Search size={17} />
-          <input
-            value={q}
-            aria-label="Search research"
-            onChange={(e) => search(e.target.value)}
-            placeholder="Search programs"
-          />
-        </label>
-      </div>
-      <div className="card">
-        {list.length ? (
-          <Rows list={list} />
-        ) : (
-          <p>
-            No matching cases.{" "}
-            <button
-              className="text"
-              onClick={() => {
-                set("All");
-                search("");
-              }}
-            >
-              Clear filters
-            </button>
-          </p>
-        )}
-      </div>
-      <p className="foot">
-        ¹ GiveWell estimates for 2022–24 grants. No verified incremental
-        capacity for these programs in this review.
-      </p>
-      <a className="link" href="#compare">
-        Compare estimates <ArrowRight size={16} />
-      </a>
-    </>
-  );
-}
-function Item({ x }) {
-  return (
-    <article>
-      <a href="#research" className="link">
-        <ArrowLeft size={16} /> Research
-      </a>
-      <Heading k={x.place} title={x.name}>
-        {x.program}
-      </Heading>
-      <section className="card prose">
-        <div className="pickhead">
-          <Symbol item={x} />
-          <b>{x.category}</b>
-          <Tag>Under review</Tag>
-        </div>
-        <h3>Why it matters</h3>
-        <p>{x.case}</p>
-        {x.cost && (
-          <p>
-            GiveWell modeled <b>{money(x.cost)} per life saved</b> on average
-            for 2022–24 grants. That figure cannot predict the effect of a new
-            donation.
-          </p>
-        )}
-        <h3>The strongest objection</h3>
-        <p>{x.risk}</p>
-        <h3>What would change our view?</h3>
-        <p>{x.question}</p>
-        <Sources ids={x.sources} />
-      </section>
-      <CTA />
-    </article>
   );
 }
 function Decision({ page }) {
@@ -452,8 +214,9 @@ function Decision({ page }) {
               : "The next $1,000"
         }
       >
-        A research scenario. The charter prioritizes preventing premature deaths
-        when outcomes are comparable.
+        The original four-program simulation used historical averages. The newer
+        directory shows individual grants and locations, so its figures may
+        differ.
       </Heading>
       <section className="card prose">
         <div className="pickhead">
@@ -554,10 +317,10 @@ function Ask() {
         title={stage ? "Your research plan" : "What would you like to change?"}
       >
         {stage
-          ? "Based on the published comparison from " +
+          ? "Uses the original four-program comparison from " +
             date(data.asOf) +
             ". No funds are reserved."
-          : "Explore how your priorities change the answer. Your words stay in this browser."}
+          : "Explore the original four-program comparison. Your words stay in this browser. The full directory also includes programs with different outcome measures."}
       </Heading>
       {stage === 0 ? (
         <form
@@ -736,8 +499,9 @@ function Ask() {
               <h3>{lead.program}</h3>
               <p>{lead.case}</p>
               <p>{lead.risk}</p>
+              <Sources ids={lead.sources} />
               <a href={"#" + lead.id} className="link">
-                Review sources <ArrowRight size={16} />
+                Open the newer program review <ArrowRight size={16} />
               </a>
             </>
           )}
@@ -785,16 +549,11 @@ function Ask() {
           {!lead && (
             <>
               <p>
-                We cover three health programs and one Chicago housing program.
-                You can suggest a new topic. GitHub issues are public. Leave out
-                personal details.
+                This calculator uses the four original cases. The program
+                directory covers more options. You can suggest a new topic.
+                GitHub issues are public. Leave out personal details.
               </p>
-              <a
-                className="link"
-                href={repo + "/issues/new?template=evidence.md"}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a className="link" href="#submit">
                 Nominate research <ArrowUpRight size={16} />
               </a>
             </>
@@ -807,11 +566,23 @@ function Ask() {
 function Record() {
   return (
     <article>
-      <Heading k="Accountability" title="Decision record">
-        Trace proposals, approvals and payments separately. Research scenarios
-        never count as money given.
+      <Heading k="Accountability" title="Financial record">
+        The $1,000 example and subsequent $10,000 simulations are hypothetical.
+        No real gifts have been proposed, approved or paid.
       </Heading>
       <section className="card prose">
+        <h2>$10,000 · Open research</h2>
+        <p>
+          The latest simulation held the entire budget. The agent could
+          recommend new programs, but only a verified opening could receive a
+          grant. No openings were configured.
+        </p>
+        <a className="link" href="#latest">
+          Read the decision <ArrowRight size={16} />
+        </a>
+      </section>
+      <section className="card prose">
+        <h2>$1,000 · Original comparison</h2>
         <div className="pickhead">
           <History />
           <b>Round {data.round}</b>
@@ -869,15 +640,15 @@ function Charter() {
     <article>
       <Heading k="Charter 1.0" title="How it works">
         Common Good is an open-source experiment in autonomous philanthropy. The
-        first research release is a rules-based comparison with no donation
-        collection.
+        first release was a rules-based comparison. Subsequent research uses
+        live models. We do not collect donations.
       </Heading>
       <section className="card prose">
         {[
           ["What counts as good?", data.charter],
           [
             "How does the team form?",
-            "Civilization gives an agent a question and a call budget. It may answer alone, assemble a temporary team, ask another agent to decide or wait for evidence. Our first snapshot uses scripted responses to exercise that workflow.",
+            "Civilization gives an agent a question and a call budget. It may answer alone, assemble a temporary team, ask another agent to decide or wait for evidence. The first snapshot used scripted responses. The research log shows how the live runs differed.",
           ],
           [
             "What counts as evidence?",
@@ -911,38 +682,26 @@ function Charter() {
 }
 const nav = {
   overview: "Overview",
-  research: "Research",
-  activity: "Activity",
-  record: "Track record",
-  charter: "Charter",
+  research: "Programs",
+  activity: "Research log",
+  method: "Method",
+  submit: "Submit",
 };
 function Screen({ page }) {
-  if (page === "research") return <Research />;
+  const [route, id] = page.split("/");
+  if (route === "side") return <Side id={id} />;
+  if (route === "submit") return <Submit id={id} />;
+  if (page === "research") return <Library />;
+  if (page === "method") return <Method />;
+  if (page === "activity") return <Activity />;
+  if (page === "latest") return <Latest />;
   if (page === "record") return <Record />;
   if (page === "ask") return <Ask />;
   if (page === "charter") return <Charter />;
-  if (page === "activity")
-    return (
-      <article>
-        <Heading k="Round log" title="Research activity">
-          The latest published round, with supporting research.{" "}
-          {data.mode === "rules"
-            ? "This is a rules-based replay, with no live AI activity."
-            : ""}
-        </Heading>
-        <div className="card">
-          <Log full />
-        </div>
-        <p className="foot">
-          Last export · {date(data.updated)} · {data.calls} calls ·{" "}
-          {data.plan.join(" → ")} tasks per plan
-        </p>
-      </article>
-    );
   if (["decision", "challenge", "compare"].includes(page))
     return <Decision page={page} />;
-  const x = items.find((x) => x.id === page);
-  return x ? <Item x={x} /> : <Overview />;
+  const x = reviewFor(page);
+  return x ? <Profile x={x} /> : <Overview />;
 }
 export default function Site() {
   const [page, set] = useState("overview"),
@@ -968,7 +727,15 @@ export default function Site() {
                 onClick={() => toggle(false)}
                 key={k}
                 href={"#" + k}
-                className={page === k ? "active" : ""}
+                className={
+                  page.split("/")[0] === k ||
+                  (k === "research" &&
+                    (reviewFor(page) || page.startsWith("side"))) ||
+                  (k === "activity" &&
+                    ["record", "latest", "decision"].includes(page))
+                    ? "active"
+                    : ""
+                }
               >
                 {v}
               </a>
@@ -999,7 +766,14 @@ export default function Site() {
         </div>
       </header>
       <main
-        className={"wrap " + (page === "overview" ? "home" : "inside")}
+        className={
+          "wrap " +
+          (page === "overview"
+            ? "home"
+            : page === "research"
+              ? "inside wide"
+              : "inside")
+        }
         key={page}
       >
         <Screen page={page} />
@@ -1007,7 +781,9 @@ export default function Site() {
       <footer className="wrap">
         <Logo />
         <span>Open research · {date(data.updated)}</span>
-        <a href="#charter">How to contribute</a>
+        <a href="#record">Track record</a>
+        <a href="#charter">Charter</a>
+        <a href="#submit">Submit evidence</a>
         <a href={repo}>
           Source code <ArrowUpRight size={15} />
         </a>

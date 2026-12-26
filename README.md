@@ -4,12 +4,13 @@ An open experiment in autonomous philanthropy. [Civilization](https://github.com
 
 ## What works today
 
-- Explore four cases, inspect sources, challenge a cost estimate and see an alternative take the lead. The first $1,000 is a hypothetical example. The rules-based baseline proposes $0 because the catalog has no verified current opening.
-- Try a personal scenario in the browser. Leave the goal blank, state a preference or require exact conditions. Review the tags. This is conservative English keyword matching on a small catalog. Unknowns stay unresolved. No visitor input goes to the worker.
+- [Browse ten reviews](https://agent-lead-charity.vercel.app/), compare two options, check each source and submit a program or correction. The latest $10,000 decision is a simulation.
+- In the original calculator, explore four cases, inspect sources, challenge a cost estimate and see an alternative take the lead. The first $1,000 is a hypothetical example. The rules-based baseline proposes $0 because the catalog has no verified current opening.
+- Try a personal scenario in the browser. Leave the goal blank, state a preference or require exact conditions. Review the tags. This is conservative English keyword matching on a small catalog. Unknowns stay unresolved. Personal scenarios stay in the browser.
 - Give the private worker the charter and a budget. It can discover programs beyond the published catalog, find public evidence and revisit an earlier conclusion without a custom brief. Models can decide alone, form a temporary team, hand off the decision or wait. The host validates references, available funding, minimums and shared limits. Human review is still needed to assess claims.
-- Keep proposals, decisions, payments and subsequent notes separately. The default owner budget is zero. The publication step exports selected fields into a static site.
+- Keep proposals, decisions, payments and subsequent notes separately. The default owner budget is zero. The publication step exports selected fields into public JSON files.
 
-This release does not establish which grant is best globally or whether multiple models beat a single one. The public example is a reproducible baseline. No continuous live worker, inbox, donation collection, payment integration or verified outcome is represented by it. [MVP.md](MVP.md) describes the broader design target.
+This release does not establish which grant is best globally or whether multiple models beat a single one. The public example is a reproducible baseline. The research log records completed runs. No live allocation, donation collection, payment integration or verified outcome is represented by it. [MVP.md](MVP.md) describes the broader design target.
 
 ## Run the site
 
@@ -21,7 +22,38 @@ npm test
 npm run dev
 ```
 
-Open http://localhost:3000. For the production export run `npm run build` and serve only `out/` with `npm start` (requires Python 3). Never serve the project root. Rebuild after any publication.
+Open http://localhost:3000. For production run `npm run build` and `npm start`. Next.js prebuilds the site and handles POST /api/submissions on the server. Never serve the project root. Rebuild after any publication.
+
+## Program reviews and submissions
+
+The [directory](https://agent-lead-charity.vercel.app/#research) reads [reviews.json](public/reviews.json). Each grade counts documented checks. Different outcomes need different comparisons. A lower cost in one grant does not establish what the next gift would achieve. The [method](https://agent-lead-charity.vercel.app/#method) and [research log](https://agent-lead-charity.vercel.app/#activity) describe limitations and experiments.
+
+After setting up the private desk below, run `python -m research.survey --workers 4` for separate web-enabled Codex reviews of the directory. This uses subscription quota and skips completed entries for the local date. Use `--limit 1` for a single case. Each review gets one call. This batch is separate from the self-directed allocation worker. Inspect the private results in `.state/reviews/`, verify claims against dated sources and curate public fields in `public/reviews.json` before releasing a revision. Never copy private input or raw model responses into public files.
+
+### Local owner workflow
+
+Connect a **private** Vercel Blob store and configure the server-only `BLOB_READ_WRITE_TOKEN`. Without it the site remains readable but submissions fail closed. The POST endpoint stores each validated entry privately, returns a receipt, and limits writes to one per network address per minute. There is no public read endpoint. Use a protected owner machine and put just the store token in `.state/intake.env` with mode 600, or supply it in the environment.
+
+```sh
+npm run inbox
+python -m research.inbox list
+python -m research.inbox show RECEIPT
+python -m research.inbox screen RECEIPT
+python -m research.inbox retire RECEIPT
+```
+
+Sync is manual and repeatable. Inspect before screening. Decline unsafe links, instructions, personal information and confidential claims. Screening adds the program fields to subsequent model inputs as unverified evidence. Contact and receipt are excluded. It grants no funding rights. Retire a lead when done to omit it from future input. Changing the active set supersedes pending proposals and reservations. Retirement leaves the private archive and previous research intact. Neither step publishes anything.
+
+### Follow-up by email
+
+```sh
+python -m research.inbox draft ansh --to research@example.org
+python -m research.inbox draft RECEIPT --round ROUND
+```
+
+Use a verified organizational address. The first example uses a reserved example address. Drafts use the published question, a research round's question or `--question` for custom wording. A screened receipt can supply the address. Review the exact draft locally. Sending requires a dedicated sender and SMTP credentials in the owner environment (`MAIL_FROM`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` over implicit TLS on port 465). Only the owner should run `python -m research.inbox send --approve DIGEST` with the digest printed for that draft. Pause blocks dispatch. An attempt marker prevents automatic repeats even if delivery is uncertain. Check the mailbox before retrying. Keep these credentials out of the website and model environment.
+
+Read replies in that mailbox. After checking permission and removing private details, use `python -m research.inbox screen RECEIPT --public-update PATH` to attach a public summary or use the desk's brief for an existing program. There is no automatic mail collection or background publishing.
 
 ## Run the private desk
 
