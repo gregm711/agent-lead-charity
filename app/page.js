@@ -29,6 +29,7 @@ import {
   Latest,
   reviewFor,
 } from "./library";
+import { Updates } from "./updates";
 import Globe from "./globe";
 import data from "../public/snapshot.json";
 import { interpret, calculate, tags } from "./plan.mjs";
@@ -731,11 +732,13 @@ const nav = {
   activity: "Research log",
   method: "Method",
   submit: "Submit",
+  updates: "Join beta",
 };
 function Screen({ page }) {
   const [route, id] = page.split("/");
   if (route === "side") return <Side id={id} />;
   if (route === "submit") return <Submit id={id} />;
+  if (page === "updates") return <Updates page />;
   if (page === "research") return <Library />;
   if (page === "method") return <Method />;
   if (page === "activity") return <Activity />;
@@ -824,6 +827,7 @@ export default function Site() {
       >
         <Screen page={page} />
       </main>
+      {page !== "updates" && !page.startsWith("submit") && <Updates />}
       <footer className="wrap">
         <Logo />
         <span>Open research · {date(data.updated)}</span>
