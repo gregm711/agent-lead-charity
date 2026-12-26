@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import {
+  Network,
   ChartScatter,
   ArrowRight,
   ArrowLeft,
@@ -32,7 +33,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Changes } from "./feedback";
-import Lookup from "./lookup";
+import Lookup, { agency } from "./lookup";
 import Share from "./share";
 import { findPrograms } from "./search.mjs";
 import { cite, Account, ratio } from "./reports";
@@ -200,10 +201,16 @@ export function HomeResearch() {
           <ArrowRight />
         </a>
       </div>
-      <a className="link text homeChart" href="#impact">
-        <ChartScatter size={18} /> Compare impact and grant size{" "}
-        <ArrowRight size={16} />
-      </a>
+      <div className="fieldLinks">
+        <a href="/usaid" className="link text homeChart">
+          <Network size={18} /> Explore the USAID funding tree{" "}
+          <ArrowRight size={16} />
+        </a>
+        <a className="link text homeChart" href="#impact">
+          <ChartScatter size={18} /> Compare impact and grant size{" "}
+          <ArrowRight size={16} />
+        </a>
+      </div>
       <section className="homeResearch">
         <div className="sectiontop">
           <h2>Program reviews</h2>
@@ -263,6 +270,9 @@ export function Library({ discover = false }) {
             " programs and funding options. Each grade covers the evidence for one intervention. It does not rate the entire organization."}
       </Heading>
       <div className="indexLinks">
+        <a className="link text" href="/usaid">
+          <Network size={16} /> USAID funding tree
+        </a>
         <a href="#impact" className="link text">
           <ChartScatter size={16} /> Impact chart
         </a>
@@ -342,7 +352,13 @@ export function Library({ discover = false }) {
         )
       ) : (
         <div className="card">
-          <h3>No matching reviews</h3>
+          {q.trim() && findPrograms([agency], q).length ? (
+            <a href="/usaid" className="link text">
+              USAID · Open the funding tree <ArrowRight size={16} />
+            </a>
+          ) : (
+            <h3>No matching reviews</h3>
+          )}
           <p>
             Try a different search or{" "}
             <a className="text" href="#submit">

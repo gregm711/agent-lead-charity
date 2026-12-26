@@ -3,6 +3,13 @@ import { useId, useState, useRef } from "react";
 import { Search, X, ArrowUpRight } from "lucide-react";
 import { findPrograms } from "./search.mjs";
 
+export const agency = {
+  id: "usaid",
+  name: "USAID",
+  finance: { entity: "United States Agency for International Development" },
+  program: "Funding tree · FY2024",
+};
+const destination = (x) => (x.id === "usaid" ? "/usaid" : "/reports/" + x.id);
 export default function Lookup({ pool, query, change, home = false }) {
   const [term, set] = useState("");
   const value = query ?? term;
@@ -11,7 +18,10 @@ export default function Lookup({ pool, query, change, home = false }) {
   const [index, select] = useState(-1);
   const id = useId(),
     input = useRef(null);
-  const matches = findPrograms(pool, value).slice(0, 5);
+  const matches = findPrograms(
+    value.trim() ? [...pool, agency] : pool,
+    value,
+  ).slice(0, 5);
   const visible = open && !!value.trim();
   const active = visible ? matches[index] : undefined;
   function edit(text) {
@@ -28,7 +38,7 @@ export default function Lookup({ pool, query, change, home = false }) {
     if (!value.trim() || !matches.length || e.nativeEvent.isComposing) return;
     if (e.key === "Enter" && visible) {
       e.preventDefault();
-      location.href = "/reports/" + (active || matches[0]).id;
+      location.href = destination(active || matches[0]);
     } else if (["ArrowDown", "ArrowUp"].includes(e.key)) {
       e.preventDefault();
       show(true);
@@ -58,13 +68,9 @@ export default function Lookup({ pool, query, change, home = false }) {
           aria-autocomplete="list"
           aria-activedescendant={active ? id + index : undefined}
           autoComplete="off"
-          aria-label={home ? "Search organizations" : "Search programs"}
+          aria-label="Search organizations"
           maxLength={100}
-          placeholder={
-            home
-              ? "Search organizations by name or EIN"
-              : "Search organizations, places or EIN"
-          }
+          placeholder="Search by organization name"
           value={value}
           onFocus={() => show(true)}
           onClick={() => show(true)}
@@ -96,7 +102,7 @@ export default function Lookup({ pool, query, change, home = false }) {
                 tabIndex={-1}
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseMove={() => select(i)}
-                href={"/reports/" + x.id}
+                href={destination(x)}
               >
                 <div>
                   <b>{x.name}</b>

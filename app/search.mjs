@@ -52,8 +52,7 @@ function near(a, b) {
 }
 function rank(x, q, flat) {
   const name = compact(x.name);
-  if (name === flat || String(x.finance?.ein || "").replace(/-/g, "") === flat)
-    return 0;
+  if (name === flat) return 0;
   const names = normalize([x.name, aliases[x.id], x.finance?.entity].join(" "));
   if (name.startsWith(flat) || names.split(" ").includes(q)) return 1;
   if (name.includes(flat) || names.includes(q)) return 2;
@@ -65,10 +64,6 @@ function rank(x, q, flat) {
     tokens.every((t) => words.some((w) => w.startsWith(t) || near(t, w)))
   )
     return 4;
-  const details = normalize(
-    [names, x.program, x.place, x.category, x.unit, x.claim].join(" "),
-  );
-  if (details.includes(q) || tokens.every((t) => details.includes(t))) return 5;
   return null;
 }
 export function findPrograms(pool, query) {

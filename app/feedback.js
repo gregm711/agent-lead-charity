@@ -10,7 +10,11 @@ import {
   issueBase,
 } from "./correction.mjs";
 import { CopyLink } from "./share";
-import book from "../public/reviews.json";
+import base from "../public/reviews.json";
+import institution from "../public/usaid.json";
+import { withAgency } from "./usaid.mjs";
+const book = withAgency(base, institution);
+export const correctionTarget = (id) => book.programs.find((x) => x.id === id);
 import history from "../public/corrections.json";
 
 async function submit(data) {
@@ -46,7 +50,7 @@ export function Feedback({ x }) {
   }
   return (
     <article>
-      <a className="link" href={x ? "/reports/" + x.id : "#ask"}>
+      <a className="link" href={x ? x.href || "/reports/" + x.id : "#ask"}>
         <ArrowLeft size={16} />
         {x ? x.name : "Ask Common Good"}
       </a>
@@ -255,7 +259,7 @@ export function Ticket({ ticket }) {
       ))}
       {x && (
         <div className="between">
-          <a className="link text" href={"/reports/" + x.id}>
+          <a className="link text" href={x.href || "/reports/" + x.id}>
             Read report <ArrowRight size={15} />
           </a>
           <a className="link" href={"#correct/" + x.id}>

@@ -1,5 +1,6 @@
 import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { describe, dollars } from "../app/usaid.mjs";
 import { card } from "../app/card.mjs";
 const book = JSON.parse(readFileSync("public/reviews.json"));
 mkdirSync("public/cards", { recursive: true });
@@ -127,3 +128,58 @@ for (const x of book.programs) {
   );
   writeFileSync("public" + path, await c.encode("png"));
 }
+
+const report = describe(
+  JSON.parse(readFileSync("public/usaid-tree.json")),
+  JSON.parse(readFileSync("public/usaid.json")),
+);
+const c = createCanvas(1200, 630),
+  g = c.getContext("2d");
+g.fillStyle = paper;
+g.fillRect(0, 0, 1200, 630);
+g.fillStyle = blue;
+g.fillRect(780, 0, 420, 630);
+function line(t, x, y, font, color = ink) {
+  g.font = font;
+  g.fillStyle = color;
+  g.fillText(t, x, y);
+}
+line("Common Good   /   FY2024", 62, 92, "600 32px DM", blue);
+line("Inside USAID", 55, 249, "400 109px News");
+line("Where did the money go?", 62, 313, "400 43px DM", gray);
+for (const [i, [key, v]] of Object.entries(
+  Object.entries(report.stats.totals),
+)) {
+  const y = 405 + 85 * Number(i);
+  line(
+    key === "contracts" ? "Contracts & vehicles" : "Financial assistance",
+    62,
+    y,
+    "600 27px DM",
+  );
+  line(dollars(v), 542, y, "600 27px DM");
+  g.fillStyle = "#e4e8f4";
+  g.fillRect(62, y + 18, 610, 10);
+  g.fillStyle = blue;
+  g.fillRect(
+    62,
+    y + 18,
+    (610 * v) /
+      (report.stats.totals.assistance + report.stats.totals.contracts),
+    10,
+  );
+}
+g.textAlign = "center";
+line("EVIDENCE SCORE", 990, 91, "600 27px DM", paper);
+for (const n of [100, report.summary.weighted]) {
+  g.beginPath();
+  g.arc(990, 302, 155, -Math.PI / 2, (Math.PI * 2 * n) / 100 - Math.PI / 2);
+  g.strokeStyle = n === 100 ? "#728bea" : "#b9ffe5";
+  g.lineWidth = 11;
+  g.stroke();
+}
+line(report.summary.weighted.toFixed(1), 990, 321, "400 113px News", paper);
+line("out of 100", 990, 373, "400 25px DM", paper);
+line(report.summary.count + " reviewed awards", 990, 529, "600 30px DM", paper);
+line("Weighted by dollars", 990, 570, "400 26px DM", paper);
+writeFileSync("public/cards/usaid.png", await c.encode("png"));

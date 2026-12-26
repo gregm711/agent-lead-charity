@@ -51,7 +51,6 @@ export function Account({ f }) {
       <h2>{f.entity}</h2>
       <small>
         {f.year} · {f.basis === "990" ? "IRS Form 990" : f.basis}
-        {f.ein ? " · EIN " + f.ein : ""}
       </small>
       <p>{cite(f.scope, f.sources)}</p>
       <div className="ledger">
@@ -132,9 +131,14 @@ export function Funding({ Heading }) {
         the reporting entity, the accounts, a fundraising claim and the evidence
         behind it.
       </Heading>
-      <a className="link text" href="#expenses">
-        Chart funding and spending <ArrowRight size={16} />
-      </a>
+      <div className="fieldLinks">
+        <a className="link text" href="/usaid">
+          Explore the USAID funding tree <ArrowRight size={16} />
+        </a>
+        <a className="link text" href="#expenses">
+          Chart funding and spending <ArrowRight size={16} />
+        </a>
+      </div>
       <div className="findings">
         <a href="#smile/accounts">
           <b>

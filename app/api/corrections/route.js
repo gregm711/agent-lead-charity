@@ -1,6 +1,9 @@
 import { put, get } from "@vercel/blob";
 import { createHash, createHmac, randomUUID } from "node:crypto";
-import book from "../../../public/reviews.json";
+import base from "../../../public/reviews.json";
+import institution from "../../../public/usaid.json";
+import { withAgency } from "../../usaid.mjs";
+const book = withAgency(base, institution);
 import history from "../../../public/corrections.json";
 import {
   correction,

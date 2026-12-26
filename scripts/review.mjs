@@ -13,7 +13,11 @@ import {
   issueBase,
 } from "../app/correction.mjs";
 process.umask(0o077);
-const book = JSON.parse(readFileSync("public/reviews.json"));
+import { withAgency, rubric } from "../app/usaid.mjs";
+const book = withAgency(
+  JSON.parse(readFileSync("public/reviews.json")),
+  JSON.parse(readFileSync("public/usaid.json")),
+);
 const history = JSON.parse(readFileSync("public/corrections.json"));
 const hash = (x) =>
   createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -144,7 +148,13 @@ async function handle(ticket, entry, prev) {
       input = { question: data.title };
     } else {
       const { field, proposal, source } = correction(entry, book);
-      input = { report, rubric: book.rubric, field, proposal, source };
+      input = {
+        report,
+        rubric: report.href ? rubric : book.rubric,
+        field,
+        proposal,
+        source,
+      };
     }
     data.reviews ??= python(input);
     for (const r of data.reviews) r.sources = r.sources.filter(publicSource);

@@ -32,7 +32,7 @@ import {
 import { Updates } from "./updates";
 import Lab from "./lab";
 import { Funding } from "./reports";
-import { Feedback, Ticket } from "./feedback";
+import { Feedback, Ticket, correctionTarget } from "./feedback";
 import Quadrants from "./quadrants";
 import Lookup from "./lookup";
 import book from "../public/reviews.json";
@@ -750,8 +750,8 @@ function Screen({ page }) {
   if (["impact", "expenses"].includes(page))
     return <Quadrants funding={page === "expenses"} />;
   if (route === "ticket" && id) return <Ticket ticket={id} />;
-  if (route === "correct" && reviewFor(id))
-    return <Feedback x={reviewFor(id)} />;
+  if (route === "correct" && correctionTarget(id))
+    return <Feedback x={correctionTarget(id)} />;
   if (route === "question") return <Feedback />;
   if (route === "side") return <Side id={id} />;
   if (route === "submit") return <Submit id={id} />;
@@ -771,7 +771,7 @@ function Screen({ page }) {
   const x = reviewFor(route);
   return x ? <Profile x={x} /> : <Overview />;
 }
-export default function Site({ initialPage = "overview" }) {
+export default function Site({ initialPage = "overview", children }) {
   const [page, set] = useState(initialPage),
     [menu, toggle] = useState(false);
   useEffect(() => {
@@ -806,6 +806,7 @@ export default function Site({ initialPage = "overview" }) {
                 href={"#" + k}
                 className={
                   page.split("/")[0] === k ||
+                  (page === "usaid" && k === "funding") ||
                   (k === "research" &&
                     (reviewFor(page.split("/")[0]) ||
                       page === "discover" ||
@@ -862,13 +863,14 @@ export default function Site({ initialPage = "overview" }) {
                   "funding",
                   "impact",
                   "expenses",
+                  "usaid",
                 ].includes(page)
               ? "inside wide"
               : "inside")
         }
         key={page}
       >
-        <Screen page={page} />
+        {children || <Screen page={page} />}
       </main>
       {page !== "updates" &&
         !page.startsWith("submit") &&

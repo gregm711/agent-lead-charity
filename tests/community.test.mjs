@@ -13,7 +13,7 @@ test("Organization matches tolerate punctuation, reordered words, typos and acro
   for (const [q, id] of [
     ["Red Cros", "redcross"],
     ["americna red croos", "redcross"],
-    ["53-0196605", "redcross"],
+
     ["st judes", "stjude"],
     ["Saint Jude", "stjude"],
     ["Médecins sans frontieres", "msf"],
@@ -27,6 +27,8 @@ test("Organization matches tolerate punctuation, reordered words, typos and acro
   ]) {
     assert.equal(findPrograms(book.programs, q)[0]?.id, id, q);
   }
+  for (const other of ["53-0196605", "530196605", "Kankakee", "smoke alarms"])
+    assert.deepEqual(findPrograms(book.programs, other), []);
   assert.equal(findPrograms(book.programs, "WWF").length, 1);
   assert.equal(findPrograms(book.programs, "notanyorganization").length, 0);
   assert.equal(findPrograms(book.programs, "").length, book.programs.length);
