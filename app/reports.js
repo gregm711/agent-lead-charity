@@ -132,6 +132,9 @@ export function Funding({ Heading }) {
         the reporting entity, the accounts, a fundraising claim and the evidence
         behind it.
       </Heading>
+      <a className="link text" href="#expenses">
+        Chart funding and spending <ArrowRight size={16} />
+      </a>
       <div className="findings">
         <a href="#smile/accounts">
           <b>

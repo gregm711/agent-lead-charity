@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import {
+  ChartScatter,
   ArrowRight,
   ArrowLeft,
   ArrowUpRight,
@@ -8,7 +9,6 @@ import {
   Check,
   ChevronRight,
   Minus,
-  Search,
   SlidersHorizontal,
   Activity as Wave,
   Compass,
@@ -31,6 +31,10 @@ import {
   LockKeyhole,
   CheckCircle2,
 } from "lucide-react";
+import { Changes } from "./feedback";
+import Lookup from "./lookup";
+import Share from "./share";
+import { findPrograms } from "./search.mjs";
 import { cite, Account, ratio } from "./reports";
 import book from "../public/reviews.json";
 import { fields, validate } from "./intake.mjs";
@@ -118,7 +122,7 @@ function List({ list }) {
         <span />
       </div>
       {list.map((x) => (
-        <a key={x.id} className="drow" href={"#" + x.id}>
+        <a key={x.id} className="drow" href={"/reports/" + x.id}>
           <div className="person">
             <Icon x={x} />
             <div>
@@ -196,6 +200,10 @@ export function HomeResearch() {
           <ArrowRight />
         </a>
       </div>
+      <a className="link text homeChart" href="#impact">
+        <ChartScatter size={18} /> Compare impact and grant size{" "}
+        <ArrowRight size={16} />
+      </a>
       <section className="homeResearch">
         <div className="sectiontop">
           <h2>Program reviews</h2>
@@ -232,34 +240,15 @@ export function Library({ discover = false }) {
     [grade, rank] = useState("All");
   const pool = programs.filter((x) => !discover || x.overlooked);
   const categories = ["All", ...new Set(pool.map((x) => x.category).sort())];
-  const list = pool.filter(
-    (x) =>
-      (cat === "All" || x.category === cat) &&
-      (grade === "All" ||
-        (x.category !== "Fund" &&
-          x.checks.reduce((a, b) => a + b, 0) === Number(grade))) &&
-      [
-        x.name,
-        x.program,
-        x.place,
-        x.claim,
-        x.unit,
-        x.category,
-        x.finance?.entity,
-        x.finance?.ein,
-        {
-          msf: "MSF Médecins Sans Frontières",
-          irc: "IRC",
-          wfp: "WFP",
-          wwf: "WWF",
-          heart: "AHA",
-          cancer: "ACS",
-          wck: "WCK",
-        }[x.id],
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
+  const list = findPrograms(
+    pool.filter(
+      (x) =>
+        (cat === "All" || x.category === cat) &&
+        (grade === "All" ||
+          (x.category !== "Fund" &&
+            x.checks.reduce((a, b) => a + b, 0) === Number(grade))),
+    ),
+    q,
   );
   return (
     <>
@@ -274,6 +263,9 @@ export function Library({ discover = false }) {
             " programs and funding options. Each grade covers the evidence for one intervention. It does not rate the entire organization."}
       </Heading>
       <div className="indexLinks">
+        <a href="#impact" className="link text">
+          <ChartScatter size={16} /> Impact chart
+        </a>
         <a href={discover ? "#research" : "#discover"} className="link text">
           <Compass size={16} />
           {discover ? "All programs" : "Under the radar"}
@@ -300,15 +292,7 @@ export function Library({ discover = false }) {
           ))}
         </div>
         <div className="searchLine">
-          <label className="search">
-            <Search size={17} />
-            <input
-              placeholder="Search name or place"
-              aria-label="Search programs"
-              value={q}
-              onChange={(e) => search(e.target.value)}
-            />
-          </label>
+          <Lookup query={q} change={search} pool={list} />
           <select
             aria-label="Evidence grade"
             value={grade}
@@ -441,6 +425,8 @@ export function Profile({ x }) {
       <Heading k={x.category + " · " + x.place} title={x.name}>
         {x.program}
       </Heading>
+      <Share x={x} />
+      <Changes x={x} />
       <section className="card prose">
         <div className="person">
           <Icon x={x} />
@@ -1147,9 +1133,16 @@ export function Submit({ id }) {
         k="Open submissions"
         title={item ? "Update a review" : "Submit a program"}
       >
-        Share public evidence about a program or correct an existing review.
-        There is no fee, and we make no promise of funding.
+        Share public evidence about a program. To correct a review,{" "}
+        <a className="text" href="#research">
+          open its report
+        </a>{" "}
+        and select “Suggest a correction”. There is no fee, and we make no
+        promise of funding.
       </Heading>
+      <a className="link text" href="#question">
+        Ask the swarm a research question <ArrowRight size={16} />
+      </a>
       <form className="card intake" onSubmit={send}>
         {item && (
           <div className="callout">

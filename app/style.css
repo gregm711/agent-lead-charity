@@ -2614,3 +2614,351 @@ details .chips {
     grid-template-columns: 1fr;
   }
 }
+
+/* Organization lookup and share sheet */
+.lookup {
+  position: relative;
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+.homeLookup {
+  margin-top: 23px;
+  max-width: 465px;
+}
+.homeLookup + .actions {
+  margin-top: 18px;
+}
+.lookup .search {
+  padding: 13px 15px;
+  min-width: 0;
+}
+.lookup input {
+  min-width: 0;
+  font-size: 16px;
+}
+.lookup button,
+.shareBox button {
+  display: inline-flex;
+  align-items: center;
+}
+.lookup svg {
+  flex: none;
+  color: var(--blue);
+}
+.suggestions {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  z-index: 12;
+  background: white;
+  border: 1px solid #d8dce3;
+  border-radius: 12px;
+  box-shadow: 0 16px 46px #13214020;
+  padding: 5px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.suggestions [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  gap: 8px;
+  text-align: left;
+  font-size: 15px;
+}
+.suggestions [aria-selected="true"],
+.suggestions [role="option"]:hover {
+  background: #eff3ff;
+  color: var(--blue);
+}
+.suggestions small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.suggestions p {
+  padding: 10px;
+  font-size: 15px;
+}
+.reportTools,
+.shareActions,
+.shareActions a,
+.shareActions button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reportTools {
+  gap: 15px 24px;
+}
+.reportTools .primary {
+  padding: 12px 17px;
+}
+.shareBox {
+  width: min(760px, 94vw);
+  border: 0;
+  border-radius: 20px;
+  color: var(--ink);
+  background: white;
+  margin: auto;
+  padding: 0;
+}
+.shareBox section {
+  padding: 20px;
+}
+.shareBox::backdrop {
+  background: #11193399;
+  backdrop-filter: blur(5px);
+}
+.shareBox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #dde1ee;
+  margin: 16px auto;
+}
+.shareBox .between {
+  margin: 0;
+}
+.shareActions {
+  justify-content: space-between;
+}
+.shareActions a,
+.shareActions button {
+  border: 1px solid #d8dce3;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+  flex: 1 0 auto;
+}
+.shareActions a:hover,
+.shareActions button:hover {
+  color: var(--blue);
+  background: #eff3ff;
+}
+@media (max-width: 620px) {
+  .shareBox section {
+    padding: 12px;
+  }
+  .shareActions a,
+  .shareActions button {
+    flex-basis: 45%;
+    font-size: 14px;
+    padding: 11px 5px;
+  }
+  .reportTools {
+    gap: 14px;
+  }
+  .reportTools .link {
+    font-size: 14px;
+  }
+}
+.tracking .link {
+  margin: 14px 20px 0 0;
+  overflow-wrap: anywhere;
+}
+.tracking p {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.tracking h3 {
+  margin: 0;
+}
+.intake select {
+  width: 100%;
+}
+.homeChart {
+  margin-top: 21px;
+}
+.plotBox {
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: white;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  margin: 22px 0 12px;
+  overflow: hidden;
+}
+.plotBox section {
+  min-width: 0;
+  padding: 30px;
+  font-size: 14px;
+}
+.plotBox section:first-child {
+  text-align: center;
+}
+.plotKey {
+  background: #f1f4ff;
+}
+.plotKey select,
+.intake select {
+  display: block;
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced3df;
+  color: var(--ink);
+  border-radius: 8px;
+  background: white;
+  margin: 10px 0 18px;
+}
+.plotKey small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.plotKey p {
+  margin: 14px 0;
+  font-size: 15px;
+}
+.plotStat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dae0f0;
+  padding: 12px 0;
+}
+.plotStat b {
+  color: var(--blue);
+  font-size: 22px;
+}
+.chartTabs a {
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 10px 14px;
+}
+.chartTabs a.selected {
+  background: var(--ink);
+  color: white;
+}
+.plot {
+  position: relative;
+  height: 330px;
+  margin: 28px 17px 48px 50px;
+  background: conic-gradient(
+    #def4eb 25%,
+    #f3f6fc 0 50%,
+    #f8f6ef 0 75%,
+    #edf1ff 0
+  );
+  border: 1px solid #dce0e7;
+}
+.plot:before,
+.plot:after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 auto;
+  border-right: 1px dashed #939eba;
+}
+.plot:after {
+  inset: 50% 0 auto;
+  border-bottom: 1px dashed #939eba;
+}
+.plot small {
+  position: absolute;
+  color: var(--muted);
+  font-size: 12px;
+}
+.plot .yt {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.plot .xt {
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+}
+.plot button {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.plot button i {
+  width: 16px;
+  height: 16px;
+  background: #5671dd;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px #1112;
+  border-radius: 100%;
+}
+.plot button[aria-pressed="true"] {
+  z-index: 2;
+}
+.plot button[aria-pressed="true"] i {
+  background: #1337d0;
+  box-shadow: 0 0 0 6px #294bd830;
+}
+.plot button span {
+  position: absolute;
+  left: 30px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.plot button .leftLabel {
+  left: auto;
+  right: 30px;
+}
+@media (max-width: 820px) {
+  .plotBox {
+    grid-template-columns: 100%;
+  }
+  .plotBox section {
+    padding: 21px 16px;
+  }
+  .plot button span {
+    font-size: 11px;
+    white-space: normal;
+    width: max-content;
+    max-width: 90px;
+    text-align: left;
+  }
+  .plot button .leftLabel {
+    text-align: right;
+  }
+  .plot {
+    margin-left: 44px;
+    height: 300px;
+  }
+  .plot button:nth-of-type(3) span {
+    top: -15px;
+  }
+  .plot .yt {
+    right: calc(100% + 6px);
+  }
+  .chartTabs a {
+    padding: 10px;
+  }
+}
+@media (max-width: 460px) {
+  .plot button:nth-of-type(4) span {
+    top: -18px;
+    text-align: left;
+    left: 8px;
+  }
+  .plot button:nth-of-type(5) span {
+    top: 24px;
+    right: 0;
+  }
+  .plot button:nth-of-type(1) span {
+    top: -14px;
+    left: 8px;
+  }
+  .plot button:nth-of-type(2) span {
+    top: 24px;
+    left: 4px;
+  }
+}

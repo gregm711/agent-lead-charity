@@ -11,7 +11,10 @@
     "inbox": "node --env-file-if-exists=.state/intake.env scripts/inbox.mjs",
     "leads": "node --env-file-if-exists=.state/intake.env scripts/alerts.mjs export",
     "alerts": "node --env-file-if-exists=.state/intake.env --env-file-if-exists=.state/alerts.env scripts/alerts.mjs",
-    "field": "node --env-file-if-exists=.state/intake.env scripts/broadcast.mjs"
+    "field": "node --env-file-if-exists=.state/intake.env scripts/broadcast.mjs",
+    "prebuild": "node scripts/cards.mjs",
+    "predev": "node scripts/cards.mjs",
+    "review": "node --env-file-if-exists=.state/intake.env scripts/review.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",
@@ -24,5 +27,8 @@
     "react-dom": "19.3.1",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1"
   }
 }

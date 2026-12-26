@@ -21,7 +21,9 @@ await mkdir(folder, { recursive: true, mode: 0o700 });
     const page = await list({ prefix, cursor, limit: 500 });
     for (const blob of page.blobs) {
       if (
-        !/^(beta|submissions)\/[0-9a-f]{64}\.json$/.test(blob.pathname) ||
+        !/^(beta|submissions|corrections|decisions)\/[0-9a-f]{64}\.json$/.test(
+          blob.pathname,
+        ) ||
         blob.size > 30000
       )
         continue;
@@ -39,10 +41,38 @@ await mkdir(folder, { recursive: true, mode: 0o700 });
         useCache: false,
       });
       if (file?.statusCode !== 200) continue;
-      const data = await new Response(file.stream).json();
+      let data = await new Response(file.stream).json();
+      const outcome = blob.pathname.startsWith("decisions/");
+      if (outcome) {
+        if (data.state !== "supported") {
+          if (
+            ["declined", "uncertain", "answered", "changed"].includes(
+              data.state,
+            )
+          )
+            await writeFile(marker, new Date().toISOString(), { mode: 0o600 });
+          continue;
+        }
+        const entry = await get(
+          blob.pathname.replace("decisions/", "corrections/"),
+          { access: "private", useCache: false },
+        );
+        if (entry?.statusCode !== 200) continue;
+        data = await new Response(entry.stream).json();
+      }
       if (data.version !== 1 || !/^[0-9a-f-]{36}$/.test(data.receipt)) continue;
       let line;
-      if (blob.pathname.startsWith("beta/")) {
+      if (outcome || blob.pathname.startsWith("corrections/")) {
+        line = data.question
+          ? "New public research request"
+          : (outcome
+              ? "Supported correction awaiting editorial review"
+              : "New correction") +
+            " — " +
+            data.program;
+        line +=
+          "\nInspect privately with npm run review -- show " + data.receipt;
+      } else if (blob.pathname.startsWith("beta/")) {
         if (data.consent !== "beta-and-research-v1") continue;
         const { email } = subscriber({ email: data.email, consent: true });
         contacts.push({
