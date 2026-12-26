@@ -67,7 +67,38 @@ def clean(x, limit=190):
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
-def primes():
+def organization_id(value, name, business_type):
+    """Keep reported organizational UEIs only. Never infer one from a name."""
+    if not value or not re.fullmatch(r"[1-9A-HJ-NP-Z][0-9A-HJ-NP-Z]{10}[0-9]", value):
+        return None
+    if re.search(r"[0-9]{9}", value):
+        return None
+    name = (name or "").strip().upper()
+    kind = (business_type or "").upper()
+    if (
+        not name
+        or hidden(name)
+        or not clean(name)
+        or re.search(
+            r"INDIVIDUAL|SOLE PROPRIET|WITHHELD|REDACTED|UNAVAILABLE|UNKNOWN|MISCELLANEOUS",
+            name + " " + kind,
+        )
+    ):
+        return None
+    # Some downstream records have no business type and contain personal names.
+    # Only retain those with an explicit organizational marker.
+    if not kind and not re.search(
+        r"\b(CORP|CORPORATION|COMPANY|INC|PLC|LLC|LTD|LIMITED|GMBH|D\.O\.O|"
+        r"UNIVERSITY|COLLEGE|INSTITUTE|FOUNDATION|HOSPITAL|ASSOCIATION|"
+        r"NGO|ORGANI[ZS]ATION|COUNCIL|DEVELOPMENT|NETWORK|HEALTH|REGION MEDICALE|"
+        r"DIRECCAO PROVINCIAL|PLATEFORME DU SECTEUR)\b",
+        name,
+    ):
+        return None
+    return value
+
+
+def primes(*, identities=None):
     groups = defaultdict(dict)
     keys = set()
     totals = {}
@@ -95,6 +126,17 @@ def primes():
                     n = "Individual or sole proprietor"
                 key = r[k.rstrip("s") + "_award_unique_key"]
                 assert r["usaspending_permalink"].endswith("/" + key + "/")
+                if identities is not None:
+                    uei = organization_id(
+                        r["recipient_uei"],
+                        n,
+                        "SOLE PROPRIETOR"
+                        if r.get("sole_proprietorship") == "t"
+                        else r.get("business_types_description", "CONTRACTOR"),
+                    )
+                    # Missing or conflicting transaction IDs disqualify the whole key.
+                    if identities.setdefault(key, uei) != uei:
+                        identities[key] = None
                 aid = r["award_id_piid" if k == "contracts" else "award_id_fain"]
                 item = groups[n].setdefault(
                     key, dict(awardId=key, id=aid, amount=0, description="", country="")
@@ -143,7 +185,7 @@ def cases(groups):
     return tasks
 
 
-def subs(groups):
+def subs(groups, identities=None):
     bykey = defaultdict(list)
     for items in groups.values():
         for key, a in items.items():
@@ -165,15 +207,21 @@ def subs(groups):
             name = r["sub_awardee_or_recipient_legal_raw"] or "Name unavailable"
             if "INDIVIDUAL" in (r["sub_business_types"] or "") or "@" in name:
                 name = "Individual or name withheld"
-            targets[0].setdefault("subs", []).append(
-                dict(
-                    name=name,
-                    date=r["sub_action_date"],
-                    amount=cents(r["subaward_amount"]),
-                    ref=last,
-                    description=clean(r["subaward_description"], 135),
-                )
+            entry = dict(
+                name=name,
+                date=r["sub_action_date"],
+                amount=cents(r["subaward_amount"]),
+                ref=last,
             )
+            if identities is not None:
+                if prime := identities.get(r["unique_award_key"]):
+                    targets[0]["uei"] = prime
+                if partner := organization_id(
+                    r["sub_awardee_or_recipient_uei"], name, r["sub_business_types"]
+                ):
+                    entry["uei"] = partner
+            entry["description"] = clean(r["subaward_description"], 135)
+            targets[0].setdefault("subs", []).append(entry)
             stats["linked"] += 1
         if not page["truncated"]:
             return dict(stats)
@@ -181,8 +229,9 @@ def subs(groups):
 
 
 def publish():
-    groups, totals, transactions = primes()
-    subcounts = subs(groups)
+    identities = {}
+    groups, totals, transactions = primes(identities=identities)
+    subcounts = subs(groups, identities)
     tree = []
     for name, items in groups.items():
         awards = sorted(items.values(), key=lambda x: -x["amount"])

@@ -1,0 +1,576 @@
+.flow {
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #d7ddec;
+  scroll-margin-top: 16px;
+  --purple: #7140cf;
+}
+.flowTop,
+.flowTools,
+.flowModes,
+.flowPicker,
+.flowPager,
+.flowKey,
+.nodeFacts,
+.nodeRole,
+.flowNote,
+.flowRecords summary,
+.flowOptions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flowTop,
+.flowTools,
+.flowOptions button {
+  justify-content: space-between;
+}
+.flowTools,
+.flowTop {
+  padding: 15px 22px;
+  flex-wrap: wrap;
+}
+.flowTools {
+  padding-top: 0;
+  font-size: 14px;
+}
+.flowTools p,
+.flowNote p,
+.flowDetail p,
+.flowEnd {
+  font-size: 15px;
+}
+.flowTools b {
+  font-weight: 550;
+  color: var(--muted);
+}
+.flowModes {
+  border-radius: 11px;
+  background: #eff2fa;
+  padding: 4px;
+  gap: 3px;
+}
+.flowModes button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.flowModes [aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 2px 5px #1f3e9a24;
+}
+.flow .link {
+  font-size: 14px;
+  color: var(--blue);
+  gap: 7px;
+  display: inline-flex;
+  align-items: center;
+}
+.flowPicker {
+  position: relative;
+  flex: 1;
+  max-width: 450px;
+  min-width: min(240px, 100%);
+  border: 1px solid #bec8e1;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: white;
+}
+.flowPicker input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 0;
+  font-size: 16px;
+  border: 0;
+  color: var(--ink);
+}
+.flowPicker:focus-within {
+  box-shadow: 0 0 0 3px #c7d3ff;
+}
+.flowPicker input:focus {
+  outline: 0;
+}
+.flowOptions {
+  background: white;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  border-radius: 10px;
+  border: 1px solid #c9d2e8;
+  max-height: 330px;
+  overflow: auto;
+  box-shadow: 0 8px 24px #1f326424;
+}
+.flowOptions p,
+.flowOptions button {
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #edf0fc;
+}
+.flowOptions button:hover {
+  background: #f2f6ff;
+}
+.flowOptions small {
+  flex: none;
+}
+.flowPager {
+  font-size: 13px;
+  color: var(--muted);
+  justify-content: center;
+}
+.flowPager button,
+.flowClose {
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid #c6cfe4;
+  border-radius: 50%;
+  height: 34px;
+  width: 34px;
+  color: var(--blue);
+}
+.flowPager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.flowPager button:enabled:hover,
+.flowClose:hover {
+  background: #e6eeff;
+}
+.flowPlot {
+  background:
+    radial-gradient(#d1daf0 0.85px, transparent 1px) 0 0/17px 17px,
+    #f4f7ff;
+  border-block: 1px solid #e0e7fa;
+  padding: 22px 12px 18px;
+}
+.flowPlot > .flowPager,
+.flowEnd {
+  margin: 18px auto 0;
+  text-align: center;
+}
+.flowRow {
+  display: flex;
+  justify-content: center;
+}
+.flowCell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 7px;
+}
+.flowNode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px 9px;
+  background: white;
+  color: var(--ink);
+  padding: 13px 16px;
+  border: 1px solid #b3c5f3;
+  box-shadow:
+    0 3px 7px #233a7010,
+    0 1px 1px #1c3c8914;
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+  border-radius: 14px;
+  transition:
+    opacity 0.16s,
+    box-shadow 0.16s;
+}
+.flowNode:hover,
+.flowNode[aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow:
+    0 0 0 2px var(--blue),
+    0 6px 16px #294bd826;
+}
+.nodeName {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  align-self: center;
+}
+.nodeRole {
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.nodeFacts {
+  grid-column: 2;
+  grid-row: 1/4;
+  align-self: center;
+  flex-direction: column-reverse;
+  font-variant-numeric: tabular-nums;
+  gap: 5px;
+  font-size: 15px;
+}
+.flowNode small {
+  grid-column: 1;
+  color: var(--muted);
+  margin: 0;
+  font-size: 12px;
+}
+.flowGrade {
+  display: inline-grid;
+  place-items: center;
+  height: 33px;
+  min-width: 33px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--grade-ink);
+  background: var(--grade-color);
+}
+.flowGrade.pending {
+  background: #ecf0f6;
+  color: #707b91;
+}
+.level0 .flowNode {
+  max-width: 350px;
+  background: #182e70;
+  color: white;
+  border-color: #102863;
+  padding: 14px 21px;
+  box-shadow: 0 4px 10px #172b6833;
+}
+.level0 .flowNode:hover,
+.level0 .flowNode[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #859ff7;
+}
+.level0 .nodeName {
+  font-size: 30px;
+  letter-spacing: -0.035em;
+}
+.level0 .nodeFacts {
+  font-size: 21px;
+}
+.level0 .nodeRole,
+.level0 small {
+  color: #d6e2ff;
+}
+.level1 .flowNode {
+  border-top: 3px solid var(--blue);
+}
+.level2 .flowNode {
+  border-style: dashed;
+}
+.level3 .nodeName {
+  font-size: 16px;
+}
+.level3 .nodeFacts {
+  flex-direction: row;
+  gap: 3px;
+}
+.flowNode.shared {
+  border: 1.5px solid #966be0;
+  background: #f5efff;
+}
+.shared .nodeRole {
+  color: var(--purple);
+}
+.flowNode.shared:hover,
+.flowNode.shared[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--purple);
+}
+.flowWires {
+  width: 100%;
+  display: block;
+  height: clamp(40px, 4vw, 59px);
+  overflow: visible;
+}
+.flowWires path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: #7796ee;
+  stroke-width: 2.5;
+}
+.flowWires .merge path {
+  stroke: #955ae1;
+}
+.flowWires .flowPulse,
+.flowWires .merge .flowPulse {
+  stroke: #fff;
+  stroke-dasharray: 5 90;
+  stroke-width: 2;
+}
+.flowWires .dim {
+  opacity: 0.18;
+}
+.flowNode.faded {
+  opacity: 0.48;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flowPulse {
+    animation: flowDown 2.8s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowPulse {
+    display: none;
+  }
+}
+@keyframes flowDown {
+  to {
+    stroke-dashoffset: -95;
+  }
+}
+.flowKey {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 14px 22px;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.flowKey i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 20px;
+  height: 3px;
+  margin-right: 3px;
+  background: #7796ee;
+}
+.flowKey span:nth-child(2) i {
+  background: #955ae1;
+}
+.flowKey span:last-child {
+  margin-left: auto;
+}
+.flowNote {
+  background: #f6f3ff;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px 22px;
+  border-radius: 0 0 22px 22px;
+  border-top: 1px solid #e5ddfb;
+}
+.flowNote svg {
+  color: var(--purple);
+  flex: none;
+}
+.flowNote b {
+  color: #432585;
+  font-size: 17px;
+}
+.flowNote p,
+.flowDetail p {
+  margin: 5px 0 10px;
+}
+.flowDetail {
+  padding: 20px 24px;
+  scroll-margin-bottom: 20px;
+  border-top: 1px solid #e4e9f5;
+}
+.flowClose {
+  float: right;
+  margin: 0 0 8px 14px;
+}
+.flowDetail h3 {
+  margin: 3px 0 8px;
+  font-size: 22px;
+}
+.flowRecords {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f5f7fe;
+  border-radius: 12px;
+}
+.flowRecords a {
+  color: var(--blue);
+  font-weight: 600;
+}
+.flowRecords summary {
+  font-size: 14px;
+  gap: 8px;
+  margin: 8px 0;
+}
+.flowRecords summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.flowRecords details[open] summary:after {
+  content: "−";
+}
+.flowRecords .flowGrade {
+  font-size: 15px;
+  height: 26px;
+  min-width: 26px;
+}
+.sub > .bRow {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 1000px) {
+  .flowNode {
+    padding: 12px;
+    gap: 5px 6px;
+  }
+  .level3 .flowNode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .level3 .nodeFacts {
+    order: -1;
+  }
+  .level3 .nodeRole {
+    font-size: 9px;
+  }
+  .flowKey span:last-child {
+    margin-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  .flow {
+    border-radius: 15px;
+  }
+  .flowTop,
+  .flowTools,
+  .flowKey,
+  .flowDetail,
+  .flowNote {
+    padding: 12px;
+  }
+  .flowTools {
+    padding-top: 0;
+  }
+  .flowTools p,
+  .flowNote p,
+  .flowDetail p {
+    font-size: 14px;
+  }
+  .flowTop {
+    justify-content: center;
+    gap: 8px;
+  }
+  .flowModes,
+  .flowPicker {
+    width: 100%;
+    max-width: 100%;
+  }
+  .flowModes button {
+    padding: 8px 4px;
+    flex: auto;
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  .flowPlot {
+    padding: 14px 3px;
+  }
+  .flowCell {
+    padding: 0 4px;
+  }
+  .flowRow:not(.level0) .flowNode {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 9px 5px;
+    max-width: 245px;
+  }
+  .flowNode .nodeFacts {
+    flex-direction: row;
+    font-size: 14px;
+    margin-top: auto;
+    order: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .level0 .flowNode {
+    max-width: 235px;
+    padding: 10px 12px;
+  }
+  .level0 .nodeFacts {
+    flex-direction: column-reverse;
+    margin: auto 0;
+    font-size: 16px;
+  }
+  .level0 .nodeName {
+    font-size: 25px;
+  }
+  .flowGrade {
+    height: 25px;
+    min-width: 25px;
+    font-size: 15px;
+    border-radius: 7px;
+  }
+  .nodeName,
+  .level3 .nodeName {
+    font-size: clamp(13px, 3.7vw, 16px);
+    -webkit-line-clamp: 3;
+  }
+  .nodeRole {
+    font-size: 9px;
+  }
+  .flowNode small {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .flowWires {
+    height: 34px;
+  }
+  .flowKey {
+    font-size: 12px;
+    gap: 6px 12px;
+  }
+  .flowNote {
+    gap: 9px;
+    border-radius: 0 0 15px 15px;
+  }
+  .flowNote b {
+    font-size: 15px;
+  }
+  .flowNote > svg {
+    display: none;
+  }
+  .flowRecords {
+    padding: 10px;
+  }
+  .flowRecords summary {
+    font-size: 12px;
+  }
+}
+
+.flow .nodeRole svg {
+  color: inherit;
+}
+.flowRecords .sourceRow {
+  display: block;
+  margin: 8px 0;
+}
+.flowRow:has(.flowCell:nth-child(4)) .nodeFacts {
+  flex-wrap: wrap;
+  max-width: 86px;
+}
+@media (min-width: 701px) and (max-width: 1080px) {
+  .flowRow:has(.flowCell:nth-child(4)) .flowNode {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .flowRow:has(.flowCell:nth-child(4)) .nodeName {
+    font-size: 15px;
+  }
+  .flowRow:has(.flowCell:nth-child(4)) .nodeFacts {
+    flex-direction: row;
+    max-width: none;
+    margin-top: auto;
+  }
+}

@@ -11,12 +11,14 @@ export function rollup(awards, reviews) {
   let weighted = 0,
     covered = 0,
     count = 0,
+    reviewed = 0,
     scoreSum = 0,
     positive = 0;
   for (const a of awards) {
+    const r = reviews[a.awardId];
+    if (r) reviewed++;
     if (a.amount <= 0) continue;
     positive += a.amount;
-    const r = reviews[a.awardId];
     if (!r) continue;
     const score = points(r);
     weighted += a.amount * score;
@@ -27,6 +29,7 @@ export function rollup(awards, reviews) {
   }
   return {
     count,
+    reviewed,
     covered,
     positive,
     checks,
@@ -35,6 +38,12 @@ export function rollup(awards, reviews) {
   };
 }
 const labels = {
+  GOAL: "GOAL",
+  PATH: "PATH",
+  "FOOD FOR THE HUNGRY, INC.": "Food for the Hungry",
+  "WORLD VISION INC.": "World Vision",
+  "SAVE THE CHILDREN FEDERATION, INC.": "Save the Children",
+  "INTERNATIONAL RESCUE COMMITTEE, INC.": "International Rescue Committee",
   "INTERNATIONAL BANK FOR RECONSTRUCTION AND DEVELOPMENT": "World Bank · IBRD",
   "UNITED NATIONS WORLD FOOD PROGRAMME": "World Food Programme",
   "THE GLOBAL FUND TO FIGHT AIDS, TUBERCULOSIS AND MALARIA (THE GLOBAL FUND)":
@@ -87,6 +96,8 @@ export function label(name) {
     )
   );
 }
+export const subURL = (ref) =>
+  "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=" + ref;
 export const awardURL = (key) =>
   "https://www.usaspending.gov/award/" + encodeURIComponent(key) + "/";
 export const dollars = (cents, full = false) =>
@@ -104,9 +115,14 @@ export function describe(tree, report) {
     tree.groups.flatMap((g) => g.awards),
     report.awards,
   );
+  const seen = new Set();
   const actions = [report.agency, report.awards, report.partners]
     .flatMap((r) => Object.values(r))
-    .reduce((s, r) => s + r.webActions, 0);
+    .reduce((s, r) => {
+      if (r.reviewGroup && seen.has(r.reviewGroup)) return s;
+      if (r.reviewGroup) seen.add(r.reviewGroup);
+      return s + r.webActions;
+    }, 0);
   return { ...report, stats: tree.stats, summary, actions };
 }
 

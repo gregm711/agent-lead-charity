@@ -1214,6 +1214,1370 @@
         "Kit delivery counts establish no counterfactual estimate of additional diagnoses or health improvements [3].",
         "No matched expenditure and attributable beneficiary outcome estimates support a defensible cost-effectiveness calculation [1][3]."
       ]
+    },
+    "CONT_AWD_7200AA18C00074_7200_-NONE-_-NONE-": {
+      "title": "Strengthening medicine systems in developing countries",
+      "finding": "Management Sciences for Health’s MTaPS contract supported pharmaceutical systems and access to medicines [1]. WHO listed USAID MTaPS among the organizations supporting Côte d’Ivoire’s antimicrobial resistance awareness campaign in November 2023 [2]. That confirms a role in a specific event during FY2024.",
+      "limit": "Several partners supported the event [2]. Their participation alone cannot establish improved access to medicines, health benefits or value for money.",
+      "sources": [
+        {
+          "title": "USAID MTaPS program · contract 7200AA18C00074",
+          "url": "https://www.mtapsprogram.org/wp-content/uploads/2024/02/MTaPS-Q1Y6-FINAL-1.pdf"
+        },
+        {
+          "title": "WHO Côte d’Ivoire antimicrobial resistance awareness week 2023",
+          "url": "https://www.afro.who.int/node/18631"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "WHO documented MTaPS support for Côte d’Ivoire’s campaign during FY2024 [2].",
+        "No independent performance evaluation or audit of this specific program was verified.",
+        "No credible counterfactual established patient benefits attributable to MTaPS.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established."
+      ],
+      "webActions": 14
+    },
+    "ASST_NON_720BHA24CA00014_072": {
+      "title": "Emergency health, nutrition and protection in eastern DR Congo",
+      "finding": "USAID committed a net $26 million in FY2024 to Save the Children Federation under award 720BHA24CA00014 for 24 months of emergency health, nutrition, protection, water, sanitation and hygiene assistance in Ituri, North Kivu and South Kivu [1][2]. Public records identify the intended consortium response, but the review could not verify service delivery or beneficiary outcomes specifically attributable to this award [2].",
+      "limit": "The award appeared on a March 2025 termination list [3], although later administrative revisions were recorded [2]. Neither establishes how much assistance reached people. The FY2024 commitment alone cannot demonstrate value for money [1][2].",
+      "sources": [
+        {
+          "title": "USAspending — Save the Children Federation award 720BHA24CA00014",
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA24CA00014_072/"
+        },
+        {
+          "title": "HigherGov — Cooperative agreement 720BHA24CA00014 and subaward records",
+          "url": "https://www.highergov.com/grant/720BHA24CA00014/"
+        },
+        {
+          "title": "USAID terminated awards list, March 2025, page 321",
+          "url": "https://punchbowl.news/wp-content/uploads/USAID-Terminated-Awards_2025-03-06_Clean.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "No delivery report beyond award records was verified for this specific consortium response.",
+        "No independent evaluation or performance audit of this award was located, and the termination list does not assess effectiveness [3].",
+        "No matched comparison group or credible counterfactual analysis established benefits attributable to this program.",
+        "Neither attributable beneficiary outcomes nor matched implementation costs were verified, preventing a defensible cost-effectiveness estimate."
+      ],
+      "webActions": 9
+    },
+    "CONT_AWD_7200AA19C00080_7200_-NONE-_-NONE-": {
+      "title": "Mobilizing private investment in developing countries",
+      "finding": "Palladium’s CATALYZE contract supported blended financing to attract private investment in developing countries. [1] Its Western Balkans activity reported $200 million in financing for over 2,000 small and medium-sized businesses across its lifetime. [2][3] In Albania, a specialized loan product delivered $2 million to footwear and apparel businesses from 2020 through September 2024. [2]",
+      "limit": "Regional reporting corroborates the financing figures but largely repeats program claims. [3] These cumulative figures cannot establish how much investment would otherwise have occurred, whether businesses benefited sustainably, or the value of FY2024 commitments. [2][3]",
+      "sources": [
+        {
+          "url": "https://www.highergov.com/contract/7200AA19C00080/",
+          "title": "HigherGov · Palladium CATALYZE contract 7200AA19C00080"
+        },
+        {
+          "title": "USAID CATALYZE: Twelve 2024 Highlights Across Twelve Activities",
+          "url": "https://catalyze-comms.medium.com/usaid-catalyze-twelve-2024-highlights-across-twelve-activities-e17be8682d16"
+        },
+        {
+          "title": "WebMind Serbia — Completion of USAID CATALYZE Engines of Growth",
+          "url": "https://web-mind.rs/vesti/uspesno-zavrsen-projekat-usaid-catalyze-engines-of-growth/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Program reporting documents delivered financing through September 2024, with regional coverage corroborating broader activity totals. [2][3]",
+        "No independent evaluation or audit assessing this program’s performance was verified.",
+        "No credible counterfactual establishes additional financing or attributable benefits for people.",
+        "No matched cost and attributable beneficiary outcome estimates support a defensible cost-effectiveness calculation."
+      ],
+      "webActions": 19
+    },
+    "ASST_NON_7200AA20CA00009_072": {
+      "title": "Improving health data systems across multiple countries",
+      "finding": "USAID’s cooperative agreement with JSI funded the CHISU program to improve health data systems [1][2]. DHIS2 credits CHISU with contributing to a 2024 update of a data quality tool for Burkina Faso and Zambia [4]. Separately, a review described CHISU training in Ghana and a rise in agreement between registers and digital records from 51% to 85% [3].",
+      "limit": "The Ghana figures lack a documented counterfactual or clear FY2024 timing. [3] The assessment tool involved multiple partners and separate Global Fund financing. [4] Neither example establishes attributable health benefits or value for money.",
+      "sources": [
+        {
+          "title": "USAspending — Cooperative Agreement 7200AA20CA00009",
+          "url": "https://www.usaspending.gov/award/ASST_NON_7200AA20CA00009_072/"
+        },
+        {
+          "title": "HigherGov — JSI Research & Training Institute CHISU award",
+          "url": "https://www.highergov.com/grant/7200AA20CA00009/"
+        },
+        {
+          "title": "Rethink Priorities — Data systems for malaria burden estimation",
+          "url": "https://rethinkpriorities.org/wp-content/uploads/2025/05/Public-Data-systems-for-malaria-burden-estimation-1.pdf"
+        },
+        {
+          "title": "DHIS2 — Improving data quality in Burkina Faso with the DHIS2 Supervision app",
+          "url": "https://dhis2.org/improving-data-quality-in-burkina-faso-with-the-dhis2-supervision-app/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "DHIS2 identifies CHISU as a contributor to the 2024 software update [4].",
+        "The external malaria review summarizes CHISU activities without independently evaluating the program’s performance or shortcomings. [3]",
+        "Reported improvements in record accuracy do not establish causal health benefits for people. [3]",
+        "No matched expenditure and attributable beneficiary outcome support a defensible cost-effectiveness estimate. [1][3][4]"
+      ],
+      "webActions": 12
+    },
+    "ASST_NON_72030624CA00002_072": {
+      "title": "Youth education and civic engagement in Afghanistan",
+      "finding": "USAID committed a net $21,289,092 in FY2024 to CARE’s Afghanistan Integrated Youth Activity, which aimed to support education and civic engagement [1][2]. CARE requested quotes for equipment in December 2024, after the fiscal year ended [3]. The review found no documentation of completed training or outcomes for participants.",
+      "limit": "The grant later appeared on a 2025 termination list [2]. The equipment solicitation establishes preparation alone [3]. Delivery and value for money remain uncertain.",
+      "sources": [
+        {
+          "title": "USAspending — Cooperative agreement 72030624CA00002",
+          "url": "https://www.usaspending.gov/award/ASST_NON_72030624CA00002_072/"
+        },
+        {
+          "title": "HigherGov — List of Terminated USAID Contracts and Grants",
+          "url": "https://www.highergov.com/news/list-of-terminated-usaid-contracts-and-grants-6265029/"
+        },
+        {
+          "title": "CARE Afghanistan — AIYA equipment request for quotation, December 2024",
+          "url": "https://download.acbar.org/files/files/2793683339.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "CARE’s procurement notice does not establish completed purchases or services delivered to participants [3].",
+        "The list of terminated grants does not assess the program’s performance [2].",
+        "No program-specific comparison group or credible counterfactual evidence of beneficiary gains was found.",
+        "Neither actual program expenditure nor attributable beneficiary outcomes could be verified."
+      ],
+      "webActions": 16
+    },
+    "CONT_AWD_72044021C00001_7200_-NONE-_-NONE-": {
+      "title": "Helping small businesses compete and grow in Vietnam",
+      "finding": "Deloitte’s contract funded Vietnam’s Improving Private Sector Competitiveness project to strengthen business management, technology adoption and market access. [1] A September 2024 project summary reported targeted branding support for 35 pioneering enterprises. [2] Vietnamese manufacturer Cát Vạn Lợi separately confirmed that the project delivered workplace instruction training for its managers on September 18, 2024. [3]",
+      "limit": "The enterprise count covers cumulative project activity [2]. An external assessment was scheduled, but its project description provides no findings on lasting benefits or value for money [4].",
+      "sources": [
+        {
+          "title": "USAID Improving Private Sector Competitiveness — contract award notice",
+          "url": "https://www.highergov.com/contract-opportunity/usaid-improving-priv-72044020r00001-award-72044021c00001-deloitte-consulting-llp-cd6df/"
+        },
+        {
+          "title": "MBI — A Snapshot of IPSCs Accomplishments, September 2024",
+          "url": "https://mbi.net.vn/a-snapshot-of-ipscs-accomplishments.html"
+        },
+        {
+          "title": "Cát Vạn Lợi — Factory training supported by USAID IPSC, September 2024",
+          "url": "https://www.catvanloi.com/tang-cuong-hieu-suat-va-hieu-qua-tai-nha-may-cat-van-loi-voi-su-ho-tro-cua-usaid-ipsc.html"
+        },
+        {
+          "title": "PEAPROS — Assessment of IPSC technical assistance for small and growing businesses",
+          "url": "https://peapros.com/du-an-page/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "A participating Vietnamese manufacturer confirmed actual management training during FY2024. [3]",
+        "The external evaluator describes its assignment but publishes no assessment findings on the cited page. [4]",
+        "Reported assistance and training lack a credible comparison establishing attributable benefits for people. [2][3]",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness. [2][4]"
+      ],
+      "webActions": 22
+    },
+    "ASST_NON_7200AA18CA00040_072": {
+      "title": "Fighting neglected tropical diseases in Africa, Asia and Haiti",
+      "finding": "RTI’s Act to End NTDs East program supported national disease control, treatment campaigns and surveillance [1][2][3]. In October 2023, teams surveyed four districts in Mozambique for trachoma [2]. In Vietnam, the program supported prevalence surveys [3][4]. WHO validated Vietnam’s elimination of trachoma as a public health problem in October 2024, after FY2024 ended [4].",
+      "limit": "Insecurity restricted access in Mozambique [2]. Vietnam’s progress reflected decades of national and partner efforts [4]. Neither result establishes the grant’s incremental health benefits or whether its FY2024 commitments represented good value.",
+      "sources": [
+        {
+          "title": "RTI pharmaceutical procurement document identifying cooperative agreement 7200AA18CA00040",
+          "url": "https://www.rti.org/sites/default/files/ghg-fy23-001_rti_ntd_projects_-_pharmaceutical_procurement.2.pdf"
+        },
+        {
+          "title": "RTI — Eliminating NTDs Amidst Conflict and Insecurity",
+          "url": "https://www.rti.org/insights/eliminating-ntds-amidst-conflict"
+        },
+        {
+          "title": "RTI — Vietnam eliminates trachoma as a public health problem",
+          "url": "https://www.rti.org/news/vietnam-eliminates-trachoma-public-health-problem"
+        },
+        {
+          "title": "WHO — Viet Nam eliminates trachoma as a public health problem",
+          "url": "https://www.who.int/news/item/21-10-2024-viet-nam-eliminates-trachoma-as-a-public-health-problem"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "RTI documented completed FY2024 surveys in Mozambique, and WHO corroborated the named program’s involvement in Vietnam [2][4].",
+        "WHO validated Vietnam’s national achievement, but no independent evaluation or audit of Act East itself was identified [4].",
+        "No credible counterfactual separated Act East’s contribution from national and other partners’ efforts [3][4].",
+        "No matched expenditure and attributable health outcome estimates were identified, and federal obligations cannot substitute for actual costs."
+      ],
+      "webActions": 14
+    },
+    "CONT_AWD_72051419F00015_7200_7200AA18D00003_7200": {
+      "title": "Land titles and restitution for rural households in Colombia",
+      "finding": "ARD’s Land for Prosperity activity supported land titling and restitution for conflict-affected Colombian households. [1][2] In January 2024, municipal authorities delivered property titles to 40 families in El Carmen de Bolívar with program support. [3] A February 2024 program account also reported seven coffee-growing families receiving farm titles in Caldono through a joint initiative. [4]",
+      "limit": "USAID’s inspector general sampled the Land for Prosperity activity in a broader compliance audit [2]. Its findings on management controls apply to the wider review. The reported titles alone cannot establish household welfare gains [3][4].",
+      "sources": [
+        {
+          "title": "USAspending — ARD, Inc. award 72051419F00015",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_72051419F00015_7200_7200AA18D00003_7200/"
+        },
+        {
+          "title": "USAID OIG — Colombia assistance compliance and internal management audit, May 2025",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-05/Final%20Audit%20Report%20-%20Colombia_%20USAID%20Complied%20with%20U.S.%20Laws%20Limiting%20Assistance%20but%20Could%20Strengthen%20Internal%20Management%20Activities%20%281-000-25-001-P%29.pdf"
+        },
+        {
+          "title": "Mundo Noticias — Property titles delivered to 40 families in El Carmen de Bolívar",
+          "url": "https://mundonoticias.com.co/entregan-titulos-de-propiedad-a-40-familias-en-carmen-de-bolivar-con-apoyo-de-usaid/"
+        },
+        {
+          "title": "Tenure Security — Coffee Guild Gets Behind Rural Land Rights",
+          "url": "https://tenuresecurity.org/coffee-guild-gets-behind-rural-land-rights/"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "Local reporting and a program account document actual title deliveries during the award period. [3][4]",
+        "USAID’s independent inspector general explicitly sampled Land for Prosperity in its compliance audit, although its negative findings concerned wider management controls. [2]",
+        "No verified counterfactual establishes how the program changed household welfare or tenure security. [3][4]",
+        "The FY2024 net obligation is a commitment, and no matched expenditure and attributable beneficiary outcome estimate was verified. [1][3][4]"
+      ],
+      "webActions": 16
+    },
+    "ASST_NON_720BHA24IO00031_072": {
+      "title": "Worldwide humanitarian coordination and needs assessment",
+      "finding": "USAID award 720BHA24IO00031 supported worldwide humanitarian coordination, information management and needs assessments through OCHA [1]. In June 2024, OCHA launched a data service providing standardized humanitarian indicators across 25 countries [2]. This demonstrates delivery within its wider information management work, although the public evidence does not establish that this particular award financed the service [1][2].",
+      "limit": "A 2021 independent assessment identified underinvestment in evaluation and weak corporate risk management [3]. It predates this award, whose specific benefits and value for money remain unverified [1][2].",
+      "sources": [
+        {
+          "title": "HigherGov — USAID grant 720BHA24IO00031",
+          "url": "https://www.highergov.com/grant/720BHA24IO00031/"
+        },
+        {
+          "title": "OCHA Centre for Humanitarian Data — Announcing the HDX Humanitarian API",
+          "url": "https://centre.humdata.org/announcing-the-hdx-humanitarian-api/"
+        },
+        {
+          "title": "MOPAN — Independent assessment of OCHA",
+          "url": "https://www.mopan.org/en/our-work/performance-evidence/ocha.html"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "OCHA’s data service demonstrates agency activity, but the review could not link it to this award [1][2].",
+        "MOPAN assessed OCHA institutionally in 2021, before this award began [3].",
+        "No credible counterfactual establishes benefits to people attributable to this program.",
+        "No matched expenditure and attributable beneficiary outcome support a defensible cost-effectiveness estimate."
+      ],
+      "webActions": 10
+    },
+    "ASST_NON_7200GH22IO00005_072": {
+      "title": "Global animal disease surveillance and outbreak preparedness",
+      "finding": "USAID awarded FAO a five-year global health grant beginning in September 2022 [1][2]. FAO announced a corresponding 2022–2027 Global Health Security Programme to strengthen animal disease surveillance and outbreak preparedness [3]. In July 2024, FAO reported training 158 animal health officials across Nepal’s Koshi Province in epidemiological reporting under that programme [4].",
+      "limit": "The dates, donor and recipient align, but FAO’s announcement and training report omit the award number [3][4]. The link to this particular award remains uncertain. The evidence cannot establish the award’s impact or value for money.",
+      "sources": [
+        {
+          "title": "USAspending federal award 7200GH22IO00005",
+          "url": "https://www.usaspending.gov/award/ASST_NON_7200GH22IO00005_072/"
+        },
+        {
+          "title": "HigherGov – FAO grant 7200GH22IO00005",
+          "url": "https://www.highergov.com/grant/7200GH22IO00005/"
+        },
+        {
+          "title": "FAO announces five-year Global Health Security Programme grant",
+          "url": "https://www.fao.org/newsroom/detail/new-usaid-grant-will-boost-fao-s-efforts-to-strengthen-global-health-security-and-agrifood-systems/"
+        },
+        {
+          "title": "FAO Asia-Pacific animal health activities, 29 July–9 August 2024",
+          "url": "https://www.fao.org/ectad/asiapacific/news-and-events/news/news-roundup-29-july-to-9-august-2024/en"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "FAO confirms training under a similar five-year program [3][4]. The award record provides too little detail to verify the match [1][2].",
+        "No independent evaluation or audit of this specific programme was located.",
+        "Training counts provide no credible counterfactual evidence of improved human health.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established."
+      ],
+      "webActions": 13
+    },
+    "CONT_AWD_72062022C00001_7200_-NONE-_-NONE-": {
+      "title": "Improving early-grade reading in Nigeria",
+      "finding": "USAID contracted Creative Associates to improve reading among first- and second-grade pupils in selected Nigerian states [1]. Bauchi’s education ministry confirms reading assessments in 50 schools [2]. Implementing partner Connected Development reports training 340 school monitoring team members and 348 community members in budgeting and resource mobilization across Bauchi and Sokoto during 2022–2024 [3].",
+      "limit": "The 3.5 million pupils figure was a program target [4]. The state and partner reports document activities without establishing attributable reading gains or value for money [2][3].",
+      "sources": [
+        {
+          "title": "GovTribe — USAID LEARN to Read contract award 72062022C00001",
+          "url": "https://govtribe.com/opportunity/federal-contract-opportunity/leveraging-education-assistance-resources-in-nigeria-learn-to-read-activity-72062022c00001"
+        },
+        {
+          "title": "Bauchi State Ministry of Education — LEARN Project Achievements",
+          "url": "https://bauchimoe.org/achievements/"
+        },
+        {
+          "title": "Connected Development — Education and Youth Empowerment, LEARN to Read",
+          "url": "https://www.connecteddevelopment.org/education-youth-empowerment/"
+        },
+        {
+          "title": "Creative Associates International — Nigeria LEARN to Read",
+          "url": "https://www.creativeassociatesinternational.com/past-programs/nigeria-learn-to-read/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Bauchi’s education ministry confirms completed reading assessments and school monitoring support under LEARN to Read [2].",
+        "No completed independent evaluation or audit of this specific program was located.",
+        "No credible comparison establishes how much pupils’ reading improved because of this program.",
+        "No matched expenditure and attributable reading outcome data establish a defensible cost per additional proficient reader."
+      ],
+      "webActions": 10
+    },
+    "ASST_NON_720BHA24GR00230_072": {
+      "title": "Emergency food and cash assistance in Sudan",
+      "finding": "USAID committed $31,753,814 in FY2024 for the Norwegian Refugee Council’s market-based response to hunger and displacement in Sudan, beginning August 2024 [1]. NRC reported supporting over 900 Darfur bakeries and providing nearly 23,000 people with cash for food during calendar 2024 [2]. These wider program figures do not establish delivery under this specific grant.",
+      "limit": "An external evaluation found that supported bakeries generally considered benefits unsustainable after assistance ended [3]. Its broader coverage and the absence of grant-specific outcomes prevent a reliable assessment of this award’s value.",
+      "sources": [
+        {
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA24GR00230_072/",
+          "title": "USAspending · Sudan response grant 720BHA24GR00230"
+        },
+        {
+          "title": "Norwegian Refugee Council Sudan Annual Report 2024",
+          "url": "https://www.nrc.no/globalassets/pdf/annual-reports/2024/sudan/nrc-sudan-annual-report-2024_v2.pdf"
+        },
+        {
+          "title": "Consilient Research — Cash and Markets Evaluation, Sudan",
+          "url": "https://www.nrc.no/globalassets/pdf/evaluations/cash-and-markets-programming-sudan-external-evaluation/cash-and-markets-evaluation---sudan.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "NRC documented related delivery, but its annual figures do not isolate the named response after the grant began [1][2].",
+        "The independent evaluation examined NRC’s wider Sudan cash and markets portfolio without establishing coverage of this specific program [3].",
+        "No matched causal comparison establishes how much hunger this intervention prevented [3].",
+        "Neither attributable outcomes nor corresponding program expenditures were verified, precluding a defensible cost per outcome [1][2][3]."
+      ],
+      "webActions": 16
+    },
+    "ASST_NON_7200AA20CA00007_072": {
+      "title": "Private maternal and child healthcare and family planning worldwide",
+      "finding": "Population Services International’s MOMENTUM Private Healthcare Delivery award supported private providers and public-private coordination for maternal, child and reproductive healthcare [1]. In Nepal, the implementing partner reported supporting 916 service delivery sites. In September 2024, 779 sites met adolescent contraceptive service readiness standards and 718 met minimum family planning counseling and service standards [2].",
+      "limit": "External evaluators found that efforts to generate demand in Nepal were confined to health facilities [1]. Readiness measures cannot establish improved health outcomes or how much this country component achieved per dollar [2].",
+      "sources": [
+        {
+          "title": "Data for Impact — MOMENTUM Private Healthcare Delivery Midterm Performance Evaluation, September 2024",
+          "url": "https://www.data4impactproject.org/wp-content/uploads/2024/11/MPHD-Final-Report_TR-24-583-D4I_508.pdf"
+        },
+        {
+          "title": "Nepal CRS Company — MOMENTUM Private Healthcare Delivery Nepal",
+          "url": "https://crs.org.np/public/index.php/project/momentum-private-healthcare-delivery-nepal-mphd"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "The Nepal implementing partner documented provider training, coaching and September 2024 facility assessments [2].",
+        "Data for Impact independently evaluated award 7200AA20CA00007 and identified implementation weaknesses [1].",
+        "Neither source establishes attributable health benefits using a credible counterfactual.",
+        "No matched expenditure and attributable beneficiary outcome estimate was verified."
+      ],
+      "webActions": 22
+    },
+    "CONT_AWD_72027822C00001_7200_-NONE-_-NONE-": {
+      "title": "Women's employment and leadership in Jordan",
+      "finding": "USAID committed a net $10.59 million in FY2024 to EnCompass’s Makanati activity, supporting women’s employment and leadership in Jordan [1]. In February 2024, the Jordan Hotels Association reported holding two sessions on childcare feasibility and one on women’s hotel employment [2]. A separate $81,000 Makanati media project began in May 2024 [3].",
+      "limit": "The sessions demonstrate delivery, but provide no evidence of additional jobs or improved retention [2]. The media project faced a funding freeze in January 2025 [3]. Overall employment benefits and value for money remain unverified.",
+      "sources": [
+        {
+          "title": "USAspending — EnCompass LLC contract 72027822C00001",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_72027822C00001_7200_-NONE-_-NONE-/"
+        },
+        {
+          "title": "Jordan Hotels Association — Makanati Project funded by USAID",
+          "url": "https://johotels.org/makanati-project/"
+        },
+        {
+          "title": "Arab News — What shutdown of USAID programs means for vulnerable Arab countries",
+          "url": "https://www.arabnews.com/middle-east/what-shutdown-of-usaid-programs-means-for-vulnerable-arab-countries-2592440"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The Jordan Hotels Association documented three Makanati sessions during FY2024 [2].",
+        "No independent program evaluation or performance audit was located.",
+        "No credible counterfactual established additional employment or leadership outcomes attributable to Makanati.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established for a defensible cost-effectiveness calculation."
+      ],
+      "webActions": 7
+    },
+    "CONT_AWD_72MC1019M00011_7200_GS35F518GA_4732": {
+      "title": "Operating and maintaining USAID’s IT systems",
+      "finding": "USAID contracted NTT DATA to operate and maintain its IT systems [1]. A January 2021 manual identifies this exact contract and documents work on the partner vetting portal [2]. GAO identified NTT as the incumbent in FY2024 [3]. USAID recorded $90.02 million in net commitments for FY2024 [1].",
+      "limit": "The manual predates FY2024 [2]. GAO reviewed a procurement dispute [3]. Neither source reports the contractor’s FY2024 service quality, uptime or value for money.",
+      "sources": [
+        {
+          "title": "USAspending — Delivery Order 72MC1019M00011",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_72MC1019M00011_7200_GS35F518GA_4732/"
+        },
+        {
+          "title": "USAID — PVS Portal User Manual, January 2021",
+          "url": "https://ngoportal.usaid.gov/NGO/help/PVSPortalUserManual.pdf"
+        },
+        {
+          "title": "GAO — NTT DATA Services Federal Government, LLC, November 18, 2024",
+          "url": "https://www.gao.gov/assets/880/873248.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The 2021 manual bears contract 72MC1019M00011 [2]. Credit covers that specific deliverable over the contract period only.",
+        "GAO assessed procurement procedures without evaluating the incumbent contract’s operational performance [3].",
+        "No credible counterfactual assessment demonstrated benefits to people attributable to this contract.",
+        "No matched expenditure and attributable beneficiary outcome evidence supports a cost-effectiveness calculation."
+      ],
+      "webActions": 9
+    },
+    "ASST_NON_AIDOAAA1700017_072": {
+      "title": "Breakthrough ACTION global public health communication",
+      "finding": "USAID funded Johns Hopkins University’s Breakthrough ACTION program to encourage healthier behaviors through communication and community engagement [1][3]. In Nigeria, the program developed two interactive telephone games covering maternal and child health, nutrition and infectious diseases. By March 2024, Johns Hopkins reported more than one million players cumulatively since March 2020, demonstrating substantial engagement [2].",
+      "limit": "Independent evaluators identified financing and technical capacity gaps threatening sustainability [3]. A Nigerian cost-effectiveness study compared regional approaches, but its causal assumptions and attributable outcomes could not be verified from the accessible abstract [4].",
+      "sources": [
+        {
+          "title": "USAspending — Johns Hopkins University award AIDOAAA1700017",
+          "url": "https://www.usaspending.gov/award/ASST_NON_AIDOAAA1700017_072/"
+        },
+        {
+          "title": "Johns Hopkins — CCP Finds that a Little Technology is Game-Changing in Nigeria",
+          "url": "https://ccp.jhu.edu/2024/03/11/nigeria-game-dumb-phone-infectious-diseases-family-planning/"
+        },
+        {
+          "title": "GH EvaLS — Mid-Term Performance Evaluation of Breakthrough ACTION",
+          "url": "https://ghevals.meandahq.com/wp-content/uploads/2021/12/GH_EVALS_BA_MTE_FINAL_REPORT_210720_508.pdf"
+        },
+        {
+          "title": "Avenir Health — Cost-effectiveness analysis comparing integrated and malaria-only social and behavior change programming in Nigeria",
+          "url": "https://knowledgecommons.popcouncil.org/focus_sexual-health-repro-choice/202/"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "Johns Hopkins documented use of the Nigerian telephone games through December 2023 [2].",
+        "An external USAID-commissioned evaluation assessed Breakthrough ACTION and identified sustainability and collaboration weaknesses [3].",
+        "Engagement counts establish participation, while the accessible comparative study summary does not establish attributable health improvements [2][4].",
+        "The regional economic study’s underlying attribution assumptions could not be verified, and the FY2024 obligation cannot establish cost per health outcome [1][4]."
+      ],
+      "webActions": 21
+    },
+    "ASST_NON_7200AA19CA00006_072": {
+      "title": "HIV prevention and care for women and children worldwide",
+      "finding": "Pact’s ACHIEVE project supported HIV prevention and care [1]. A Tanzania study linked to this grant analyzed 26,257 children in 2021–2023. Among 4,809 children with detectable viral loads at baseline, a matched analysis estimated a 10 percentage point increase in the probability of reaching an undetectable viral load after receiving at least one intervention [2].",
+      "limit": "Pact employees coauthored the study. Matching can leave differences between groups that researchers did not measure [2]. This earlier result does not establish the benefit of FY2024 commitments or performance in other countries [1][2].",
+      "sources": [
+        {
+          "title": "Pact — ACHIEVE global project overview",
+          "url": "https://www.pactworld.org/achieve"
+        },
+        {
+          "title": "PLOS ONE — Evaluating viral rebound and suppression among children in Tanzania’s ACHIEVE project",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0349141"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "reasons": [
+        "Clinical records and intervention data verify delivery in Tanzania under the exact award [2].",
+        "The peer-reviewed study involved Pact employees, and no qualifying independent program assessment was verified [2].",
+        "The estimated effect was 10 percentage points (95% confidence interval 4–16) under the assumption that matching accounted for relevant differences between groups [2].",
+        "No matched expenditure and attributable clinical outcome calculation was verified [2]."
+      ],
+      "webActions": 9
+    },
+    "CONT_AWD_720BHA24F50056_7200_7200AA22A00002_7200": {
+      "title": "Supplementary food for World Food Programme nutrition programs",
+      "finding": "USAID committed $2,998,010 in FY2024 to purchase 1,018 metric tons of ready-to-use supplementary food from Edesia for World Food Programme programs under Call 25 [1][2]. Edesia subsequently reported resuming food shipments in February 2025 [3]. No public evidence located confirms delivery of this specific order, its destination, or resulting nutritional improvements.",
+      "limit": "A 2025 stop-work interruption affected Edesia’s broader operations [3]. Neither subsequent shipping reports nor contract modifications establish fulfillment of this order [2][3]. Its humanitarian value remains unverified.",
+      "sources": [
+        {
+          "title": "USAspending — Edesia contract 720BHA24F50056",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_720BHA24F50056_7200_7200AA22A00002_7200/"
+        },
+        {
+          "title": "GovTribe — Procurement of 1,018 MT of RUSF for WFP programs",
+          "url": "https://govtribe.com/award/federal-contract-award/bpa-call-7200aa22a00002-720bha24f50056"
+        },
+        {
+          "title": "The Boston Globe — Edesia resumes shipping food as USAID rescinds stop-work order",
+          "url": "https://www.bostonglobe.com/2025/02/06/metro/ri-based-edesia-resumes-shipping-food-usaid-rescinds-stop-work-order/"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Edesia’s subsequent shipping announcement does not identify this order or its receiving program [3].",
+        "No independent audit or evaluation of the matched procurement or receiving program was located.",
+        "No credible counterfactual assessment establishes nutritional benefits attributable to this program.",
+        "The obligation establishes a procurement commitment [2], but no attributable beneficiary outcomes support a cost-effectiveness calculation."
+      ],
+      "webActions": 9
+    },
+    "ASST_NON_720BHA23GR00094_072": {
+      "title": "Food security and emergency relief in DR Congo",
+      "finding": "ACTED’s award supported food assistance, agriculture, shelter, water and sanitation, and humanitarian analysis in the Democratic Republic of the Congo [1][2]. In May 2024, ACTED completed a needs assessment under the matching program across 14 villages, estimating a population of 8,045 households [3]. This verifies assessment work, but does not establish how many households received relief or experienced improved food security.",
+      "limit": "ACTED assessed needs before any program effects could be inferred [3]. The independent audit covered a wider portfolio [4]. The evidence leaves this grant’s impact and value for money uncertain.",
+      "sources": [
+        {
+          "title": "USAspending — USAID award 720BHA23GR00094",
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA23GR00094_072/"
+        },
+        {
+          "title": "MarketImpact funding explorer — subsequent funding records for 720BHA23GR00094",
+          "url": "https://data.marketimpact.org/funding/explorer?offset=250&plan=476&year=2026"
+        },
+        {
+          "title": "ACTED — Rapid multisectoral assessment, Bushaku–Katasomwa–Mwami Idjwi, May 2024",
+          "url": "https://ehtools.org/uploads/brochures/1458.pdf"
+        },
+        {
+          "title": "USAID OIG — Financial Audit of ACTED in Multiple Countries Under Multiple Awards, 2024",
+          "url": "https://oig.usaid.gov/sites/default/files/2026-02/3-000-26-015-R.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "ACTED documented completed field assessment work in May 2024 under the program title linked to this award in subsequent funding records [2][3].",
+        "The independent audit covered multiple countries and awards without reporting a specific assessment of this program [4].",
+        "The needs assessment provides no counterfactual evidence of improved beneficiary outcomes [3].",
+        "Neither attributable outcomes nor matched program expenditures were established, preventing a defensible cost-per-outcome calculation [2][3]."
+      ],
+      "webActions": 27
+    },
+    "ASST_NON_72DFFP19LA00001_072": {
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "finding": "Save the Children’s IDEAL program provided technical support to food security organizations [1][3][4]. In December 2023, the team revised its toolkit for monitoring food security work [2]. An earlier external evaluation interviewed 60 people and found that popular learning events had little demonstrable effect on program quality [3].",
+      "limit": "Save the Children commissioned the external evaluation. It covered October 2018 through March 2021 and used a nonrandom sample [3]. It cannot establish whether later work improved household nutrition or justified its cost.",
+      "reasons": [
+        "The published December 2023 revision documents an FY24 technical output [2].",
+        "An external consultant examined this exact program’s design, performance and limitations [1][3].",
+        "The evaluation did not establish how household food security changed relative to a credible alternative [3].",
+        "The award amount and training outputs cannot establish a cost per attributable nutritional outcome [2][3][4]."
+      ],
+      "sources": [
+        {
+          "title": "USAID archive · IDEAL mid-term evaluation for 72DFFP19LA00001",
+          "url": "https://usaid-archive.aiddata.org/evaluations/PA00ZR9Q"
+        },
+        {
+          "title": "IDEAL — Qualitative Design Toolkit, December 2023",
+          "url": "https://www.fsnnetwork.org/sites/default/files/2024-01/IDEAL_Qualitative%20Design%20Toolkit%20v2_0.pdf"
+        },
+        {
+          "title": "IDEAL mid-term evaluation · Methods, findings and consultant scope",
+          "url": "https://docs.aiddata.org/ad4/pdfs/usaid-archive/PA00ZR9Q.pdf"
+        },
+        {
+          "title": "USAspending · 72DFFP19LA00001",
+          "url": "https://www.usaspending.gov/award/ASST_NON_72DFFP19LA00001_072/"
+        }
+      ],
+      "title": "Global food security program design and learning",
+      "webActions": 15
+    },
+    "ASST_NON_720BHA23CA00007_072": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "Public Health Institute reported 19 fellows across nine host organizations during FY24 under Generation Next, a humanitarian training program for graduates of minority-serving institutions [1][2]. USAID recorded zero net new obligations for FY24 [4]. CARE separately reported $21,105 of expenses under this agreement through June 2024 [3]. The two figures measure different activities and periods.",
+      "limit": "Early termination in February 2025 halted training and canceled the third cohort. [2] Host cost-sharing requirements constrained placements. [1] The documented training has plausible value, but lasting employment gains and humanitarian benefits remain unverified.",
+      "reasons": [
+        "Award-specific reports document actual placements, orientation and training during FY2024. [1][2]",
+        "No independent operational evaluation was found, and CARE’s financial audit does not assess fellowship performance. [3]",
+        "No credible counterfactual establishes additional employment or humanitarian benefits attributable to participation.",
+        "No matched cost and attributable outcome estimates support a defensible cost-effectiveness calculation."
+      ],
+      "sources": [
+        {
+          "title": "Public Health Institute — GenNext Fellowship Year 2 Annual Report, October 2024",
+          "url": "https://www.phi.org/wp-content/uploads/2025/02/GenNext-PY2-Annual-Report.pdf"
+        },
+        {
+          "title": "Public Health Institute — Generation Next Humanitarian Fellowship Program Final Report, June 2025",
+          "url": "https://www.phi.org/wp-content/uploads/2025/06/GenNext-Final-Report.pdf"
+        },
+        {
+          "title": "CARE — FY2024 Consolidated Financial Statements and Audit Report, page 35",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf"
+        },
+        {
+          "title": "USAspending · 720BHA23CA00007",
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA23CA00007_072/"
+        }
+      ],
+      "title": "U.S. Humanitarian Fellowships for Minority-Serving Institutions",
+      "webActions": 9
+    },
+    "ASST_NON_72061723CA00001_072": {
+      "title": "Integrated family health services in Uganda",
+      "finding": "The Uganda Health Activity funded integrated family health services and health system improvements across selected districts [1]. University Research reported expanding high-risk pregnancy care networks from 144 to 466 sites. Across seven implementation regions, the proportion of births occurring in health facilities rose from 67% to 73% by June 2024 [2].",
+      "limit": "These regional improvements lack a credible counterfactual [2]. An independent financial audit covered one subaward alongside other programs and found no questioned costs overall, but did not establish this grant’s effectiveness or value for money [3].",
+      "sources": [
+        {
+          "title": "Cooperative Agreement 72061723CA00001 — Uganda Health Activity",
+          "url": "https://www.highergov.com/grant/72061723CA00001/"
+        },
+        {
+          "title": "Uganda Health Activity — University Research Co.",
+          "url": "https://www.urc-chs.com/projects/uganda-health-activity/"
+        },
+        {
+          "title": "USAID OIG Financial Audit of Uganda Protestant Medical Bureau Under Multiple Awards, 2023–2024",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-05/4-617-25-102-R_0.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The implementing partner documents actual service expansion and regional health indicators during the award period [2].",
+        "The independent audit included a named subaward, but its pooled findings do not establish a separate assessment of the overall program [3].",
+        "Reported before-and-after improvements lack a comparison group or credible counterfactual establishing attributable benefits [2].",
+        "No matched expenditure and attributable beneficiary outcome estimates establish cost-effectiveness [2] [3]."
+      ],
+      "webActions": 11
+    },
+    "CONT_AWD_72036724C00002_7200_-NONE-_-NONE-": {
+      "title": "Agricultural productivity and market access in Nepal",
+      "finding": "Winrock’s contract aimed to improve agricultural productivity, market access and climate resilience in Nepal [1][2]. USAID recorded $19,988,397.74 in net FY2024 commitments [1]. Local partner CEAPRED describes a project across 26 districts starting in October 2024. It lists a target of 500,000 households [3].",
+      "limit": "Contract records indicate termination for convenience in February 2025 [4]. The available figures do not establish how many households participated or whether their incomes improved [3].",
+      "sources": [
+        {
+          "title": "USAspending — Winrock contract 72036724C00002",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_72036724C00002_7200_-NONE-_-NONE-/"
+        },
+        {
+          "title": "USAID terminated awards list, March 2025, page 122",
+          "url": "https://punchbowl.news/wp-content/uploads/USAID-Terminated-Awards_2025-03-06_Clean.pdf"
+        },
+        {
+          "title": "CEAPRED — Feed the Future Nepal USAID Agricultural Transformation",
+          "url": "https://www.ceapred.org.np/public/index.php/projectdetail/feed-the-future-nepal-usaid-agricultural-transformation"
+        },
+        {
+          "title": "HigherGov — USAID Agriculture Transformation in Nepal contract history",
+          "url": "https://www.highergov.com/contract/72036724C00002/"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "CEAPRED describes the intended reach without verified counts of services delivered [3].",
+        "No independent performance evaluation or audit of this specific activity was located.",
+        "No credible counterfactual analysis establishes benefits attributable to this activity.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established."
+      ],
+      "webActions": 9
+    },
+    "ASST_NON_720BHA24IO00089_072": {
+      "title": "Security coordination for humanitarian operations in Gaza",
+      "finding": "USAID committed a net $11,500,137 in FY2024 to UNDP for security coordination in Gaza under award 720BHA24IO00089 [1][2]. Across Gaza, humanitarian agencies coordinated 667 movements in September 2024, of which 138 were denied approval [3]. These figures document wider coordination activity, but no verified outputs or outcomes could be attributed to this specific award.",
+      "limit": "Fewer than half of September’s coordinated movements proceeded without significant issues [3]. The award appeared on a March 2025 termination list [2]. Its actual expenditure, incremental safety benefits and value for money remain unverified.",
+      "sources": [
+        {
+          "title": "USAspending — USAID award 720BHA24IO00089",
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA24IO00089_072/"
+        },
+        {
+          "title": "USAID Terminated Awards, March 2025 — page 336",
+          "url": "https://healthpolicy-watch.news/wp-content/uploads/2025/03/USAID-Terminated-Awards_2025-03-06_Clean.pdf"
+        },
+        {
+          "title": "UN OCHA — Humanitarian Access Snapshot, Gaza Strip, September 2024",
+          "url": "https://www.ochaopt.org/content/humanitarian-access-snapshot-gaza-strip-september-2024"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "OCHA documented wider humanitarian coordination without identifying delivery under this UNDP award [3].",
+        "No independent evaluation or audit assessing this specific program was located.",
+        "No credible counterfactual established whether this program improved safety or humanitarian access.",
+        "Neither attributable beneficiary outcomes nor matched actual program costs were verified."
+      ],
+      "webActions": 17
+    },
+    "ASST_NON_72DFFP20CA00008_072": {
+      "title": "Amalima Loko food security and water projects in Zimbabwe",
+      "finding": "CNFA’s Amalima Loko award supported food security, community resilience and water infrastructure in Zimbabwe’s Matabeleland North province. [1] In July 2024, local reporting confirmed completion of a concrete weir in Kachecheti after 75 days of construction. [2] The project was intended to support irrigation and livestock, but the report did not establish improvements in household food security. [2]",
+      "limit": "Construction took place during FY2024. The report discusses how families expected to use water from the weir [2]. A completed structure alone cannot establish changes in nutrition or income.",
+      "sources": [
+        {
+          "title": "USAspending · 72DFFP20CA00008",
+          "url": "https://www.usaspending.gov/award/ASST_NON_72DFFP20CA00008_072/"
+        },
+        {
+          "title": "Community Podium News — Kachecheti community celebrates newly constructed weir",
+          "url": "https://communitypodiumnews.org.zw/kachecheti-community-celebrates-newly-constructed-weir/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Local reporting independently confirmed completion of an Amalima Loko weir during FY2024. [2]",
+        "The local news report documents construction [2]. No independent evaluation of program performance was verified.",
+        "No comparison establishing the intervention’s contribution to household outcomes was verified.",
+        "The funding record and local report provide no matched costs and attributable outcomes [1][2]."
+      ],
+      "webActions": 15
+    },
+    "ASST_NON_72029423CA00008_072": {
+      "title": "Livelihoods and Small Business Support in Gaza",
+      "finding": "USAID committed $12 million in FY2024 to Global Communities’ ILEED activity in Gaza [1][2]. The implementer describes assistance to help vulnerable households earn income and respond to emergencies. Its account does not quantify delivery under this grant in FY2024 [3].",
+      "limit": "The implementer reports completion in 2025 [3]. The available account leaves the volume of services delivered and changes in household income uncertain.",
+      "sources": [
+        {
+          "title": "HigherGov — ILEED: Enhancing Livelihoods in Gaza, 72029423CA00008",
+          "url": "https://www.highergov.com/grant/72029423CA00008/"
+        },
+        {
+          "title": "USAspending · 72029423CA00008",
+          "url": "https://www.usaspending.gov/award/ASST_NON_72029423CA00008_072/"
+        },
+        {
+          "title": "Global Communities — West Bank and Gaza Programs",
+          "url": "https://globalcommunities.org/country/west-bank-gaza/paged-2/3/"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The retrospective program summary offers no specific dated outputs that establish the scale or timing of assistance [3].",
+        "No independent evaluation or audit assessing ILEED performance was located.",
+        "No credible counterfactual evidence establishes household income or resilience gains attributable to ILEED.",
+        "No matched expenditure and attributable income outcomes were verified [1][3]."
+      ],
+      "webActions": 14
+    },
+    "CONT_AWD_7200AA23C00111_7200_-NONE-_-NONE-": {
+      "title": "Malaria prevention and treatment across nine African countries",
+      "finding": "USAID contract 7200AA23C00111 funded PATH’s REACH program to strengthen malaria prevention, diagnosis and treatment [1]. By September 2024, REACH reported training 1,544 health workers in Togo and reaching over 95% of eligible children in its Plateaux Region with at least one preventive dose [2]. PATH reported campaigns reaching over two million children across Mali and Togo during calendar 2024 [3].",
+      "limit": "Aidspan relayed project presentations rather than independently evaluating results [2]. PATH’s annual figures cover supported campaigns [3]. Neither establishes attributable reductions in malaria or whether the FY2024 commitment delivered good value.",
+      "sources": [
+        {
+          "title": "MESA — Reaching Every At-Risk Community and Household with Malaria Services (REACH)",
+          "url": "https://mesamalaria.org/mesa-track/reaching-every-at-risk-community-and-household-with-malaria-services-reach/"
+        },
+        {
+          "title": "Aidspan — PMI’s REACH Project: Showing promising results 1-year in through a consortium-based approach",
+          "url": "https://www.aidspan.org/Blog/view/31436/PMI%E2%80%99s%20REACH%20Project%3A%20Showing%20promising%20results%201-year%20in%20through%20a%20consortium-based%20approach"
+        },
+        {
+          "title": "PATH — 2024 IRS Form 990, program service accomplishments, page 81",
+          "url": "https://media.path.org/documents/IRS_Form_990_informational_return_for_2024.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "REACH reported completed training and preventive medicine delivery in Togo during FY2024 [2], corroborated by PATH’s annual disclosure [3].",
+        "No independent program evaluation or performance audit was located, and Aidspan summarized implementer presentations [2].",
+        "Reported campaign coverage provides no credible counterfactual for malaria cases or deaths prevented by REACH [2][3].",
+        "No matched expenditure and attributable health outcome estimates establish cost per case or death averted [2][3]."
+      ],
+      "webActions": 10
+    },
+    "ASST_NON_7200GH23IO00002_072": {
+      "title": "Red Cross and Red Crescent global health support",
+      "finding": "USAID committed a net $17.615 million in FY2024 under grant 7200GH23IO00002 to the International Federation of Red Cross and Red Crescent Societies [1]. Separately, the federation reported 690,533 household visits and 7,108 health alerts in 2024 through its epidemic preparedness work [2]. The reports do not establish which activities this award supported [1][2].",
+      "limit": "The federation’s global figures cannot establish what services this specific agreement delivered, how much difference those services made or their cost per outcome [1][2].",
+      "sources": [
+        {
+          "title": "USAspending · 7200GH23IO00002",
+          "url": "https://www.usaspending.gov/award/ASST_NON_7200GH23IO00002_072/"
+        },
+        {
+          "title": "IFRC 2024 Annual Report — Community Epidemic and Pandemic Preparedness Programme",
+          "url": "https://www.ifrc.org/sites/default/files/2025-08/IFRC%202024%20Annual%20Report.pdf#page=141"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "This award could not be matched to the reported epidemic preparedness activities [1][2].",
+        "No independent evaluation or audit specific to this agreement was verified.",
+        "No credible counterfactual established health benefits attributable to this programme.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established, preventing a defensible cost-effectiveness estimate."
+      ],
+      "webActions": 23
+    },
+    "CONT_AWD_7200AA22M00018_7200_GS00Q14OADU138_4732": {
+      "title": "Water and sanitation financing in developing countries",
+      "finding": "Tetra Tech’s WASH-FIN 2 award, 7200AA22M00018, supported efforts to strengthen water and sanitation financing and utility management [1][2]. In Liberia, local reporting confirmed that the program supported a two-day workshop in December 2024 to develop the national water utility’s 2025–2029 strategic plan [2]. This activity occurred after FY2024.",
+      "limit": "The workshop documents planning support, with no verified financing secured or improvements in household water access [2]. The $14,027,500 FY2024 net obligation cannot establish spending or value for money [3].",
+      "sources": [
+        {
+          "title": "USAID WASH-FIN 2 activity year 1 work plan — archived program record",
+          "url": "https://decfinder.devme.ai/dec/usaids-water-sanitation-and-hygiene-finance-2-wash-fin2-activity-year-1-work-plan"
+        },
+        {
+          "title": "FrontPageAfrica — Liberia water utility and partners begin strategic planning workshop",
+          "url": "https://frontpageafricaonline.com/liberia-lwsc-and-partners-roll-up-sleeves-to-improve-water-and-sanitation-in-liberia/"
+        },
+        {
+          "title": "USAspending — Tetra Tech award 7200AA22M00018",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_7200AA22M00018_7200_GS00Q14OADU138_4732/"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Local reporting confirms support for a December 2024 workshop under the named WASH-FIN 2 program [2]. The evidence covers activity after FY2024.",
+        "No independent performance evaluation or audit of WASH-FIN 2 was verified.",
+        "No credible counterfactual established improvements in people's water or sanitation access attributable to this program.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were established, preventing a defensible cost-effectiveness estimate."
+      ],
+      "webActions": 12
+    },
+    "ASST_NON_7200AA20CA00002_072": {
+      "title": "Strengthening maternal and child health services worldwide",
+      "finding": "Jhpiego’s MOMENTUM Country and Global Leadership award funded technical assistance to improve maternal, newborn and child health and reproductive health services. [1][2] Jhpiego reports reaching 8.1 million women, newborns and children under five across six countries. [2] Ghana’s health service also delivered pandemic-related health worker training through the program. [4] Those figures cover more than one fiscal year [2].",
+      "limit": "An independent evaluation identified coordination difficulties in Indonesia involving this and another MOMENTUM award. [3] Reported reach does not establish additional lives saved or whether the FY2024 commitment represented good value. [2][3]",
+      "sources": [
+        {
+          "title": "Jhpiego — MOMENTUM Labour Care Guide learning resource package, agreement 7200AA20CA00002",
+          "url": "https://api.jhpiego.org/wp-content/uploads/2025/06/00.Roadmap-for-use-of-MCGL-Labour-Care-Guide-Learning-Resource-Package_Sec508comp.pdf"
+        },
+        {
+          "title": "Jhpiego — MOMENTUM Country and Global Leadership",
+          "url": "https://jhpiego.org/areas-of-expertise/momentum-country-and-global-leadership/"
+        },
+        {
+          "title": "Global Health Evaluation and Learning Support Activity — MOMENTUM Mid-Term Process Evaluation",
+          "url": "https://ghevals.meandahq.com/wp-content/uploads/2022/12/GH_EVALS_MOMENTUM_FIINAL_REPORT_221101_508.pdf"
+        },
+        {
+          "title": "PMNCH — International Women’s Day: Women Inspiring Women for Good",
+          "url": "https://pmnch.who.int/news-and-events/news/item/05-03-2024-international-women-s-day-women-inspiring-women-for-good"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "Program-specific clinical service delivery and Ghanaian health worker training are documented beyond award records. [2][4]",
+        "An outside process evaluation explicitly examined this program in Indonesia and documented coordination problems alongside another award. [3]",
+        "The available reach figures and process evaluation provide no credible counterfactual establishing attributable health benefits. [2][3]",
+        "No matched expenditure and attributable beneficiary outcome estimates establish cost-effectiveness. [2][3]"
+      ],
+      "webActions": 19
+    },
+    "ASST_NON_72012124CA00001_072": {
+      "title": "Digital public services and war damage reporting in Ukraine",
+      "finding": "Eurasia Foundation’s Digital Transformation Activity supported Ukrainian digital public services, including the international Register of Damage and its online claims system [1]. By September 6, 2024, the register had received 8,858 residential property damage claims [2]. This demonstrates actual use of the wider system, although the grant’s individual contribution cannot be isolated [1][2].",
+      "limit": "The register had yet to begin processing claims in September 2024 [2]. After award termination, auditors reported that USAID had not received a disposition plan for assets budgeted at $938,110 [3]. This does not establish a loss of that amount.",
+      "sources": [
+        {
+          "title": "Eurasia Foundation 2024 Annual Report",
+          "url": "https://www.eurasia.org/wp-content/uploads/2025/07/Eurasia-Foundation-2024-Annual-Report.pdf"
+        },
+        {
+          "title": "Register of Damage for Ukraine — Board Quarterly Report 2024-3",
+          "url": "https://rd4u.coe.int/documents/358068/386726/RD4U-Board%282024%2946-EN%2B-%2BBoard%27s%2BQuarterly%2BReport%2Bto%2BCOP%2B2024-3.pdf/81bccccf-1380-e4c0-f4cd-57b22a148b05?t=1726756769132"
+        },
+        {
+          "title": "USAID Office of Inspector General — Terminated USAID Awards in Ukraine, Audit 8-121-27-001-P",
+          "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-12/8-121-27-001-P.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "The implementer identified its support for the register, whose board independently documented actual claims during FY2024 [1][2].",
+        "USAID’s Inspector General independently audited the named activity and identified a post-termination asset accountability gap [3].",
+        "No credible counterfactual establishes additional compensation or other beneficiary improvements caused by this activity [1][2].",
+        "Neither attributable beneficiary outcomes nor matched expenditure figures establish a defensible cost per outcome [1][2][3]."
+      ],
+      "webActions": 14
+    },
+    "CONT_AWD_72052020C00001_7200_-NONE-_-NONE-": {
+      "title": "Strengthening Guatemala’s justice and security institutions",
+      "finding": "The Justice and Transparency Project funded work to improve criminal investigations, prosecutions and adjudication in Guatemala and reduce impunity. [1] In June 2024, Guatemala’s government confirmed that a project specialist trained Finance Ministry directors and deputy directors on compliance with public information law. [2] This verifies delivery of training, but no resulting improvement in criminal justice was established. [2]",
+      "limit": "The documented training concerned public information access, a limited indication of progress toward reducing impunity. [1][2] No independent project evaluation, attributable improvement in justice outcomes or defensible cost-effectiveness estimate was located.",
+      "sources": [
+        {
+          "title": "USAID Guatemala — Notice of Intent to Modify Justice and Transparency Project Contract 72052020C00001",
+          "url": "https://www.highergov.com/contract-opportunity/notice-of-intent-to-negotiate-a-non-competitive-co-72052020c00001-modification-s-a99c9/"
+        },
+        {
+          "title": "Government of Guatemala — Public Information Access Law Training, June 19, 2024",
+          "url": "https://www.prensa.gob.gt/comunicado/ley-de-acceso-la-informacion-publica-cumpliendo-con-la-transparencia-y-rendicion-de"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Guatemala’s government confirmed training delivered by the named project during FY2024. [1][2]",
+        "No independent audit or evaluation assessing this specific project was located.",
+        "The training report provides no counterfactual evidence of improved justice outcomes. [2]",
+        "No matched expenditure and attributable beneficiary outcome data support a cost-effectiveness calculation."
+      ],
+      "webActions": 15
+    },
+    "ASST_NON_720BHA24IO00106_072": {
+      "title": "Emergency reproductive health and violence protection services",
+      "finding": "USAID obligated $30,388,940 in FY2024 for UNFPA to integrate reproductive health care, emergency referrals and gender-based violence services in priority districts [1][2]. UNFPA reported reaching 14.7 million people with reproductive health services and 6.7 million with violence prevention and response across 59 countries in 2024 [3]. These global figures cannot establish delivery under this specific award.",
+      "limit": "The award description identifies no recipient districts [2]. An independent evaluation highlighted wider difficulties establishing UNFPA’s contribution to humanitarian outcomes [4]. The grant’s subsequent termination listing provides no evidence of FY2024 effectiveness or value for money [2].",
+      "sources": [
+        {
+          "title": "USAspending — UNFPA award 720BHA24IO00106",
+          "url": "https://www.usaspending.gov/award/ASST_NON_720BHA24IO00106_072/"
+        },
+        {
+          "title": "USAID terminated awards, March 2025, page 336",
+          "url": "https://healthpolicy-watch.news/wp-content/uploads/2025/03/USAID-Terminated-Awards_2025-03-06_Clean.pdf"
+        },
+        {
+          "title": "UNFPA humanitarian update, 2024",
+          "url": "https://www.unfpa.org/sites/default/files/board-documents/main-document/Annex%202_%20UNFPA%20humanitarian%20update%2C%202024.pdf"
+        },
+        {
+          "title": "Independent evaluation of the capacity of UNFPA in humanitarian action, 2019–2025",
+          "url": "https://www.unfpa.org/sites/default/files/2025-12/Independent%20evaluation%20of%20the%20capacity%20of%20UNFPA%20in%20humanitarian%20action%202019%E2%80%932025.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Global delivery figures cannot be matched to this award’s unidentified priority districts [2][3].",
+        "The independent evaluation examines UNFPA’s broader humanitarian capacity without establishing findings for this specific program [4].",
+        "No matched counterfactual establishes attributable improvements in health or protection outcomes [3][4].",
+        "Neither matched expenditure nor attributable beneficiary outcomes were verified, preventing a defensible cost-effectiveness calculation [1][3][4]."
+      ],
+      "webActions": 15
+    },
+    "CONT_AWD_720BHA24F50060_7200_7200AA22A00001_7200": {
+      "title": "Ready-to-use supplementary food for World Food Programme operations",
+      "finding": "USAID committed $2,998,320 in FY2024 to purchase 1,040 metric tons of ready-to-use supplementary food from MANA Nutritive Aid Products for World Food Programme operations under call 25 [1]. The review found no matched shipment or distribution report confirming the quantity delivered, destination or number of recipients.",
+      "limit": "The World Food Programme distinguishes planned quantities from actual distributions [2]. The order alone cannot establish nutritional recovery or the cost of achieving it [1].",
+      "sources": [
+        {
+          "title": "USAspending — Contract award 720BHA24F50060",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_720BHA24F50060_7200_7200AA22A00001_7200/"
+        },
+        {
+          "title": "WFP Indicator Compendium — Quantity of food provided to people assisted by WFP",
+          "url": "https://monitoringhandbook.manuals.wfp.org/wfp-indicator-compendium/docs/t3-quantity-of-food-mt-provided-to-people-assisted-by-wfp"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "No shipment, receipt or distribution record independently verified delivery under call 25.",
+        "No outside evaluation or audit was found covering this specific procurement and its receiving program.",
+        "No matched comparison group or credible counterfactual established nutritional benefits from this order.",
+        "The obligation and ordered tonnage cannot establish a cost per attributable nutritional recovery."
+      ],
+      "webActions": 13
+    },
+    "ASST_NON_720BHA24CA00025_072": {
+      "title": "Emergency nutrition and relief for displaced people in DR Congo",
+      "finding": "USAID committed $25 million in FY2024 for multisector assistance to displaced people under award 720BHA24CA00025 [1]. Implementation began in October 2024. Action Contre la Faim subsequently reported treating severe acute malnutrition, deploying mobile clinics and improving water and sanitation facilities. Its consortium also reported expanding emergency food assistance beyond planned household coverage in 2025, without specifying actual totals [2].",
+      "limit": "The available document sets out a proposed evaluation [2]. Restricted access complicated delivery. The records provide no independent assessment of outcomes or matched spending that could establish the grant’s value for money [1][2].",
+      "sources": [
+        {
+          "title": "GovTribe — Cooperative Agreement 720BHA24CA00025",
+          "url": "https://govtribe.com/award/federal-grant-award/cooperative-agreement-720bha24ca00025"
+        },
+        {
+          "title": "Action Contre la Faim — Emergency Nutrition and Nutrition Security Response in DRC, Final Evaluation Terms of Reference",
+          "url": "https://www.coordinationsud.org/wp-content/uploads/B2E-TdR-Evaluation-externe-DoS-Reference-DA-KSS-01762.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The award-specific implementation update documents delivered nutrition, health, water and food assistance during the project period [2].",
+        "No completed independent evaluation or audit was located, and the evaluation terms describe prospective work [2].",
+        "No credible counterfactual establishes how delivery affected mortality, malnutrition or other beneficiary outcomes [2].",
+        "The FY2024 commitment and reported activities cannot establish a cost per attributable health outcome [1][2]."
+      ],
+      "webActions": 9
+    },
+    "ASST_NON_720BHA24GR00261_072": {
+      "title": "Humanitarian aid for conflict-affected communities in Nigeria",
+      "finding": "USAID award 720BHA24GR00261 committed $16 million in FY2024 toward a planned 24-month humanitarian response across multiple sectors in Nigeria [1]. The Danish Refugee Council reports expanding operations into Zamfara and Sokoto in 2024, alongside existing northeastern operations [2]. No verified beneficiary count or completed activity could be linked specifically to this grant.",
+      "limit": "The award appeared on a March 2025 termination list [1]. Its FY2024 obligation does not establish expenditure or delivery. Wider Nigerian operations [2] provide insufficient evidence to assess this grant’s value.",
+      "sources": [
+        {
+          "title": "USAID terminated awards, March 2025, page 332",
+          "url": "https://i-base.info/wp-content/uploads/2025/03/USAID-Terminated-Awards_2025-03-06_Clean.pdf"
+        },
+        {
+          "title": "Danish Refugee Council – Nigeria country operations",
+          "url": "https://drc.ngo/en/locations/nigeria/"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The partner describes wider Nigerian operations without identifying delivery under this award [2].",
+        "No independent evaluation or performance audit of this specific program was located.",
+        "No credible counterfactual evidence establishes benefits attributable to this program.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were verified."
+      ],
+      "webActions": 11
+    },
+    "ASST_NON_720BHA24GR00212_072": {
+      "title": "Emergency health, nutrition, protection and water aid in Sudan",
+      "finding": "USAID committed $14,555,750 in FY2024 to International Medical Corps under award 720BHA24GR00212 for health, nutrition, protection, water, sanitation and hygiene services in Sudan [1]. Across its wider Sudan operations in 2024, the organization reported constructing or rehabilitating 55 water points and reaching 296,398 people with hygiene information and related activities [2]. These figures cannot be attributed to this grant.",
+      "limit": "The reported outputs cover wider operations and overlap only partly with the award period [1][2]. An independent audit covered earlier COVID-19 awards [3]. Grant-specific delivery, benefits and value for money remain unverified.",
+      "sources": [
+        {
+          "title": "GovTribe — Project Grant 720BHA24GR00212",
+          "url": "https://govtribe.com/award/federal-grant-award/project-grant-720bha24gr00212?recommendationType=similar_recommendations"
+        },
+        {
+          "title": "International Medical Corps — Sudan Country Summary, 2025",
+          "url": "https://cdn1.internationalmedicalcorps.org/wp-content/uploads/2025/07/CS2025_Sudan.pdf"
+        },
+        {
+          "title": "USAID Inspector General — Performance Audit of International Medical Corps COVID-19 Activities, 2020–2022",
+          "url": "https://oig.usaid.gov/sites/default/files/2024-06/3-000-24-002-U.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Countrywide delivery figures do not establish delivery under this particular program [1][2].",
+        "The independent audit examined earlier COVID-19 activities outside this award's period [3].",
+        "No credible counterfactual evaluation established benefits attributable to this program.",
+        "Neither matched expenditure nor attributable beneficiary outcomes were verified, preventing a defensible cost-effectiveness calculation."
+      ],
+      "webActions": 12
+    },
+    "ASST_NON_72DFFP18CA00008_072": {
+      "title": "Improving nutrition and food security in Burkina Faso",
+      "finding": "ACDI/VOCA’s ViMPlus program supported food security, household nutrition and livelihoods in Burkina Faso [1][2]. Its FY2024 net federal obligation was $9,451,750 [1]. The implementer reported that trained religious leaders conducted 1,464 family discussions across 21 villages during a pilot, followed by 4,380 discussions with 629 families during expansion [3]. These are program outputs across multiple years.",
+      "limit": "Insecurity reduced coverage from 11 planned communes to eight [4] and displaced participating households [3]. The available baseline and implementation reports establish neither attributable nutritional improvements nor value for money [3][4].",
+      "sources": [
+        {
+          "title": "GovTribe – Victory against malnutrition plus, cooperative agreement 72DFFP18CA00008",
+          "url": "https://govtribe.com/award/federal-grant-award/cooperative-agreement-72dffp18ca00008"
+        },
+        {
+          "title": "ACDI/VOCA – Victory Against Malnutrition Plus (ViMPlus) Activity",
+          "url": "https://acdivoca.org/projects/victory-against-malnutrition-plus/"
+        },
+        {
+          "title": "ACDI/VOCA – ViMPlus social norms case study",
+          "url": "https://www.acdivoca.org/wp-content/uploads/2024/08/VimPlus-Norms-Case-Study_Final.pdf"
+        },
+        {
+          "title": "IMPEL – Baseline Study of the ViMPlus Resilience Food Security Activity in Burkina Faso, Volume I",
+          "url": "https://docs.aiddata.org/ad4/pdfs/usaid-archive/PA00XWJ6.pdf"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The implementation case study documents completed family discussions in ViMPlus communities during the award period [3].",
+        "The external baseline documents coverage constraints but does not evaluate completed program performance [4].",
+        "No credible counterfactual establishes nutritional benefits attributable to ViMPlus [3][4].",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness [1][3][4]."
+      ],
+      "webActions": 11
+    },
+    "ASST_NON_72026323CA00001_072": {
+      "title": "Egyptian Pioneers Scholarships and Workforce Training",
+      "finding": "The American University in Cairo’s Egyptian Pioneers agreement funded scholarships and workforce training [1]. In its FY2024 case study, the program reported holding 19 outreach sessions across 18 governorates and receiving 10,203 applications [2].",
+      "limit": "Applications do not establish enrollment, graduation or employment gains [2]. Local reporting documented uncertainty over scholarship continuation in 2025 [3]. Without independent outcome evidence or matched expenditure data, value for money remains unproven.",
+      "sources": [
+        {
+          "title": "HigherGov — USAID Egyptian Pioneers Cooperative Agreement 72026323CA00001",
+          "url": "https://www.highergov.com/grant/72026323CA00001/"
+        },
+        {
+          "title": "USAID Learning Lab — Egyptian Pioneers at AUC, FY2024 CLA Case Competition",
+          "url": "https://usaidlearninglab.org/system/files/2024-08/14_cla_case_competition_form_fy2024_usaid_egyptian_pioneers_at_auc_-_nesrin_abdel_mageed.pdf#page=2"
+        },
+        {
+          "title": "Al-Ahram Weekly — Scholarships halted",
+          "url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=539430"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "The program described completed outreach to prospective applicants in 18 governorates [2].",
+        "The program report is self-reported, and independent journalism provides no formal evaluation or audit [2][3].",
+        "Application growth lacks a credible counterfactual and establishes no attributable educational or employment benefit [2].",
+        "The FY2024 net obligation is a commitment, and neither matched spending nor attributable beneficiary outcomes were established [1][2]."
+      ],
+      "webActions": 14
+    },
+    "CONT_AWD_72MC1024M00002_7200_47QRAA23D003U_4732": {
+      "title": "USAID Data Analysis and Information Services",
+      "finding": "USAID awarded DevTech contract 72MC1024M00002 for ADVISE 2.0, continuing agency data analysis, visualization and information services [1][2]. Planned improvements included expanded data science tools and artificial intelligence integration [2]. A subsequent inspector general report confirmed that USAID’s data services team managed a public document repository, but did not establish which contract delivered that work [3].",
+      "limit": "The earlier contract overlapped 2024 [2]. The inspector general’s report concerned work in the Philippines [3]. Without verified follow-on outputs or attributable benefits, the value of this contract remains uncertain.",
+      "sources": [
+        {
+          "title": "OrangeSlices – USAID Analytics, Data, Visualization, and Information Services Contract Award",
+          "url": "https://orangeslices.ai/contract-award-113m-usaid-m-cio-analytics-data-visualization-and-information-services/"
+        },
+        {
+          "title": "DevTech Wins USAID Data Services Follow-on Contract",
+          "url": "https://devtechsys.com/news/2023/11/01/devtech-wins-usaid-data-services-follow-on-contract/"
+        },
+        {
+          "title": "USAID Office of Inspector General – Inspection of USAID/Philippines Programming",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-07/OIG%20Final%20Report%20-%20USAID%20Philippines%20Program%20Cycle%20Inspection.pdf"
+        }
+      ],
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Repository management was documented, but delivery under ADVISE 2.0 could not be separated from predecessor activities [2][3].",
+        "The independent inspection assessed Philippines programming without evaluating ADVISE 2.0 performance [3].",
+        "No credible counterfactual established benefits to people attributable to this contract.",
+        "No matched expenditure and attributable beneficiary outcome data supported a cost-effectiveness calculation."
+      ],
+      "webActions": 10
+    },
+    "ASST_NON_72027824CA00001_072": {
+      "title": "Connecting Jordanian Universities with Employers and Industry",
+      "finding": "IREX’s five-year Higher Education for Innovation and Growth program supports Jordanian universities in aligning education with employer needs and promoting innovation [1][2]. Ajloun National University confirmed participation in the program’s university network launch in September 2026 [3]. IREX also reports an approved national framework for responsible AI use in higher education [4]. Both developments were reported after FY2024 [3][4].",
+      "limit": "IREX projects employment for over 1,500 people by 2028 [4]. These projections do not establish actual employment gains. No independent impact assessment or attributable cost-effectiveness estimate was identified.",
+      "sources": [
+        {
+          "title": "IREX — HEIG funding solicitation identifying agreement 72027824CA00001",
+          "url": "https://www.irex.org/sites/default/files/RFA_Digital_Growth_Faith-based_Tourism_PIF%20%281%29_0.pdf"
+        },
+        {
+          "title": "Integrated International — Higher Education for Innovation and Growth Activity",
+          "url": "https://integratedinternational.org/portfolio/usaid-jordan-higher-education-for-innovation-and-growth-heig-activity/"
+        },
+        {
+          "title": "Ajloun National University — Participation in the HEIG university network launch",
+          "url": "https://www.anu.edu.jo/16920261/"
+        },
+        {
+          "title": "IREX — Higher Education for Innovation & Growth",
+          "url": "https://www.irex.org/project/higher-education-innovation-growth"
+        }
+      ],
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "A Jordanian university confirmed participation in a HEIG network launch during the program period in 2026 [2][3].",
+        "No independent evaluation or audit was located, and the identified monitoring organization is an implementing partner [2].",
+        "Projected employment and learner figures provide no credible counterfactual evidence of benefits [4].",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness [4]."
+      ],
+      "webActions": 9
+    },
+    "ASST_NON_72067418CA00023_072": {
+      "title": "HIV testing and treatment support in South Africa",
+      "finding": "Anova’s APACE award supported HIV services in South Africa, including a co-funded Johannesburg initiative offering free HIV testing and treatment through private clinics. [1][2] A randomized study conducted in 2022 and published in 2024 documented 448 clinic visits among 11,471 analyzed brochure recipients. The trial covered an earlier component of the program. [2]",
+      "limit": "Redesigned brochures produced no significant increase in clinic attendance. [2] The FY2024 multi-award audit found no questioned costs but noted significant deficiencies. [1] Neither establishes APACE’s overall health impact or cost-effectiveness.",
+      "sources": [
+        {
+          "title": "USAID OIG — Financial Audit of Anova Health Institute in South Africa, FY2024",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-07/4-674-25-114-R.pdf"
+        },
+        {
+          "title": "PLOS Global Public Health — Randomised controlled trial of HIV testing promotion in Johannesburg",
+          "url": "https://journals.plos.org/globalpublichealth/article?id=10.1371%2Fjournal.pgph.0003465"
+        }
+      ],
+      "checks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reasons": [
+        "The Johannesburg trial documented actual clinic attendance within a co-funded initiative explicitly linked to award 72067418CA00023. [2]",
+        "Independent auditors examined this specific agreement alongside other awards. Their published summary reports findings across awards [1].",
+        "The randomized comparison found no significant benefit from redesigned brochures and did not estimate APACE’s overall causal health benefit. [2]",
+        "Pooled audited expenditures and component-level attendance figures cannot establish a cost per attributable health outcome. [1][2]"
+      ],
+      "webActions": 12
     }
   },
   "partners": {
@@ -1454,6 +2818,771 @@
       ],
       "parent": "CONT_AWD_AIDOAATO1500007_7200_AIDOAAI1500004_7200",
       "recipient": "CEVA AIR & OCEAN USA INC"
+    },
+    "6558672": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "The Relief Society of Tigray (REST) appears in the August subaward report for the Joint Emergency Operation (JEOP) [3]. Local reporting described food distributions in at least two districts in central Tigray in January 2024 [2]. Those deliveries predate this report and cannot establish what REST delivered under it.",
+      "limit": "The inspector general reviewed earlier oversight [1]. The January account raises questions about continuity [2] but cannot establish REST’s operational status in August or the results of this award.",
+      "reasons": [
+        "Local reporting confirms consortium distribution but does not establish REST’s own FY24 delivery [2].",
+        "The independent oversight evaluation covers earlier operations and does not assess REST’s FY24 operational performance [1].",
+        "No credible counterfactual evaluation established benefits attributable to REST’s FY24 work.",
+        "No matched expenditure and attributable beneficiary outcome data support a cost-effectiveness estimate."
+      ],
+      "sources": [
+        {
+          "title": "USAID OIG — Emergency Food Assistance in Ethiopia: Award Administration, Monitoring and Incident Reporting",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        },
+        {
+          "title": "Tghat — Food aid restarts in Tigray with a reduced target",
+          "url": "https://www.tghat.com/2024/01/30/food-aid-restarts-in-tigray-with-a-reduced-target/?noamp=mobile"
+        },
+        {
+          "title": "USAspending subaward report 6558672 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=6558672"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in Tigray, Ethiopia",
+      "webActions": 19,
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "RELIEF SOCIETY OF TIGRAY"
+    },
+    "6558668": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "Food for the Hungry participated in Ethiopia’s Joint Emergency Operation through Catholic Relief Services. Its FY24 audited financial schedule records JEOP food commodities distributed under multiple agreements [1]. Its annual report lists 2,349,463 people reached across Ethiopia, but combines development and humanitarian activities [2]. Neither source establishes how many people received assistance through the specified subaward.",
+      "limit": "The audited schedule lists a similar but different identifier, 720BHA22CA00003, alongside other JEOP lines [1]. Earlier USAID oversight gaps [3] offer little evidence about the results of 720BHA23CA00003. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "JEOP commodity accounting and countrywide reach figures do not independently verify this partner’s FY24 field delivery under the specified award [1][2].",
+        "The financial audit covers expenditures, while the Inspector General evaluated earlier agency oversight without assessing this partner’s FY24 operations [1][3].",
+        "No credible counterfactual evaluation establishes nutritional or food-security improvements attributable to this partner’s JEOP activities [1][2].",
+        "Neither matched program costs nor attributable beneficiary outcomes were established, preventing a defensible cost-effectiveness calculation [1][2]."
+      ],
+      "sources": [
+        {
+          "title": "Food for the Hungry — FY2024 Audited Financial Statements and Federal Awards",
+          "url": "https://s3.us-west-1.wasabisys.com/fh-mediacloud/2025/02/FFTH-2024-UG.pdf"
+        },
+        {
+          "title": "Food for the Hungry — 2024 Annual Report",
+          "url": "https://www.fh.org/annual-report_fy24/"
+        },
+        {
+          "title": "USAID Inspector General — Emergency Food Assistance in Ethiopia: Oversight and Monitoring Gaps",
+          "url": "https://oig.usaid.gov/node/7477"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in Ethiopia",
+      "webActions": 21,
+      "reviewGroup": "720BHA23CA00003-s6558668",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "FOOD FOR THE HUNGRY, INC."
+    },
+    "6558667": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "Food for the Hungry participated in Ethiopia’s Joint Emergency Operation through Catholic Relief Services. Its FY24 audited financial schedule records JEOP food commodities distributed under multiple agreements [1]. Its annual report lists 2,349,463 people reached across Ethiopia, but combines development and humanitarian activities [2]. Neither source establishes how many people received assistance through the specified subaward.",
+      "limit": "The audited schedule lists a similar but different identifier, 720BHA22CA00003, alongside other JEOP lines [1]. Earlier USAID oversight gaps [3] offer little evidence about the results of 720BHA23CA00003. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "JEOP commodity accounting and countrywide reach figures do not independently verify this partner’s FY24 field delivery under the specified award [1][2].",
+        "The financial audit covers expenditures, while the Inspector General evaluated earlier agency oversight without assessing this partner’s FY24 operations [1][3].",
+        "No credible counterfactual evaluation establishes nutritional or food-security improvements attributable to this partner’s JEOP activities [1][2].",
+        "Neither matched program costs nor attributable beneficiary outcomes were established, preventing a defensible cost-effectiveness calculation [1][2]."
+      ],
+      "sources": [
+        {
+          "title": "Food for the Hungry — FY2024 Audited Financial Statements and Federal Awards",
+          "url": "https://s3.us-west-1.wasabisys.com/fh-mediacloud/2025/02/FFTH-2024-UG.pdf"
+        },
+        {
+          "title": "Food for the Hungry — 2024 Annual Report",
+          "url": "https://www.fh.org/annual-report_fy24/"
+        },
+        {
+          "title": "USAID Inspector General — Emergency Food Assistance in Ethiopia: Oversight and Monitoring Gaps",
+          "url": "https://oig.usaid.gov/node/7477"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in Ethiopia",
+      "webActions": 21,
+      "reviewGroup": "720BHA23CA00003-s6558668",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "FOOD FOR THE HUNGRY, INC."
+    },
+    "9814956": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "World Vision participated in Ethiopia’s Joint Emergency Operation (JEOP), which provided emergency food assistance to vulnerable households. [1][2] In July 2024, World Vision reported that JEOP cash assistance reached 190,807 people across 11 districts in Oromia and Tigray. [1] The report does not establish how many recipients World Vision itself served under this subaward.",
+      "limit": "USAID’s inspector general found serious oversight weaknesses, but its evaluation covered October 2021 through June 2023. [3] World Vision’s FY24 delivery, attributable benefits and value for money remain unverified. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "World Vision reported JEOP distributions and broader humanitarian assistance without isolating its own FY24 JEOP delivery. [1][4]",
+        "IBTCI describes a consortium assessment without identifying World Vision’s FY24 findings, while the inspector general reviewed an earlier period. [2][3]",
+        "Recipient accounts provide no credible counterfactual establishing benefits attributable to World Vision’s JEOP activities. [1]",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness for this partner’s FY24 work. [1][4]"
+      ],
+      "sources": [
+        {
+          "title": "World Vision Ethiopia — Financial aid revitalises drought-affected households' hopes",
+          "url": "https://www.wvi.org/stories/ethiopia/financial-aid-revitalises-drought-affected-households-hopes"
+        },
+        {
+          "title": "IBTCI — Ethiopia Joint Emergency Operation Program (JEOP)",
+          "url": "https://www.ibtci.com/projects-app/ethiopia-joint-emergency-operation-program-jeop"
+        },
+        {
+          "title": "USAID Inspector General — Emergency Food Assistance in Ethiopia, March 2025",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        },
+        {
+          "title": "World Vision Ethiopia Annual Report 2024",
+          "url": "https://www.wvi.org/sites/default/files/2025-09/Annual%20Report%202024%20WVE.pdf"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in Ethiopia",
+      "webActions": 17,
+      "reviewGroup": "720BHA23CA00003-s9814956",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "WORLD VISION INC."
+    },
+    "9861883": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "World Vision participated in Ethiopia’s Joint Emergency Operation (JEOP), which provided emergency food assistance to vulnerable households. [1][2] In July 2024, World Vision reported that JEOP cash assistance reached 190,807 people across 11 districts in Oromia and Tigray. [1] The report does not establish how many recipients World Vision itself served under this subaward.",
+      "limit": "USAID’s inspector general found serious oversight weaknesses, but its evaluation covered October 2021 through June 2023. [3] World Vision’s FY24 delivery, attributable benefits and value for money remain unverified. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "World Vision reported JEOP distributions and broader humanitarian assistance without isolating its own FY24 JEOP delivery. [1][4]",
+        "IBTCI describes a consortium assessment without identifying World Vision’s FY24 findings, while the inspector general reviewed an earlier period. [2][3]",
+        "Recipient accounts provide no credible counterfactual establishing benefits attributable to World Vision’s JEOP activities. [1]",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness for this partner’s FY24 work. [1][4]"
+      ],
+      "sources": [
+        {
+          "title": "World Vision Ethiopia — Financial aid revitalises drought-affected households' hopes",
+          "url": "https://www.wvi.org/stories/ethiopia/financial-aid-revitalises-drought-affected-households-hopes"
+        },
+        {
+          "title": "IBTCI — Ethiopia Joint Emergency Operation Program (JEOP)",
+          "url": "https://www.ibtci.com/projects-app/ethiopia-joint-emergency-operation-program-jeop"
+        },
+        {
+          "title": "USAID Inspector General — Emergency Food Assistance in Ethiopia, March 2025",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        },
+        {
+          "title": "World Vision Ethiopia Annual Report 2024",
+          "url": "https://www.wvi.org/sites/default/files/2025-09/Annual%20Report%202024%20WVE.pdf"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in Ethiopia",
+      "webActions": 17,
+      "reviewGroup": "720BHA23CA00003-s9814956",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "WORLD VISION INC."
+    },
+    "6683252": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE’s audited accounts record $19.88 million in Ethiopia under the exact award through June 2024 [1]. A June JEOP field report from East Hararghe describes CARE supporting three health centers and eight health posts and training 14 health extension workers [2]. These outputs may reflect more than one source of funding.",
+      "limit": "The field report records therapeutic food shortages, closed health posts and screening problems. [2] Independent oversight identified earlier monitoring weaknesses. [3] Neither establishes CARE’s attributable nutritional benefits or value for money in FY24. This partner review covers 3 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "A contemporaneous CARE JEOP field report documents completed facility support and training during FY24, although its publicly hosted copy lacks independent authentication. [2]",
+        "The audit covers expenditures. The inspector general examined earlier agency oversight and did not assess CARE’s FY24 operations [1][3].",
+        "No credible counterfactual evaluation established nutritional improvements attributable to CARE’s activities. [2]",
+        "Audited expenditures cannot establish cost per attributable nutritional outcome without matched evidence of causal benefit. [1][2]"
+      ],
+      "sources": [
+        {
+          "title": "CARE USA FY2024 consolidated financial statements and federal awards audit",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf"
+        },
+        {
+          "title": "CARE Ethiopia East Hararghe JEOP weekly nutrition activities report, June 2024, third-party hosted copy",
+          "url": "https://www.scribd.com/document/796286820/30-June-2024-Nutritional-Weekly-Report"
+        },
+        {
+          "title": "USAID Inspector General evaluation of emergency food assistance oversight in Ethiopia",
+          "url": "https://oig.usaid.gov/node/7477"
+        }
+      ],
+      "title": "CARE emergency food and nutrition assistance in Ethiopia",
+      "webActions": 11,
+      "reviewGroup": "720BHA23CA00003-s6683252",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC."
+    },
+    "6683251": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE’s audited accounts record $19.88 million in Ethiopia under the exact award through June 2024 [1]. A June JEOP field report from East Hararghe describes CARE supporting three health centers and eight health posts and training 14 health extension workers [2]. These outputs may reflect more than one source of funding.",
+      "limit": "The field report records therapeutic food shortages, closed health posts and screening problems. [2] Independent oversight identified earlier monitoring weaknesses. [3] Neither establishes CARE’s attributable nutritional benefits or value for money in FY24. This partner review covers 3 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "A contemporaneous CARE JEOP field report documents completed facility support and training during FY24, although its publicly hosted copy lacks independent authentication. [2]",
+        "The audit covers expenditures. The inspector general examined earlier agency oversight and did not assess CARE’s FY24 operations [1][3].",
+        "No credible counterfactual evaluation established nutritional improvements attributable to CARE’s activities. [2]",
+        "Audited expenditures cannot establish cost per attributable nutritional outcome without matched evidence of causal benefit. [1][2]"
+      ],
+      "sources": [
+        {
+          "title": "CARE USA FY2024 consolidated financial statements and federal awards audit",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf"
+        },
+        {
+          "title": "CARE Ethiopia East Hararghe JEOP weekly nutrition activities report, June 2024, third-party hosted copy",
+          "url": "https://www.scribd.com/document/796286820/30-June-2024-Nutritional-Weekly-Report"
+        },
+        {
+          "title": "USAID Inspector General evaluation of emergency food assistance oversight in Ethiopia",
+          "url": "https://oig.usaid.gov/node/7477"
+        }
+      ],
+      "title": "CARE emergency food and nutrition assistance in Ethiopia",
+      "webActions": 11,
+      "reviewGroup": "720BHA23CA00003-s6683252",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC."
+    },
+    "6683250": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE’s audited accounts record $19.88 million in Ethiopia under the exact award through June 2024 [1]. A June JEOP field report from East Hararghe describes CARE supporting three health centers and eight health posts and training 14 health extension workers [2]. These outputs may reflect more than one source of funding.",
+      "limit": "The field report records therapeutic food shortages, closed health posts and screening problems. [2] Independent oversight identified earlier monitoring weaknesses. [3] Neither establishes CARE’s attributable nutritional benefits or value for money in FY24. This partner review covers 3 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "A contemporaneous CARE JEOP field report documents completed facility support and training during FY24, although its publicly hosted copy lacks independent authentication. [2]",
+        "The audit covers expenditures. The inspector general examined earlier agency oversight and did not assess CARE’s FY24 operations [1][3].",
+        "No credible counterfactual evaluation established nutritional improvements attributable to CARE’s activities. [2]",
+        "Audited expenditures cannot establish cost per attributable nutritional outcome without matched evidence of causal benefit. [1][2]"
+      ],
+      "sources": [
+        {
+          "title": "CARE USA FY2024 consolidated financial statements and federal awards audit",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf"
+        },
+        {
+          "title": "CARE Ethiopia East Hararghe JEOP weekly nutrition activities report, June 2024, third-party hosted copy",
+          "url": "https://www.scribd.com/document/796286820/30-June-2024-Nutritional-Weekly-Report"
+        },
+        {
+          "title": "USAID Inspector General evaluation of emergency food assistance oversight in Ethiopia",
+          "url": "https://oig.usaid.gov/node/7477"
+        }
+      ],
+      "title": "CARE emergency food and nutrition assistance in Ethiopia",
+      "webActions": 11,
+      "reviewGroup": "720BHA23CA00003-s6683252",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC."
+    },
+    "9814969": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "ORDA Ethiopia reported that it distributed over 3,371 metric tons of food in Bugna district between December 2023 and September 2024, reaching up to 27,854 people [1]. The organization identified this as part of the Joint Emergency Operation under Catholic Relief Services. Its January 2025 distribution falls outside this review [1].",
+      "limit": "Delivery figures are self-reported. The USAID inspector general’s evaluation covered an earlier period and did not independently assess ORDA’s FY24 operations [2]. Attributable nutritional benefits and cost-effectiveness remain unverified. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "ORDA’s field report identifies completed JEOP distributions in Bugna during FY24, separately from subsequent January 2025 activity [1].",
+        "The independent oversight evaluation covered October 2021 through June 2023 and did not assess ORDA’s FY24 delivery [2].",
+        "Reported food quantities and beneficiary counts provide no counterfactual evidence of improved nutrition or reduced mortality [1].",
+        "No matched expenditure and attributable beneficiary outcome data were identified to establish cost-effectiveness."
+      ],
+      "sources": [
+        {
+          "title": "ORDA Ethiopia — Food distribution to drought-affected communities in Bugna",
+          "url": "https://t.me/s/ordaethiopia/3543"
+        },
+        {
+          "title": "USAID OIG — Evaluation of USAID Oversight of Emergency Food Assistance in Ethiopia",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-02/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        }
+      ],
+      "title": "Emergency food distribution in Amhara, Ethiopia",
+      "webActions": 19,
+      "reviewGroup": "720BHA23CA00003-s9814969",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "ORGANIZATION FOR REHABILITATION AND DEVELOPMENT IN AMHARA"
+    },
+    "6530395": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "ORDA Ethiopia reported that it distributed over 3,371 metric tons of food in Bugna district between December 2023 and September 2024, reaching up to 27,854 people [1]. The organization identified this as part of the Joint Emergency Operation under Catholic Relief Services. Its January 2025 distribution falls outside this review [1].",
+      "limit": "Delivery figures are self-reported. The USAID inspector general’s evaluation covered an earlier period and did not independently assess ORDA’s FY24 operations [2]. Attributable nutritional benefits and cost-effectiveness remain unverified. This partner review covers 2 reports together. It cannot separate individual transfers.",
+      "reasons": [
+        "ORDA’s field report identifies completed JEOP distributions in Bugna during FY24, separately from subsequent January 2025 activity [1].",
+        "The independent oversight evaluation covered October 2021 through June 2023 and did not assess ORDA’s FY24 delivery [2].",
+        "Reported food quantities and beneficiary counts provide no counterfactual evidence of improved nutrition or reduced mortality [1].",
+        "No matched expenditure and attributable beneficiary outcome data were identified to establish cost-effectiveness."
+      ],
+      "sources": [
+        {
+          "title": "ORDA Ethiopia — Food distribution to drought-affected communities in Bugna",
+          "url": "https://t.me/s/ordaethiopia/3543"
+        },
+        {
+          "title": "USAID OIG — Evaluation of USAID Oversight of Emergency Food Assistance in Ethiopia",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-02/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        }
+      ],
+      "title": "Emergency food distribution in Amhara, Ethiopia",
+      "webActions": 19,
+      "reviewGroup": "720BHA23CA00003-s9814969",
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "ORGANIZATION FOR REHABILITATION AND DEVELOPMENT IN AMHARA"
+    },
+    "6558665": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "The Harar branch appears in the August 2024 emergency food assistance report from Ethiopia [1]. The branch documented food assistance for 306,132 people through the Joint Emergency Operation in 2019 [2]. That earlier figure illustrates the scale of previous work. It cannot establish delivery in FY24.",
+      "limit": "The inspector general’s review of emergency food assistance covered earlier operations [3]. We found no independent assessment isolating the Harar branch’s FY24 contribution.",
+      "reasons": [
+        "The branch’s documented food distributions predate FY24 [2].",
+        "The oversight review ended before the period at issue and did not assess this assignment [3].",
+        "No credible comparison establishes a change in nutrition or food security attributable to this assignment.",
+        "A reported financial commitment and a historical reach figure cannot establish cost per attributable outcome [1][2]."
+      ],
+      "sources": [
+        {
+          "title": "USAspending subaward report 6558665 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=6558665"
+        },
+        {
+          "title": "Ethiopian Catholic Church Social and Development Commission Harar — 2019 Annual Narrative Report",
+          "url": "https://www.eccsdcoh.com/_files/ugd/32070a_39ab9719c27b45a9ae0fa42e88416cf9.pdf?index=true"
+        },
+        {
+          "title": "USAID OIG — Emergency Food Assistance in Ethiopia: Award Administration, Monitoring and Incident Reporting",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        }
+      ],
+      "title": "Emergency food and nutrition assistance in eastern Ethiopia",
+      "webActions": 13,
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "ETHIOPIAN CATHOLIC CHURCH SOCIAL & DEVELOPMENT COMMISSION BRANCH OFFICE OF HARAR"
+    },
+    "6573068": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "Meki’s Shashamane office reported transferring 5,145,100 birr in emergency cash covering 4,474 people in Ethiopia [1]. Its quarterly report and June–August 2024 account describe the same 726 households [1][2]. The reports document delivery at program level. We counted this as a single activity.",
+      "limit": "Both reports are third-party hosted copies [1][2]. Delivery began before the August subaward entry, so we cannot identify its incremental contribution. The inspector general’s earlier review does not resolve this [3].",
+      "reasons": [
+        "Meki’s own FY24 field reports document completed transfers and financial education beyond federal award records. [1][2]",
+        "The inspector general reviewed wider oversight through June 2023, and no independent assessment of Meki’s FY24 operations was confirmed. [3]",
+        "The field reports provide delivery counts without a credible comparison establishing improved nutrition or food security. [1][2]",
+        "Reported transfer amounts cannot establish cost per attributable nutritional outcome. [1]"
+      ],
+      "sources": [
+        {
+          "title": "Meki JEOP Cash Program Progress Report, June–August 2024",
+          "url": "https://www.scribd.com/document/844610776/FY24-IDA-Quarter-III-Narrative-report"
+        },
+        {
+          "title": "Meki JEOP Cash Program Progress Report, April–June 2024",
+          "url": "https://www.scribd.com/document/844735761/FY24-IDA-Quarter-III-Narrative-report-Email23"
+        },
+        {
+          "title": "USAID Office of Inspector General — Emergency Food Assistance in Ethiopia, March 2025",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        }
+      ],
+      "title": "Emergency food and nutrition cash assistance in Ethiopia",
+      "webActions": 13,
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "ETHIOPIAN CATHOLIC CHURCH SOCIAL AND DEVELOPMENT COORDINATING OFFICE OF MEKI"
+    },
+    "6544227": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "GOAL appears in an April 2024 subaward from Catholic Relief Services [1]. GOAL describes providing emergency nutrition assistance to over 75,000 children and pregnant or lactating women across 18 districts of Tigray and Amhara through JEOP 2.0 [3]. The published figure lacks a clear reporting period or link to this particular award.",
+      "limit": "GOAL’s 2024 annual report describes a child receiving JEOP-linked treatment but omits the date and award number [4]. The independent oversight review predates this subaward [2]. Several JEOP agreements overlap.",
+      "reasons": [
+        "GOAL identifies a JEOP role but does not date the reported reach or tie it to this agreement [3].",
+        "The external oversight review predates this subaward [2].",
+        "The reported reach lacks a counterfactual for changes in nutrition [3].",
+        "The subaward amount and the wider program’s reach cannot establish cost per attributable health outcome [1][3]."
+      ],
+      "sources": [
+        {
+          "title": "USAspending subaward report 6544227 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=6544227"
+        },
+        {
+          "title": "USAID Inspector General — Emergency Food Assistance in Ethiopia, March 2025",
+          "url": "https://oig.usaid.gov/sites/default/files/2025-03/E-000-25-002-M%20Evaluation%20of%20USAID%20Oversight%20of%20Emergency%20Food%20Assistance%20in%20Ethiopia.pdf"
+        },
+        {
+          "title": "GOAL Ethiopia · Health and nutrition programs",
+          "url": "https://www.goalglobal.org/countries/Ethiopia/"
+        },
+        {
+          "title": "GOAL Annual Report 2024",
+          "url": "https://www.goalglobal.org/wp-content/uploads/2025/08/2024_GOAL_annual_report.pdf"
+        }
+      ],
+      "title": "GOAL emergency nutrition work in Ethiopia",
+      "webActions": 12,
+      "parent": "ASST_NON_720BHA23CA00003_072",
+      "recipient": "GOAL"
+    },
+    "4281232": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "IRC participated in the Mercy Corps-led Cash Consortium of Sudan, providing multipurpose cash assistance to displaced families in Dilling, South Kordofan. [1][2] IRC reported digital transfers to 1,880 households and planned assistance for another 768 in December 2024. [2] The report does not establish how many transfers occurred by September 30 or were financed through this subaward. [2][3]",
+      "limit": "IRC reported these transfers under a UK funding spotlight [2]. The consortium market study examined cash assistance feasibility [1]. The timing and funding source for each transfer remain uncertain.",
+      "reasons": [
+        "IRC reported actual transfers but did not establish delivery during the July–September FY24 overlap. [2][3]",
+        "No independent operational evaluation or audit of IRC’s consortium activities was identified. [1][2]",
+        "No credible counterfactual established household benefits caused by IRC’s transfers. [2]",
+        "No matched expenditure and attributable beneficiary outcome data supported a cost-effectiveness calculation. [2][3]"
+      ],
+      "sources": [
+        {
+          "title": "Cash Consortium of Sudan — Sudan Commercial Markets Analysis Summary, July 2024",
+          "url": "https://www.calpnetwork.org/wp-content/uploads/2024/08/CommercialMarketsAnalysisCashConsortiumSudanExec.pdf"
+        },
+        {
+          "title": "International Rescue Committee UK Annual Report 2024, Sudan section",
+          "url": "https://www.rescue.org/sites/default/files/2025-08/FINAL%20DIGITAL%20VERSION_IRC%20UK%20Annual%20Report%202024%20.pdf"
+        },
+        {
+          "title": "USAspending subaward report 4281232 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=4281232"
+        }
+      ],
+      "title": "Emergency cash assistance for conflict-affected people in Sudan",
+      "webActions": 15,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "INTERNATIONAL RESCUE COMMITTEE, INC."
+    },
+    "4352726": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE joined the Mercy Corps-led Cash Consortium of Sudan to support conflict-affected households with cash assistance for basic needs. [1] A July 2024 consortium study confirms CARE’s membership and references its earlier cash distribution monitoring in Shagarab camp. [1] However, that monitoring dates to August 2023, and no CARE-specific delivery figures were verified for July–September 2024. [1]",
+      "limit": "An external consortium evaluation examined delivery and contributions to outcomes, but its public summary provides no CARE-specific FY24 findings. [2] The available evidence cannot establish attributable benefits or value for money for this subaward. [1][2]",
+      "reasons": [
+        "CARE’s documented Shagarab monitoring predates the July–September portion of this review [1].",
+        "The external evaluation describes consortium-wide assessment without publishing CARE-specific operational findings for FY24. [2]",
+        "No credible counterfactual establishes benefits attributable to CARE’s activities during the relevant period. [1][2]",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness. [1][2]"
+      ],
+      "sources": [
+        {
+          "title": "Cash Consortium of Sudan — Commercial Markets Analysis, July 2024",
+          "url": "https://www.calpnetwork.org/wp-content/uploads/2024/08/CCS-Commercial-Markets-Analysis-Report.pdf"
+        },
+        {
+          "title": "Bodhi Global Analysis — Mid-Term Evaluation of the Cash Consortium of Sudan",
+          "url": "https://bodhi.global/projects/b11113f9-3633-4712-add8-02fe73b68991"
+        }
+      ],
+      "title": "Emergency cash assistance for conflict-affected families in Sudan",
+      "webActions": 14,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC."
+    },
+    "10661582": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "NRC was a subrecipient under Mercy Corps’ Sudan award covering multipurpose cash assistance, shelter and humanitarian coordination [1]. NRC helped establish the Cash Consortium of Sudan [2]. A subsequent external evaluation documented NRC’s broader cash operations through 392 household surveys and 28 interviews [3]. No verified delivery figures could be isolated for NRC’s July–September 2024 consortium work.",
+      "limit": "The external evaluation found that inflation and transfer deductions reduced purchasing power [3]. It did not isolate this consortium assignment, leaving NRC’s specific delivery, attributable benefits and value for money unverified.",
+      "reasons": [
+        "Consortium membership and broader NRC operations do not verify NRC’s delivery under this assignment during FY24 [2][3].",
+        "The outside evaluator assessed NRC’s wider Sudan cash portfolio without isolating this consortium role [3].",
+        "No credible counterfactual established benefits attributable to NRC’s specific consortium activities [3].",
+        "No matched costs and attributable beneficiary outcomes were established for this assignment [1][3]."
+      ],
+      "sources": [
+        {
+          "title": "USAspending subaward report 10661582 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=10661582"
+        },
+        {
+          "title": "Norwegian Refugee Council — Cash Consortium of Sudan",
+          "url": "https://www.nrc.no/resources/briefing-notes/cash-consortium-of-sudan"
+        },
+        {
+          "title": "Consilient Research — Cash and Markets Evaluation, Sudan, January 2025",
+          "url": "https://www.nrc.no/globalassets/pdf/evaluations/cash-and-markets-programming-sudan-external-evaluation/cash-and-markets-evaluation---sudan.pdf"
+        }
+      ],
+      "title": "Cash assistance for conflict-affected people in Sudan",
+      "webActions": 9,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "NORWEGIAN REFUGEE COUNCIL (NRC) - STIFTELSEN FLYKTNINGHJELPEN"
+    },
+    "4270834": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "Concern Worldwide US held a subaward under Mercy Corps’ Sudan Cash Consortium for humanitarian assistance, including multipurpose cash. [1] Its audited calendar-year 2024 accounts confirm expenditures under the award. [2] Concern reported providing multipurpose cash to 5,875 households across its Sudan livelihood programs in 2024, but the report does not isolate this subaward or its FY24 delivery. [3]",
+      "limit": "The financial audit establishes expenditure, while an external consortium evaluation describes its methodology without publishing Concern-specific findings. [2][4] Delivery, attributable benefits and value for money remain unverified for this partner during FY24.",
+      "reasons": [
+        "Concern’s countrywide cash figures cannot be matched to this consortium subaward during FY24. [3]",
+        "The financial audit and external consortium evaluation provide no published assessment of Concern’s specific operational performance. [2][4]",
+        "No credible counterfactual establishes benefits attributable to Concern’s work under this award. [3][4]",
+        "Reported expenditures cannot be matched to attributable beneficiary outcomes for this partner and period. [2][3]"
+      ],
+      "sources": [
+        {
+          "title": "USAspending subaward report 4270834 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=4270834"
+        },
+        {
+          "title": "Concern Worldwide (U.S.), Inc. — 2024 Single Audit Report",
+          "url": "https://concernusa.org/reports/concern-worldwide-us-single-audit-report_final.pdf/#page=23"
+        },
+        {
+          "title": "Concern Worldwide — Republic of Sudan 2024 programme factsheet",
+          "url": "https://admin.concern.net/sites/default/files/documents/2025-05/390%20Factsheet%20-%20Sudan.pdf"
+        },
+        {
+          "title": "Bodhi Global Analysis — Mid-Term Evaluation of the Cash Consortium of Sudan",
+          "url": "https://bodhi.global/projects/b11113f9-3633-4712-add8-02fe73b68991"
+        }
+      ],
+      "title": "Emergency cash assistance for conflict-affected people in Sudan",
+      "webActions": 15,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "CONCERN WORLDWIDE US INC"
+    },
+    "10661534": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "ACTED participated in the Cash Consortium of Sudan to provide emergency cash assistance to people displaced by conflict. Its 2024 annual report records distributions to 4,450 households across Khartoum, Gadaref and White Nile states through the consortium. [1] The report does not establish how many received assistance during the specific FY24 award period. [1]",
+      "limit": "ACTED’s calendar-year figures cannot establish delivery between July and September 2024. [1] The consortium’s earlier briefing predates this award. [2] No independent operational assessment established ACTED’s attributable benefits or value for money.",
+      "reasons": [
+        "ACTED reports consortium distributions but provides no dates confirming delivery within the relevant FY24 award period. [1]",
+        "The independent assessment summarizes its methods without reporting ACTED-specific findings [3].",
+        "The household count provides no credible counterfactual establishing attributable improvements in recipient welfare. [1]",
+        "No matched expenditure and attributable beneficiary outcome data establish cost-effectiveness. [1][3]"
+      ],
+      "sources": [
+        {
+          "title": "ACTED Annual Report 2024 — Sudan, page 36",
+          "url": "https://www.acted.org/wp-content/uploads/2025/07/ar24-for-website-1.pdf"
+        },
+        {
+          "title": "Cash Consortium of Sudan — From Feasible to Life-Saving, April 2024",
+          "url": "https://www.nrc.no/globalassets/pdf/briefing-notes/cash-consortium-of-sudan/from-feasible-to-life-saving---the-urgent-case-for-cash-at-scale-in-sudan---april-2024.pdf"
+        },
+        {
+          "title": "Bodhi Global Analysis — Mid-Term Evaluation of the Cash Consortium of Sudan",
+          "url": "https://bodhi.global/projects/b11113f9-3633-4712-add8-02fe73b68991"
+        }
+      ],
+      "title": "Emergency cash assistance for conflict-affected families in Sudan",
+      "webActions": 15,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "AGENCE D'AIDE A LA COOPERATION TECHNIQUE ET AU DEVELOPPEMENT"
+    },
+    "10661616": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "CORE joined the Cash Consortium of Sudan to expand cash assistance for conflict-affected communities in Khartoum. In September 2024, CORE reported supporting 43 community organizations through its existing cash program, but did not identify which received consortium assistance. [1] Its audited financial schedule records $715,769 in spending under this award through December 2024. It does not isolate distributions by September 30. [2]",
+      "limit": "The financial audit covers calendar 2024, extending beyond FY24. [2] An independent consortium evaluation describes contribution analysis but provides no identifiable assessment of CORE’s FY24 delivery, attributable benefits or value for money. [3]",
+      "reasons": [
+        "CORE’s reported support for 43 organizations cannot be specifically linked to consortium delivery during FY24. [1]",
+        "The financial audit verifies expenditures, while the outside evaluation does not establish CORE-specific operational performance. [2][3]",
+        "No credible counterfactual evidence establishes beneficiary improvements attributable to CORE’s consortium work. [3]",
+        "Neither matched FY24 delivery costs nor attributable beneficiary outcomes were established for calculating cost-effectiveness. [2][3]"
+      ],
+      "sources": [
+        {
+          "title": "CORE Joins Sudan Cash Consortium to Support Communities in Khartoum",
+          "url": "https://www.coreresponse.org/post/cores-joins-cash-consortium-of-sudan/"
+        },
+        {
+          "title": "CORE and Affiliates — 2024 Audited Consolidated Financial Statements and Supplementary Information",
+          "url": "https://www.coreresponse.org/wp-content/uploads/2025/05/10533.AUD_CORE-Community-Organized-Relief-Effort-and-Affiliates-with-supplementals_12.31.24-YE-FINAL-FS.pdf#page=30"
+        },
+        {
+          "title": "Bodhi Global Analysis — Mid-Term Evaluation of the Cash Consortium of Sudan",
+          "url": "https://bodhi.global/projects/b11113f9-3633-4712-add8-02fe73b68991"
+        }
+      ],
+      "title": "Cash assistance for conflict-affected families in Sudan",
+      "webActions": 14,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "CORE COMMUNITY ORGANIZED RELIEF EFFORT"
+    },
+    "10661322": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "GOAL was a subrecipient of Mercy Corps’ Sudan Cash Consortium award [1]. GOAL reported piloting electronic cash transfers through the consortium in 2024 to help vulnerable families obtain food and health services [2]. Its annual report did not establish whether transfers occurred during July–September FY24 under this award or how many households received them [2].",
+      "limit": "The consortium’s wider activities cannot establish GOAL’s individual results [3]. A separately funded initiative began in June 2025 [4]. Without dated delivery records or independently measured benefits, FY24 value remains uncertain.",
+      "reasons": [
+        "GOAL reported a 2024 pilot but did not date delivery to the overlapping FY24 award period [2].",
+        "No independent operational evaluation or audit of GOAL’s FY24 consortium activities was identified.",
+        "No credible counterfactual evidence established attributable benefits for GOAL’s recipients.",
+        "No matched expenditure and attributable beneficiary outcome data established cost-effectiveness."
+      ],
+      "sources": [
+        {
+          "title": "USAspending subaward report 10661322 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=10661322"
+        },
+        {
+          "title": "GOAL Annual Report 2024",
+          "url": "https://www.goalglobal.org/wp-content/uploads/2025/08/2024_GOAL_annual_report.pdf"
+        },
+        {
+          "title": "Norwegian Refugee Council – Cash Consortium of Sudan, July 2024",
+          "url": "https://www.nrc.no/resources/briefing-notes/cash-consortium-of-sudan"
+        },
+        {
+          "title": "GOAL leads emergency humanitarian cash response in Sudan under ECHO-funded Consortium",
+          "url": "https://www.goalglobal.org/stories/goal-leads-emergency-humanitarian-cash-response-in-sudan-under-echo-funded-consortium/"
+        }
+      ],
+      "title": "GOAL cash assistance for conflict-affected families in Sudan",
+      "webActions": 12,
+      "parent": "ASST_NON_720BHA24GR00286_072",
+      "recipient": "GOAL"
+    },
+    "4623094": {
+      "checks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE’s audit reports $15,680 in expenses via Save the Children for the year ending June 2024. The same prime award also appears on a separate line for $26,051 via the University of Arizona for Bangladesh [1]. Only the Save the Children route is at issue here [2].",
+      "limit": "The two audit lines have different intermediaries and locations [1]. Adding either expense to the reported subaward would risk counting the same funding twice. We could not isolate the work delivered under this specific agreement.",
+      "reasons": [
+        "The expenditure schedule and the reported subaward describe funding but do not verify a completed activity by CARE under this agreement [1][2].",
+        "The audit covers finances and the earlier program evaluation does not assess CARE’s FY24 delivery [1][3].",
+        "No credible comparison establishes benefits for households attributable to CARE through this route [3].",
+        "The expense figure lacks matched evidence of attributable outcomes [1]."
+      ],
+      "sources": [
+        {
+          "title": "CARE 2024 consolidated financial statements and single audit — federal award expenditure schedule",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf#page=36"
+        },
+        {
+          "title": "USAspending subaward record 4623094 · LaborData mirror",
+          "url": "https://labordata.bunkum.us/usaspending/subawards?broker_subaward_id=4623094"
+        },
+        {
+          "title": "IDEAL mid-term evaluation · Methods, findings and consultant scope",
+          "url": "https://docs.aiddata.org/ad4/pdfs/usaid-archive/PA00ZR9Q.pdf"
+        }
+      ],
+      "title": "CARE food security program design and learning support",
+      "webActions": 19,
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC.",
+      "parent": "ASST_NON_72DFFP19LA00001_072"
+    },
+    "9815398": {
+      "checks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "finding": "CARE’s audited federal award schedule confirms $21,105 in expenditures through the Public Health Institute under award 720BHA23CA00007 for the year ending June 2024 [1]. The institute’s FY24 implementation report identifies CARE as hosting two humanitarian fellows across two cohorts and presenting at a February 2024 recruitment webinar [2].",
+      "limit": "The fellowship ended early after FY24 [3]. CARE’s financial audit and the institute’s reports establish expenditure and participation, but leave CARE-specific training quality, career benefits and value for money unverified [1][2][3].",
+      "reasons": [
+        "The FY24 implementation report explicitly identifies CARE’s two fellowship placements and recruitment presentation [2].",
+        "The independent audit covers finances and compliance, while the implementation reports come from the prime recipient [1][2][3].",
+        "No credible comparison establishes attributable benefits for CARE’s fellows [2][3].",
+        "Reported expenditures cannot establish cost per attributable career or humanitarian outcome [1][3]."
+      ],
+      "sources": [
+        {
+          "title": "CARE USA 2024 consolidated financial statements and single audit",
+          "url": "https://www.care.org/wp-content/uploads/2024/12/2024-CARE-Consolidated-FS-and-UG-Audit-Report_Final.pdf"
+        },
+        {
+          "title": "Public Health Institute — GenNext Fellowship Program Year 2 Annual Report",
+          "url": "https://www.phi.org/wp-content/uploads/2025/02/GenNext-PY2-Annual-Report.pdf"
+        },
+        {
+          "title": "Public Health Institute — GenNext Fellowship Final Report",
+          "url": "https://www.phi.org/wp-content/uploads/2025/06/GenNext-Final-Report.pdf"
+        }
+      ],
+      "title": "CARE’s U.S. humanitarian fellowship training",
+      "webActions": 13,
+      "recipient": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC.",
+      "parent": "ASST_NON_720BHA23CA00007_072"
     }
   }
 }

@@ -4,13 +4,14 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
-  Network,
   Search,
   Check,
   Minus,
   Download,
   X,
 } from "lucide-react";
+import FundingFlow from "./flow";
+import { sharedPartners } from "./routes.mjs";
 import { bands, gradeFor, gradeStyle } from "../grades.mjs";
 import { findPrograms } from "../search.mjs";
 import { cite } from "../reports";
@@ -19,6 +20,7 @@ import { CopyLink } from "../share";
 import { origin } from "../card.mjs";
 import {
   awardURL,
+  subURL,
   dollars,
   label,
   percentage,
@@ -137,7 +139,7 @@ function EvidenceCard({ summary, weight, pick }) {
         <div>
           <h3>{band.label} evidence</h3>
           <p>
-            {summary.count} reviewed awards · {dollars(summary.covered)}
+            {summary.count} positive awards · {dollars(summary.covered)}
           </p>
           <p>
             <b>{(score / 25).toFixed(1)} of 4</b> checks met on average
@@ -202,10 +204,11 @@ function Batch({ list, render, step = 12 }) {
     </>
   );
 }
-function Sub({ s, r }) {
+function Sub({ s, r, trace, initial }) {
   return (
     <Branch
       level="sub"
+      initial={initial}
       header={
         <>
           <span>
@@ -219,6 +222,18 @@ function Sub({ s, r }) {
         </>
       }
     >
+      <div className="bLinks">
+        {s.uei && (
+          <a href={subURL(s.ref)} target="_blank" rel="noreferrer">
+            Subaward record <ArrowUpRight size={14} />
+          </a>
+        )}
+        {trace && (
+          <button className="text link" onClick={trace}>
+            Trace shared partner <ArrowRight size={15} />
+          </button>
+        )}
+      </div>
       <p>{s.description || "No public description in this view."}</p>
       {r && (
         <>
@@ -229,13 +244,17 @@ function Sub({ s, r }) {
     </Branch>
   );
 }
-function Award({ a, report, initial }) {
+function Award({ a, report, initial, g, map, index }) {
+  const pinned = initial
+    ? Number(new URLSearchParams(location.search).get("record"))
+    : null;
   const r = report.awards[a.awardId];
   const subs = a.subs || [];
   const sorted = [...subs].sort(
     (x, y) =>
+      Number(y.ref === pinned) - Number(x.ref === pinned) ||
       Number(Boolean(report.partners[y.ref])) -
-      Number(Boolean(report.partners[x.ref])),
+        Number(Boolean(report.partners[x.ref])),
   );
   const kind = a.awardId.startsWith("ASST")
     ? "Assistance"
@@ -264,6 +283,9 @@ function Award({ a, report, initial }) {
         <a href={awardURL(a.awardId)} target="_blank" rel="noreferrer">
           Federal record <ArrowUpRight size={14} />
         </a>
+        <button className="text link" onClick={() => map({ g, a })}>
+          Map award <ArrowRight size={14} />
+        </button>
         <CopyLink url={reference(a)} />
       </div>
       <p>
@@ -289,7 +311,19 @@ function Award({ a, report, initial }) {
           </p>
           <Batch
             list={sorted}
-            render={(s) => <Sub key={s.ref} s={s} r={report.partners[s.ref]} />}
+            render={(s) => (
+              <Sub
+                key={s.ref}
+                s={s}
+                initial={s.ref === pinned}
+                trace={
+                  a.uei && s.amount > 0 && a.uei !== s.uei && index.has(s.uei)
+                    ? () => map({ partner: s.uei })
+                    : null
+                }
+                r={report.partners[s.ref]}
+              />
+            )}
           />
         </>
       ) : (
@@ -311,7 +345,7 @@ function names(name) {
   }[name];
   return { name: label(name), finance: { entity: name + " " + (alias || "") } };
 }
-function Directory({ data, report, weight }) {
+function Directory({ data, report, weight, map, index }) {
   const [q, search] = useState(""),
     [view, change] = useState(() =>
       location.search === "?rank=1" ? "Evidence rank" : "All recipients",
@@ -472,7 +506,12 @@ function Directory({ data, report, weight }) {
                         : num(g.awards.length) +
                           " award" +
                           (g.awards.length === 1 ? "" : "s")}{" "}
-                      · {stats.count ? stats.count + " reviewed" : "No reviews"}
+                      ·{" "}
+                      {stats.reviewed
+                        ? stats.reviewed +
+                          " reviewed" +
+                          (!stats.count ? " · No positive awards reviewed" : "")
+                        : "No reviews"}
                     </small>
                     <i
                       style={{
@@ -491,6 +530,9 @@ function Directory({ data, report, weight }) {
                 </>
               }
             >
+              <button className="link text" onClick={() => map({ g })}>
+                Map recipient <ArrowRight size={14} />
+              </button>
               <p className="primeName">
                 {g.name} · {dollars(g.amount, true)} net
               </p>
@@ -507,6 +549,9 @@ function Directory({ data, report, weight }) {
                   <Award
                     key={a.awardId}
                     a={a}
+                    g={g}
+                    map={map}
+                    index={index}
                     report={report}
                     initial={
                       !!target ||
@@ -534,6 +579,11 @@ export default function Explorer({ report }) {
     [error, fail] = useState(false);
   const { stats, summary } = report;
   const total = stats.totals.assistance + stats.totals.contracts;
+  const [request, map] = useState(null);
+  const index = useMemo(
+    () => (data ? sharedPartners(data.groups) : null),
+    [data],
+  );
   useEffect(() => {
     const ac = new AbortController();
     fetch("/usaid-tree.json", { signal: ac.signal })
@@ -545,7 +595,10 @@ export default function Explorer({ report }) {
           new URLSearchParams(location.search).get("award")
         )
           requestAnimationFrame(() =>
-            document.querySelector(".gradeHint")?.scrollIntoView(),
+            (
+              document.querySelector(".sub > [aria-expanded=true]") ||
+              document.querySelector(".gradeHint")
+            )?.scrollIntoView(),
           );
       })
       .catch((e) => {
@@ -580,7 +633,7 @@ export default function Explorer({ report }) {
         <div className="jumpLinks">
           <button
             className="link text"
-            onClick={() => document.querySelector(".uRoot").scrollIntoView()}
+            onClick={() => document.querySelector("#tree")?.scrollIntoView()}
           >
             Explore tree ↓
           </button>
@@ -590,6 +643,28 @@ export default function Explorer({ report }) {
           <CopyLink url={agencyRoute} label="Copy link" />
         </div>
       </div>
+      <div className="sectiontop">
+        <h2>Funding tree</h2>
+        <button
+          className="link text"
+          onClick={() => document.querySelector(".uRoot")?.scrollIntoView()}
+        >
+          All records ↓
+        </button>
+      </div>
+      {data ? (
+        <FundingFlow
+          data={data}
+          report={report}
+          weight={weight}
+          index={index}
+          request={request}
+        />
+      ) : (
+        <p role="status">
+          {error ? "Funding tree unavailable." : "Loading award records…"}
+        </p>
+      )}
       <div className="uTop">
         <section className="uRead">
           <div className="eyebrow">The swarm’s assessment</div>
@@ -646,43 +721,41 @@ export default function Explorer({ report }) {
         </p>
         <p>
           We reviewed every named award with net FY2024 commitments of at least
-          $100 million and selected smaller cases across sectors. We count
-          evidence for the matching program, including pooled programs. Their
-          outcomes cannot be credited entirely to USAID. The funding question in
-          our current donation grades is replaced here by the historical benefit
-          check.
+          $100 million and selected smaller cases across sectors. Award evidence
+          can span the program’s full life, including earlier or later work.
+          FY2024 refers to the funding records. We count evidence for the
+          matching program, including pooled programs. Their outcomes cannot be
+          credited entirely to USAID. The funding question in our current
+          donation grades is replaced here by the historical benefit check.
         </p>
         <p>
           The coverage denominator is {dollars(summary.positive)} in positive
           commitments after netting adjustments within each recipient and award
           pair. The tree total also includes negative balances. Switch weighting
           to compare each reviewed award equally or by positive net dollars.
-          Unscored work stays outside both averages. Seven downstream cases have
+          Unscored work stays outside both averages.{" "}
+          {num(Object.keys(report.partners).length)} downstream reports have
           their own reviews and never count again toward the parent. This is a
           selected sample from one model family. It cannot establish a
           portfolio-wide impact ranking.
         </p>
       </details>
       <div className="sectiontop">
-        <h2>Funding tree</h2>
+        <h2>All records</h2>
         <a href="/usaid-tree.json" download>
           <Download size={15} /> Data
         </a>
       </div>
-      <div className="uRoot" id="tree">
-        <Network />
-        <div>
-          <b>USAID</b>
-          <small>
-            {num(stats.awards)} award identifiers · {num(stats.names)} named
-            recipient groups
-          </small>
-        </div>
-        <div>
-          <b>{dollars(total)}</b>
-          <small>Net obligations</small>
-        </div>
-      </div>
+      <p className="uRoot">
+        {dollars(total)} net across {num(stats.awards)} award IDs ·{" "}
+        {num(stats.names)} named recipient groups · {num(stats.linked)} linked
+        reports
+      </p>
+      <p>
+        {summary.reviewed} awards and {num(Object.keys(report.partners).length)}{" "}
+        subaward reports reviewed. Only the {summary.count} reviewed awards with
+        positive net commitments enter the agency average.
+      </p>
       <div className="uSplit">
         {Object.entries(stats.totals).map(([k, v]) => (
           <div key={k}>
@@ -715,7 +788,13 @@ export default function Explorer({ report }) {
           </a>
         </p>
       ) : data ? (
-        <Directory data={data} report={report} weight={weight} />
+        <Directory
+          data={data}
+          report={report}
+          weight={weight}
+          index={index}
+          map={map}
+        />
       ) : (
         <p role="status">Loading award records…</p>
       )}
@@ -737,6 +816,16 @@ export default function Explorer({ report }) {
           amend previous figures, draw on prior funding or omit other transfers.
           Never add these to prime amounts. Descriptions are shortened. Open the
           federal record for details.
+        </p>
+        <p>
+          The diagram stops at the first reported subaward. For shared paths we
+          require positive reports with the same federal Unique Entity ID under
+          at least two distinct direct recipient IDs and names. We exclude
+          self-links, ambiguous IDs, individuals and grouped recipients. Missing
+          IDs can hide other connections. Independent awards to a partner do not
+          show how it used someone else’s award. Letters on a partner card cover
+          the displayed reports only. Several filings for the same role may
+          share one review.
         </p>
         <div className="bLinks">
           {Object.entries(report.archives).map(([k, url]) => (

@@ -24,6 +24,10 @@ def propose():
 
 
 class DeskTests(TestCase):
+    def test_live_research_accepts_only_codex(self):
+        with self.assertRaisesRegex(ValueError, "Codex only"):
+            self.desk.run(["codex", "another-provider"])
+
     def setUp(self):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)

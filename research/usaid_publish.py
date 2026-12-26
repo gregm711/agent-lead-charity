@@ -88,7 +88,16 @@ def assemble():
     report = dict(
         asOf=DATE, archives=ARCHIVES, agency=agency, awards=awards, partners=partners
     )
-    (PUBLIC / "usaid.json").write_text(
+    # A replay of the initial research must preserve subsequent reviews and corrections.
+    destination = PUBLIC / "usaid.json"
+    if destination.exists():
+        published = json.loads(destination.read_text())
+        if published["archives"] != ARCHIVES:
+            raise ValueError("Review the change of archive before reusing findings")
+        for section in ("awards", "partners", "agency"):
+            report[section].update(published[section])
+        report["asOf"] = max(report["asOf"], published["asOf"])
+    destination.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     )
 

@@ -13,7 +13,7 @@ def main():
         choices="run watch tick schedule show refresh pause resume config brief review decline paid note draft export".split(),
     )
     p.add_argument("id", type=int, nargs="?")
-    p.add_argument("--models", nargs="+", choices=["codex", "claude", "gemini"])
+    p.add_argument("--models", nargs="+", choices=["codex"])
     p.add_argument("--text")
     p.add_argument("--file", type=Path)
     p.add_argument("--override", type=json.loads)

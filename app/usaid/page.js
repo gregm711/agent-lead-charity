@@ -6,6 +6,7 @@ import tree from "../../public/usaid-tree.json";
 import { describe } from "../usaid.mjs";
 import report from "../../public/usaid.json";
 import "./tree.css";
+import "./flow.css";
 const review = describe(tree, report);
 const { weighted, count } = review.summary;
 const grade = gradeFor(weighted);

@@ -332,6 +332,8 @@ class Desk:
     def run(self, models=(), invoke=None, cycle=None, *, continuation=None):
         mode = "models" if models else "rules"
         live = bool(models) and invoke is None
+        if live and set(models) != {"codex"}:
+            raise ValueError("Live research uses Codex only")
         with self.db() as c:
             if self.setting(c, "paused"):
                 raise ValueError("Paused")

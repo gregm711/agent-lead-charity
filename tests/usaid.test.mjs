@@ -41,15 +41,33 @@ test("Each downstream report has one unambiguous link and never counts twice", (
         assert.equal(report.partners[s.ref].parent, a.awardId);
     }
   }
-  assert.equal(subs.filter((s) => report.partners[s.ref]).length, 7);
+  assert.equal(
+    subs.filter((s) => report.partners[s.ref]).length,
+    Object.keys(report.partners).length,
+  );
+  for (const s of subs)
+    if (report.partners[s.ref])
+      assert.equal(report.partners[s.ref].recipient, s.name);
 });
 test("Reviewed sample covers named awards above threshold. Missing grades remain unknown", () => {
   const { summary } = describe(tree, report);
-  assert.equal(summary.count, 33);
-  assert.equal(summary.covered, 1080197872134);
-  assert.equal(summary.weighted.toFixed(1), "45.5");
-  assert.equal(summary.equal.toFixed(1), "32.6");
-  assert.deepEqual(summary.checks, [29, 13, 1, 0]);
+  const positive = all.filter((a) => a.amount > 0 && report.awards[a.awardId]);
+  const scores = positive.map((a) => points(report.awards[a.awardId]));
+  assert.equal(summary.count, positive.length);
+  assert.equal(summary.reviewed, Object.keys(report.awards).length);
+  assert.equal(summary.covered, sum(positive.map((a) => a.amount)));
+  assert.ok(summary.covered >= 1080197872134);
+  assert.equal(
+    summary.weighted,
+    sum(positive.map((a, i) => scores[i] * a.amount)) / summary.covered,
+  );
+  assert.equal(summary.equal, sum(scores) / scores.length);
+  assert.deepEqual(
+    summary.checks,
+    [0, 1, 2, 3].map((i) =>
+      sum(positive.map((a) => report.awards[a.awardId].checks[i])),
+    ),
+  );
   assert.equal(
     rollup([{ awardId: "unused", amount: 1 }], report.awards).weighted,
     null,
@@ -62,7 +80,10 @@ test("Reviewed sample covers named awards above threshold. Missing grades remain
 });
 test("Every evidence check has reasons, links and a specific correction target", () => {
   const combined = withAgency({ programs: [] }, report);
-  assert.equal(new Set(combined.programs.map((x) => x.id)).size, 41);
+  assert.equal(
+    new Set(combined.programs.map((x) => x.id)).size,
+    1 + Object.keys(report.awards).length + Object.keys(report.partners).length,
+  );
   for (const r of [
     ...Object.values(report.agency),
     ...Object.values(report.awards),

@@ -9,7 +9,6 @@
 .uScore,
 .uGrade,
 .uSplit,
-.uRoot,
 .bTools,
 .bLinks,
 .treeHint,
@@ -202,17 +201,6 @@
 .usa .sectiontop {
   margin: 24px 0 12px;
 }
-.uRoot {
-  color: white;
-  background: var(--blue);
-  padding: 21px 24px;
-  border-radius: 15px;
-  font-size: 23px;
-}
-.uRoot > div:last-child {
-  margin-left: auto;
-  text-align: right;
-}
 .usa small {
   color: var(--muted);
   font-size: 13px;
@@ -221,9 +209,7 @@
   line-height: 1.5;
   margin-top: 3px;
 }
-.uRoot small {
-  color: #e9edff;
-}
+
 .uSplit {
   gap: 35px;
   margin: 20px 4px 16px;
@@ -496,9 +482,6 @@
     display: block;
     margin: 6px 0;
   }
-  .uRoot > svg {
-    display: none;
-  }
 }
 @media (max-width: 700px) {
   .uTop > section {
@@ -556,19 +539,10 @@
     justify-items: center;
     gap: 4px;
   }
-  .treeHint button,
-  .uRoot > div:last-child {
-    flex: none;
+  .treeHint button {
     white-space: nowrap;
   }
-  .uRoot {
-    padding: 16px;
-    gap: 10px;
-    font-size: 19px;
-  }
-  .uRoot small {
-    font-size: 12px;
-  }
+
   .uSplit {
     gap: 16px;
     align-items: flex-start;
