@@ -244,45 +244,11 @@ p {
   position: relative;
   width: 113%;
   margin-left: -6%;
-  pointer-events: none;
-}
-.globe img {
-  display: block;
-  width: 100%;
+  isolation: isolate;
+  user-select: none;
 }
 body {
   overflow-x: hidden;
-}
-.globe i {
-  position: absolute;
-  left: 5%;
-  top: 65%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 5px #3355db15;
-  animation: pulse 5s ease-in-out infinite;
-}
-.globe i:nth-child(3) {
-  left: 88%;
-  top: 27%;
-  animation-delay: -2s;
-}
-.globe i:nth-child(4) {
-  left: 82%;
-  top: 79%;
-  animation-delay: -1s;
-}
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 0 9px #3355db07;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-  }
 }
 .gridline {
   display: grid;
@@ -1487,4 +1453,420 @@ details .chips {
 }
 .allocation span[style="width: 0%;"] {
   display: none;
+}
+/* Interactive atlas */
+.globe canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7/5;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.globe canvas[data-dragging] + a {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.globe canvas[data-dragging] {
+  cursor: grabbing !important;
+}
+.mapCard {
+  position: absolute;
+  right: 6.5%;
+  top: 67%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 15px 14px;
+  border: 1px solid #e1e6f4;
+  border-radius: 14px;
+  box-shadow:
+    0 12px 36px #173e9217,
+    0 2px 4px #17224508;
+  background: #ffffffed;
+  backdrop-filter: blur(10px);
+  max-width: 47%;
+}
+.mapCard small {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 12px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.mapCard small:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9817;
+}
+.mapCard b {
+  display: block;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.mapCard svg {
+  color: var(--blue);
+  flex: none;
+}
+.mapCard:hover {
+  box-shadow: 0 9px 24px #1b3ab625;
+}
+.mapControls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mapControls span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mapControls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 33px;
+  width: 33px;
+  background: #ffffffb8;
+  border: 1px solid #dce0ea;
+}
+.mapControls button:hover {
+  background: #eaf0ff;
+  border-color: #bccaf6;
+}
+.mapControls button:last-child {
+  position: absolute;
+  left: calc(100% + 9px);
+}
+.mapControls button:active {
+  background: #dce6ff;
+}
+@media (max-width: 1050px) {
+  .mapCard {
+    padding: 9px 12px;
+    gap: 8px;
+    right: 4%;
+    top: auto;
+    bottom: 14%;
+    max-width: 60%;
+  }
+  .mapCard b {
+    font-size: 12px;
+  }
+  .mapCard small {
+    font-size: 11px;
+  }
+  .mapControls {
+    bottom: -10px;
+  }
+}
+@media (max-width: 720px) {
+  .globe {
+    padding-bottom: 25px;
+    margin-top: 20px;
+  }
+  .mapCard {
+    top: auto;
+    right: 5%;
+    bottom: max(48px, 16%);
+    max-width: 65%;
+    padding: 10px 12px;
+  }
+  .mapControls {
+    bottom: 0;
+  }
+  .mapControls button {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+.reviewNav,
+.reviewNav > div,
+.costBar > div:first-child,
+.sensitivity label,
+.scaleLabels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.reviewNav {
+  margin-bottom: 30px;
+}
+.reviewNav > div {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.reviewNav > div a {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+.reviewNav > div a:hover {
+  background: #edf1ff;
+}
+.sensitivity {
+  margin: 26px 0;
+}
+.sensitivity label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.sensitivity output {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.sensitivity input {
+  accent-color: var(--blue);
+  width: 100%;
+  height: 28px;
+  margin: 10px 0 0;
+  cursor: ew-resize;
+}
+.scaleLabels {
+  font-size: 12px;
+  color: var(--muted);
+}
+.scaleLabels button {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 4px 12px;
+  background: #edf1ff;
+  border-radius: 20px;
+}
+.costBar {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.costBar > div:last-child {
+  height: 9px;
+  border-radius: 8px;
+  background: #eef1f8;
+  margin-top: 8px;
+}
+.costBar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes expand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *,
+  .inside > .heading,
+  .inside > article > .heading,
+  .inside .card,
+  .notice,
+  .mapCard span,
+  nav.show,
+  .event,
+  .block .duo > div,
+  .callout,
+  .directory a {
+    animation: enter 0.4s cubic-bezier(0.22, 0.7, 0.19, 1) backwards;
+  }
+  .intro h1,
+  .directory a:nth-child(3),
+  .event:nth-child(2) {
+    animation-delay: 0.055s;
+  }
+  .intro p,
+  .directory a:nth-child(4),
+  .event:nth-child(3) {
+    animation-delay: 0.105s;
+  }
+  .intro .actions,
+  .directory a:nth-child(n + 5),
+  .event:nth-child(n + 4) {
+    animation-delay: 0.145s;
+  }
+  .inside .card {
+    animation-delay: 0.06s;
+  }
+  .inside .grade b,
+  .receipt,
+  .checks .yes svg {
+    animation: pop 0.35s ease 0.16s backwards;
+  }
+  .allocation > div,
+  .bar,
+  nav a.active::after {
+    transform-origin: left;
+    animation: expand 0.55s ease-out backwards;
+  }
+  .costBar span {
+    transition:
+      width 0.15s ease-out,
+      background 0.2s;
+  }
+  .primary,
+  .link svg,
+  .drow > svg,
+  .drow .symbol,
+  .sectiontop svg,
+  .mapCard svg,
+  .branches a,
+  .event svg,
+  .mapControls button,
+  .chips button,
+  .modes button,
+  .reviewNav > div a {
+    transition:
+      transform 0.24s ease,
+      box-shadow 0.24s,
+      background 0.2s,
+      color 0.2s;
+  }
+  .brand svg {
+    transition: transform 0.65s cubic-bezier(0.24, 0.75, 0.25, 1);
+  }
+  .primary:active,
+  .chips button:active,
+  .mapControls button:active,
+  .reviewNav > div a:active {
+    transform: scale(0.95);
+  }
+  @media (hover: hover) {
+    .brand:hover svg {
+      transform: rotate(90deg);
+    }
+    a.drow:hover .symbol {
+      transform: scale(1.09) rotate(-5deg);
+    }
+    a.drow:hover > svg,
+    .event:hover svg,
+    .sectiontop a:hover svg,
+    .link:hover svg.lucide-arrow-right {
+      transform: translateX(4px);
+      color: var(--blue);
+    }
+    .primary:hover,
+    .branches a:hover,
+    .mapControls button:hover,
+    .chips button:hover,
+    .reviewNav > div a:hover {
+      transform: translateY(-2px);
+    }
+    .mapCard:hover svg,
+    .link:hover svg.lucide-arrow-up-right {
+      transform: translate(2px, -2px);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 8;
+      pointer-events: none;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: var(--blue);
+      animation: expand linear both;
+      animation-timeline: scroll(root);
+    }
+    .more,
+    .allocation > div,
+    .checks .yes svg {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .allocation > div {
+      animation-name: expand;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.challengeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.challengeLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 360px) {
+  .mapCard {
+    padding: 8px;
+    gap: 5px;
+    max-width: 73%;
+  }
+  .mapCard small {
+    font-size: 10px;
+  }
+  .mapCard b {
+    font-size: 11px;
+  }
+  .reviewNav > div {
+    gap: 6px;
+  }
+}
+@media (721px <= width <= 1150px) {
+  .intro p {
+    max-width: 92%;
+  }
+  .globe {
+    width: 109%;
+    margin-left: -3%;
+  }
 }

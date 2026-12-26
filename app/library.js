@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Minus,
   Search,
+  SlidersHorizontal,
   Scale,
   ShieldCheck,
   Sun,
@@ -160,6 +161,10 @@ export function HomeResearch() {
             Ten public reviews. One open question. Which program would reach
             people who would otherwise miss out?
           </p>
+          <a className="challengeLink" href="#challenge">
+            <SlidersHorizontal size={16} />
+            Test a cost estimate
+          </a>
         </div>
         <a className="primary" href="#latest">
           Read the decision <ArrowRight size={16} />
@@ -266,11 +271,36 @@ function Checks({ x }) {
   );
 }
 export function Profile({ x }) {
+  const i = programs.indexOf(x);
+  const next = programs[(i + 1) % programs.length];
+  const previous = programs[(i + programs.length - 1) % programs.length];
   return (
     <article>
-      <a className="link" href="#research">
-        <ArrowLeft size={16} /> Program reviews
-      </a>
+      <div className="reviewNav">
+        <a className="link" href="#research">
+          <ArrowLeft size={16} />
+          Program reviews
+        </a>
+        <div>
+          <a
+            aria-label={"Previous review, " + previous.name}
+            href={"#" + previous.id}
+            title={previous.name}
+          >
+            <ArrowLeft size={16} />
+          </a>
+          <span>
+            {i + 1} / {programs.length}
+          </span>
+          <a
+            aria-label={"Next review, " + next.name}
+            href={"#" + next.id}
+            title={next.name}
+          >
+            <ArrowRight size={16} />
+          </a>
+        </div>
+      </div>
       <Heading k={x.category + " · " + x.place} title={x.name}>
         {x.program}
       </Heading>
@@ -320,8 +350,8 @@ export function Profile({ x }) {
         <a className="link" href={"#side/" + x.id}>
           Compare with another <Scale size={16} />
         </a>
-        <a className="link text" href="#submit">
-          Suggest a program <ArrowRight size={16} />
+        <a className="link text" href={"#" + next.id}>
+          Next · {next.name} <ArrowRight size={16} />
         </a>
       </div>
     </article>

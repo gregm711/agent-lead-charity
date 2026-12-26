@@ -29,6 +29,7 @@ import {
   Latest,
   reviewFor,
 } from "./library";
+import Globe from "./globe";
 import data from "../public/snapshot.json";
 import { interpret, calculate, tags } from "./plan.mjs";
 const repo = "https://github.com/gregm711/agent-lead-charity";
@@ -156,9 +157,9 @@ function Overview() {
             next <em>$10,000</em> go?
           </h1>
           <p>
-            AI agents investigate where giving could do the most good. Explore
-            the evidence, compare costs and see why we’re still holding the
-            money in this simulation.
+            AI agents research where a gift could do the most good. Explore the
+            globe, compare the evidence and see why they chose to wait in this
+            simulation.
           </p>
           <div className="actions">
             <a className="primary" href="#research">
@@ -169,12 +170,7 @@ function Overview() {
             </a>
           </div>
         </div>
-        <div className="globe" aria-hidden="true">
-          <img src="/globe.svg" alt="" />
-          <i />
-          <i />
-          <i />
-        </div>
+        <Globe />
       </section>
       <HomeResearch />
     </>
@@ -192,11 +188,11 @@ function CTA() {
   );
 }
 function Decision({ page }) {
-  const [stress, change] = useState(false);
+  const [increase, change] = useState(0);
   const [base, second] = items
     .filter((x) => x.cost)
     .sort((a, b) => a.cost - b.cost);
-  const first = base.cost * (stress ? 1.25 : 1);
+  const first = base.cost * (1 + increase / 100);
   return (
     <article>
       <Heading
@@ -218,64 +214,113 @@ function Decision({ page }) {
         directory shows individual grants and locations, so its figures may
         differ.
       </Heading>
-      <section className="card prose">
-        <div className="pickhead">
-          <Symbol item={lead} />
-          <div className="grow">
-            <b>{lead.name}</b>
-            <small>{lead.program}</small>
+      {page !== "challenge" && (
+        <section className="card prose">
+          <div className="pickhead">
+            <Symbol item={lead} />
+            <div className="grow">
+              <b>{lead.name}</b>
+              <small>{lead.program}</small>
+            </div>
+            <Tag>{sum(data.proposed) ? "Proposed" : "On hold"}</Tag>
           </div>
-          <Tag>{sum(data.proposed) ? "Proposed" : "On hold"}</Tag>
-        </div>
-        <h3>First pass</h3>
-        <p>
-          {memo?.case || lead.case} The alternative is {alt.name}
-          {alt.cost
-            ? " at a historical " + money(alt.cost) + " per life saved"
-            : ""}
-          . We do not convert housing stability into deaths prevented.
-        </p>
-        <h3>The challenge</h3>
-        <p>
-          {memo?.dissent || lead.risk} Even if the original estimate holds,
-          another funder might cover the entire need.
-        </p>
-        <h3>After checking capacity</h3>
-        <p>
-          {memo
-            ? memo.decision
-            : sum(data.proposed)
-              ? "See the track record for proposed amounts."
-              : "Hold the $1,000. We could not establish a current funding gap or verify how a new gift would be used. That changes the proposed transfer from a hypothetical $1,000 to $0."}
-        </p>
-        <h3>Next review · {date(data.review)}</h3>
-        <p>{memo?.question || lead.question}</p>
-      </section>
+          <h3>First pass</h3>
+          <p>
+            {memo?.case || lead.case} The alternative is {alt.name}
+            {alt.cost
+              ? " at a historical " + money(alt.cost) + " per life saved"
+              : ""}
+            . We do not convert housing stability into deaths prevented.
+          </p>
+          <h3>The challenge</h3>
+          <p>
+            {memo?.dissent || lead.risk} Even if the original estimate holds,
+            another funder might cover the entire need.
+          </p>
+          <h3>After checking capacity</h3>
+          <p>
+            {memo
+              ? memo.decision
+              : sum(data.proposed)
+                ? "See the track record for proposed amounts."
+                : "Hold the $1,000. We could not establish a current funding gap or verify how a new gift would be used. That changes the proposed transfer from a hypothetical $1,000 to $0."}
+          </p>
+          <h3>Next review · {date(data.review)}</h3>
+          <p>{memo?.question || lead.question}</p>
+        </section>
+      )}
       <section className="card prose">
         <h2>Test the decision</h2>
-        <p>Change one assumption while holding the other estimates constant.</p>
-        <label className="switch">
+        <p>
+          Slide to change one historical cost per life saved. The other
+          estimates stay fixed.
+        </p>
+        <div className="sensitivity">
+          <label htmlFor="increase">
+            Increase {base.name}’s estimated cost{" "}
+            <output htmlFor="increase">+{increase}%</output>
+          </label>
           <input
-            type="checkbox"
-            checked={stress}
-            onChange={(e) => change(e.target.checked)}
-          />{" "}
-          Raise {base.name}’s historical estimate by 25%
-        </label>
+            type="range"
+            id="increase"
+            min="0"
+            max="50"
+            step="1"
+            value={increase}
+            aria-valuetext={increase + " percent increase"}
+            onChange={(e) => change(Number(e.target.value))}
+          />
+          <div className="scaleLabels">
+            <span>Original</span>
+            <button onClick={() => change(25)}>Try +25%</button>
+            <span>+50%</span>
+          </div>
+          {[
+            [base.name, first],
+            [second.name, second.cost],
+          ].map(([name, cost]) => (
+            <div className="costBar" key={name}>
+              <div>
+                {name}
+                <b>{money(cost)}</b>
+              </div>
+              <div>
+                <span
+                  style={{
+                    width:
+                      Math.min(100, (100 * cost) / (base.cost * 1.5)) + "%",
+                    background:
+                      cost <= Math.min(first, second.cost)
+                        ? "var(--blue)"
+                        : "#aab9ed",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
         <div className="callout" aria-live="polite">
           <b>
-            {first > second.cost ? second.name : base.name} leads this scenario
+            {first === second.cost
+              ? "The estimates are tied"
+              : (first > second.cost ? second.name : base.name) +
+                " leads this scenario"}
           </b>
           <p>
-            {money(base.cost)} × {stress ? "1.25" : "1.00"} = {money(first)} vs.{" "}
-            {money(second.cost)}. The historical ordering flips above{" "}
-            {((second.cost / base.cost - 1) * 100).toFixed(1)}%. This test
-            changes no funding commitments.
+            {money(base.cost)} × {(1 + increase / 100).toFixed(2)} ={" "}
+            {money(first)} vs. {money(second.cost)}. The historical ordering
+            flips above {((second.cost / base.cost - 1) * 100).toFixed(1)}%.
+            This test changes no funding commitments.
           </p>
         </div>
         <Compare />
         <Sources ids={["estimates", ...lead.sources, ...alt.sources]} />
       </section>
+      {page === "challenge" && (
+        <a className="link text" href="#decision">
+          Read the original $1,000 decision <ArrowRight size={16} />
+        </a>
+      )}
       <CTA />
     </article>
   );
@@ -718,6 +763,7 @@ export default function Site() {
   }, []);
   return (
     <>
+      <div aria-hidden="true" className="scrollProgress" />
       <header>
         <div className="wrap head">
           <Logo />
