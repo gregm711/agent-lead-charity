@@ -30,6 +30,8 @@ import {
   reviewFor,
 } from "./library";
 import { Updates } from "./updates";
+import Lab from "./lab";
+import { Funding } from "./reports";
 import Globe from "./globe";
 import data from "../public/snapshot.json";
 import { interpret, calculate, tags } from "./plan.mjs";
@@ -729,7 +731,8 @@ function Charter() {
 const nav = {
   overview: "Overview",
   research: "Programs",
-  activity: "Research log",
+  funding: "Funding",
+  live: "Research lab",
   method: "Method",
   submit: "Submit",
   updates: "Join beta",
@@ -739,7 +742,10 @@ function Screen({ page }) {
   if (route === "side") return <Side id={id} />;
   if (route === "submit") return <Submit id={id} />;
   if (page === "updates") return <Updates page />;
-  if (page === "research") return <Library />;
+  if (page === "research" || page === "discover")
+    return <Library discover={page === "discover"} />;
+  if (page === "live") return <Lab />;
+  if (page === "funding") return <Funding Heading={Heading} />;
   if (page === "method") return <Method />;
   if (page === "activity") return <Activity />;
   if (page === "latest") return <Latest />;
@@ -748,12 +754,16 @@ function Screen({ page }) {
   if (page === "charter") return <Charter />;
   if (["decision", "challenge", "compare"].includes(page))
     return <Decision page={page} />;
-  const x = reviewFor(page);
+  const x = reviewFor(route);
   return x ? <Profile x={x} /> : <Overview />;
 }
 export default function Site() {
   const [page, set] = useState("overview"),
     [menu, toggle] = useState(false);
+  useEffect(() => {
+    if (page.endsWith("/accounts"))
+      document.querySelector(".accounts")?.scrollIntoView();
+  }, [page]);
   useEffect(() => {
     const h = () => {
       set(location.hash.slice(1) || "overview");
@@ -779,9 +789,17 @@ export default function Site() {
                 className={
                   page.split("/")[0] === k ||
                   (k === "research" &&
-                    (reviewFor(page) || page.startsWith("side"))) ||
-                  (k === "activity" &&
-                    ["record", "latest", "decision"].includes(page))
+                    (reviewFor(page.split("/")[0]) ||
+                      page === "discover" ||
+                      page.startsWith("side"))) ||
+                  (k === "live" &&
+                    [
+                      "record",
+                      "latest",
+                      "decision",
+                      "activity",
+                      "challenge",
+                    ].includes(page))
                     ? "active"
                     : ""
                 }
@@ -819,7 +837,7 @@ export default function Site() {
           "wrap " +
           (page === "overview"
             ? "home"
-            : page === "research"
+            : ["research", "discover", "live", "funding"].includes(page)
               ? "inside wide"
               : "inside")
         }
@@ -832,6 +850,7 @@ export default function Site() {
         <Logo />
         <span>Open research · {date(data.updated)}</span>
         <a href="#record">Track record</a>
+        <a href="#activity">Research log</a>
         <a href="#charter">Charter</a>
         <a href="#submit">Submit evidence</a>
         <a href={repo}>

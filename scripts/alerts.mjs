@@ -14,7 +14,8 @@ const pending = [];
 if (!exportOnly && !owner)
   throw Error("Set ALERT_OWNER to the local Gmail account");
 await mkdir(folder, { recursive: true, mode: 0o700 });
-for (const prefix of exportOnly ? ["beta/"] : ["beta/", "submissions/"]) {
+{
+  const prefix = exportOnly ? "beta/" : undefined;
   let cursor;
   do {
     const page = await list({ prefix, cursor, limit: 500 });
@@ -41,7 +42,7 @@ for (const prefix of exportOnly ? ["beta/"] : ["beta/", "submissions/"]) {
       const data = await new Response(file.stream).json();
       if (data.version !== 1 || !/^[0-9a-f-]{36}$/.test(data.receipt)) continue;
       let line;
-      if (prefix === "beta/") {
+      if (blob.pathname.startsWith("beta/")) {
         if (data.consent !== "beta-and-research-v1") continue;
         const { email } = subscriber({ email: data.email, consent: true });
         contacts.push({

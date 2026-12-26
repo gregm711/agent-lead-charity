@@ -1965,3 +1965,652 @@ details .chips {
     gap: 9px;
   }
 }
+/* Research lab */
+.labHead,
+.scrub,
+.runState,
+.feedRow,
+.flow h3,
+.doors a,
+.indexLinks,
+.searchLine,
+.shareLabels,
+.shares {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.labHead,
+.scrub {
+  justify-content: space-between;
+}
+.labHead .link {
+  flex: none;
+}
+.stage {
+  padding: 24px 30px 20px;
+  border-radius: 22px;
+  border: 1px solid #d6dfee;
+  background:
+    radial-gradient(#dbe3f4 0.85px, transparent 0.85px) 0 0/15px 15px,
+    linear-gradient(105deg, #f6f8ff, #edf2ff 50%, #f6f9ff);
+}
+.stage small,
+.labNote {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.runState {
+  color: var(--blue);
+  font-size: 14px;
+  gap: 7px;
+}
+.runState.live {
+  color: #167058;
+}
+.network {
+  display: grid;
+  position: relative;
+  grid-template-columns: 30% 40% 30%;
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  height: 320px;
+  margin: 20px auto;
+}
+.network > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.network path {
+  stroke: #c5cdde;
+  stroke-width: 1.4;
+  fill: none;
+}
+.network .working {
+  stroke: #6983ef;
+  stroke-dasharray: 5 6;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+.moving .working {
+  animation: flow 2s linear infinite;
+}
+.nucleus {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1/4;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  justify-self: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 100%;
+  background: #203fcb;
+  color: white;
+  box-shadow:
+    0 0 0 9px #294be616,
+    0 0 0 24px #294be60a,
+    0 10px 20px #2548e322;
+}
+.nucleus b {
+  font: 48px/1 var(--serif);
+}
+.nucleus span {
+  font-size: 12px;
+}
+.node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #d6dff5;
+  box-shadow: 0 4px 16px #3559b808;
+  border-radius: 12px;
+  position: relative;
+  font-size: 14px;
+  min-width: 0;
+}
+.node span {
+  min-width: 0;
+}
+.node b,
+.node small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.node small {
+  margin-top: 3px;
+}
+.node > svg {
+  flex: none;
+  color: #20856e;
+}
+.node.active > svg {
+  color: var(--blue);
+}
+.node:hover {
+  box-shadow: 0 6px 18px #34559c18;
+  border-color: #9db0fc;
+}
+.scrub {
+  border-top: 1px solid #cdd9f3;
+  padding-top: 17px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.scrub input {
+  padding: 0;
+  margin: 0;
+  min-width: 40px;
+  flex: 1;
+  accent-color: var(--blue);
+  cursor: ew-resize;
+}
+.scrub button {
+  background: var(--ink);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.scrub small {
+  font-variant-numeric: tabular-nums;
+}
+.labNote {
+  margin-top: 15px;
+  max-width: 900px;
+}
+.labBottom {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 54px;
+  margin: 46px 0;
+}
+.labBottom h2,
+.discoveries h2,
+.accounts h2 {
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+}
+.labBottom h2 {
+  margin-bottom: 22px;
+}
+.feedRow {
+  font-size: 14px;
+  line-height: 1.3;
+  border-top: 1px solid var(--rule);
+  padding: 17px 0;
+  gap: 15px;
+}
+.feedRow small {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+.feedRow time {
+  font-size: 12px;
+  color: var(--muted);
+}
+.feedRow svg {
+  flex: none;
+  color: var(--blue);
+}
+.flow h3 {
+  margin: 18px 0 5px;
+  font-size: 16px;
+}
+.flow svg {
+  color: var(--blue);
+}
+.flow p,
+.discoveries p {
+  font-size: 15px;
+}
+.flow .link,
+.jump {
+  margin: 15px 0;
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 30px 0 0;
+  gap: 16px;
+}
+.doors a,
+.discoveries article {
+  border: 1px solid var(--rule);
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+}
+.doors a:hover {
+  border-color: #b0bef3;
+  box-shadow: 0 5px 20px #244ab60b;
+}
+.doors svg {
+  color: var(--blue);
+  flex: none;
+  width: 20px;
+}
+.doors svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.doors b {
+  font-size: 15px;
+}
+.doors small {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.ref {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.78em;
+  vertical-align: super;
+  line-height: 1;
+  padding: 0 1px;
+}
+.ref:hover {
+  text-decoration: underline;
+}
+.indexLinks {
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.searchLine {
+  width: 100%;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.searchLine select {
+  width: auto;
+  min-width: 110px;
+  padding: 11px 14px;
+}
+.searchLine .search {
+  flex: 1;
+  min-width: 165px;
+}
+.discoveries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.discoveries article {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.discoveries .between {
+  margin: 0 0 18px;
+}
+.discoveries p {
+  margin: 17px 0 20px;
+}
+.discoveries .link {
+  margin-top: auto;
+}
+.symbol.Environment,
+.symbol.Water,
+.symbol.Income {
+  color: #08715b;
+  background: #e1f5e9;
+}
+.symbol.Food,
+.symbol.Animals {
+  color: #ad6311;
+  background: #fcf0d9;
+}
+.symbol.Education,
+.symbol.Housing {
+  color: #6342b4;
+  background: #efebff;
+}
+.checks span small {
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.checks > div > small {
+  align-self: flex-start;
+}
+.accounts h2 {
+  overflow-wrap: anywhere;
+}
+.accounts .eyebrow {
+  margin-bottom: 20px;
+}
+.accounts > small {
+  margin: 10px 0 20px;
+  line-height: 1.45;
+}
+.ledger {
+  margin: 20px 0;
+}
+.ledger > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding: 15px 0;
+}
+.ledger small {
+  margin: 0;
+}
+.shares {
+  gap: 2px;
+  overflow: hidden;
+  height: 14px;
+  border-radius: 5px;
+  margin: 18px 0 9px;
+}
+.shares span {
+  height: 100%;
+}
+.shares span,
+.shareLabels span:before {
+  background: var(--blue);
+}
+.shares span:nth-child(2),
+.shareLabels span:nth-child(2):before {
+  background: #25987e;
+}
+.shares span:nth-child(3),
+.shareLabels span:nth-child(3):before {
+  background: #d39c31;
+}
+.shareLabels {
+  font-size: 13px;
+  flex-wrap: wrap;
+  text-transform: capitalize;
+}
+.shareLabels span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.moneyTable {
+  margin-top: 25px;
+}
+.moneyRow {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--rule);
+  gap: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.moneyRow.dhead {
+  font-size: 12px;
+}
+.moneyRow span small {
+  display: none;
+}
+.moneyRow:hover:is(a) {
+  background: #f4f7ff;
+}
+.moneyRow i {
+  display: block;
+  border-radius: 6px;
+  margin-top: 5px;
+  background: #e2e7f2;
+  height: 5px;
+}
+.moneyRow i i {
+  background: var(--blue);
+}
+.drow,
+.drow .price,
+.drow .person,
+.duo > div,
+.accounts,
+.block {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1140px) {
+  .head nav {
+    gap: 13px;
+  }
+  .head {
+    gap: 12px;
+  }
+  .controls {
+    gap: 12px;
+  }
+  .doors a {
+    padding: 16px;
+    gap: 9px;
+  }
+}
+@media (max-width: 990px) {
+  .head nav:not(.show) {
+    display: none;
+  }
+  .menu {
+    display: flex;
+  }
+  .head nav.show {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background: white;
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 5vw;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .doors small {
+    display: none;
+  }
+  .moneyRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .moneyRow.dhead {
+    display: none;
+  }
+  .moneyRow > div {
+    grid-column: 1/-1;
+  }
+  .moneyRow span small {
+    display: block;
+    font-size: 12px;
+    margin: 0 0 5px;
+  }
+  .labBottom {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .node {
+    padding: 12px 8px;
+    gap: 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  .doors {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 20px;
+  }
+  .doors a {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .doors small {
+    display: block;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .labHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .labHead .heading {
+    margin-bottom: 0;
+  }
+  .labHead .link {
+    margin-bottom: 24px;
+  }
+  .stage {
+    padding: 16px 12px;
+  }
+  .stage small,
+  .scrub {
+    font-size: 11px;
+  }
+  .network {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+    height: auto;
+  }
+  .network > svg {
+    display: none;
+  }
+  .node {
+    width: calc(50% - 4px);
+    flex-direction: column;
+    align-items: stretch;
+    height: 87px;
+    padding: 10px;
+    justify-content: center;
+    gap: 3px;
+  }
+  .node b,
+  .node small {
+    font-size: 12px;
+  }
+  .node small {
+    font-size: 11px;
+  }
+  .nucleus {
+    margin: 10px auto 12px;
+    flex: 0 0 100%;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    box-shadow: none;
+    gap: 6px;
+  }
+  .nucleus b {
+    font-size: 22px;
+  }
+  .scrub {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .scrub b {
+    width: 100%;
+    text-align: right;
+  }
+  .feedRow {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .feedRow small {
+    font-size: 11px;
+  }
+  .indexLinks {
+    gap: 12px 18px;
+  }
+  .discoveries {
+    grid-template-columns: 1fr;
+  }
+  .ledger > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .moneyRow {
+    padding: 14px 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .checks > div > small {
+    font-size: 11px;
+  }
+}
+.basis p,
+.basis .link {
+  margin-top: 14px;
+}
+.basis .costBar b {
+  white-space: nowrap;
+}
+.pairNav {
+  margin-bottom: 18px;
+}
+.accounts {
+  scroll-margin-top: 24px;
+}
+.moneyRow b {
+  overflow-wrap: anywhere;
+}
+.searchLine select {
+  background: white;
+  color: var(--ink);
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  font: inherit;
+}
+
+.inside > .link:first-child {
+  margin-bottom: 24px;
+}
+.findings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.findings a {
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: white;
+  padding: 21px;
+}
+.findings a:hover {
+  border-color: #a3b2f5;
+}
+.findings p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.findings svg {
+  color: var(--blue);
+  vertical-align: middle;
+}
+@media (max-width: 720px) {
+  .findings {
+    grid-template-columns: 1fr;
+  }
+}

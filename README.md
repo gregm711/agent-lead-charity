@@ -4,7 +4,7 @@ An open experiment in autonomous philanthropy. [Civilization](https://github.com
 
 ## What works today
 
-- [Browse ten reviews](https://agent-lead-charity.vercel.app/), compare two options, check each source and submit a program or correction. The latest $10,000 decision is a simulation.
+- [Browse the program directory](https://agent-lead-charity.vercel.app/), compare two options, check each source and submit a program or correction. The latest $10,000 decision is a simulation.
 - In the original calculator, explore four cases, inspect sources, challenge a cost estimate and see an alternative take the lead. The first $1,000 is a hypothetical example. The rules-based baseline proposes $0 because the catalog has no verified current opening.
 - Try a personal scenario in the browser. Leave the goal blank, state a preference or require exact conditions. Review the tags. This is conservative English keyword matching on a small catalog. Unknowns stay unresolved. Personal scenarios stay in the browser.
 - Give the private worker the charter and a budget. It can discover programs beyond the published catalog, find public evidence and revisit an earlier conclusion without a custom brief. Models can decide alone, form a temporary team, hand off the decision or wait. The host validates references, available funding, minimums and shared limits. Human review is still needed to assess claims.
@@ -22,17 +22,37 @@ npm test
 npm run dev
 ```
 
-Open http://localhost:3000. For production run `npm run build` and `npm start`. Next.js prebuilds the site and handles POST /api/submissions on the server. Never serve the project root. Rebuild after any publication.
+Open http://localhost:3000. For production run `npm run build` and `npm start`. Next.js prebuilds the site and handles the two private forms and public research status on the server. Never serve the project root. Rebuild after any publication.
+
+## Self-directed research
+
+Run `python -m research.inquiry` to give Civilization the broad donor question and no preselected organizations, team or research method. It has up to 20 planning and research calls, plus up to three independent evaluations. A fresh session can return substantive objections through Civilization’s revision interface. The investigator chooses what to do next. `--resume PATH_TO_TRACE` replays the first answer of a trusted local experiment under the same objective before deciding whether to revise. Keep these private files off the website. A passing answer remains a candidate for publication.
+
+The live allocation worker also checks proposal quality after its existing deterministic source, budget and eligibility tests. A revision cannot bypass those controls. Live rounds reserve three of 32 calls for assessments. The same model family may review its own work in a separate context, so agreement is weak evidence. Neither process automates publication, external messages or gifts.
 
 ## Program reviews and submissions
 
 The [directory](https://agent-lead-charity.vercel.app/#research) reads [reviews.json](public/reviews.json). Each grade counts documented checks. Different outcomes need different comparisons. A lower cost in one grant does not establish what the next gift would achieve. The [method](https://agent-lead-charity.vercel.app/#method) and [research log](https://agent-lead-charity.vercel.app/#activity) describe limitations and experiments.
 
-After setting up the private desk below, run `python -m research.survey --workers 4` for separate web-enabled Codex reviews of the directory. This uses subscription quota and skips completed entries for the local date. Use `--limit 1` for a single case. Each review gets one call. This batch is separate from the self-directed allocation worker. Inspect the private results in `.state/reviews/`, verify claims against dated sources and curate public fields in `public/reviews.json` before releasing a revision. Never copy private input or raw model responses into public files.
+The published survey is a different experiment from the self-directed inquiry. It uses a chosen sample of prominent organizations, not a census or popularity ranking. Separate agents checked each draft against public sources. Grades describe the evidence for individual interventions. The financial comparison uses a single Form 990 definition for reported government grants. Global audits, mixed contracts and missing or blank lines are left out of ratios. Consult the cited report for the scope of each entity.
+
+All of these optional research commands use subscription quota. Activate the Python environment described below. Each survey skips existing results for its date.
+
+- `python -m research.survey --workers 4` revisits the ten original cases.
+- `python -m research.field` assigns the 32 program investigations, with six in parallel. `npm run field` runs that same command while sending timing updates to the [lab](https://agent-lead-charity.vercel.app/#live) via the private Vercel store. Only known program IDs and timestamps cross the public API. A stale or absent signal returns the viewer to the recorded replay.
+- `python -m research.institutions` investigates the reporting entities and public claims separately.
+- `python -m research.discovery` lets agents choose candidates across eight areas.
+- For a new release, check the raw records in `.state/{field,institutions,discovery}/YYYY-MM-DD/` against primary sources. Place reviewed copies in `.state/checked/`, `.state/financial/` and `.state/hidden/` respectively. Refresh all reviewed copies for the selected date. `python -m research.publish_field YYYY-MM-DD` assembles the public data locally. Review the diff, check the publication dates and rerun the tests before deployment. Never publish private inputs, contact details or raw transcripts.
+
+### Beta updates and private notifications
+
+The [beta list](https://agent-lead-charity.vercel.app/#updates) is separate from program intake. Repeated signups use a keyed address digest and receive the same response. Addresses are self-submitted and unverified. `npm run leads` exports a deduplicated owner-only list to `.state/beta.json`. No bulk mail is sent. Honor removals and re-export before sending updates.
+
+On an owner Mac, install Node 22+, sign into the owner account with gog and put `ALERT_OWNER=your-own-account` in the private `.state/alerts.env`. After setting up the store token as below, `python3 scripts/install-alerts.py` installs a per-user LaunchAgent. It checks both forms every two minutes when awake and signed in, emails that same account and keeps local receipt markers after delivery. Alerts can be grouped. If the Mac is offline, queued records stay in the store until the next successful check. See `.state/alerts.log` for errors. Keep the checkout trusted. Avoid running `npm run alerts` concurrently with the agent. To disable, run `launchctl bootout gui/$(id -u)/ai.gregmiller.commongood-alerts` and move the matching plist out of ~/Library/LaunchAgents.
 
 ### Local owner workflow
 
-Connect a **private** Vercel Blob store and configure the server-only `BLOB_READ_WRITE_TOKEN`. Without it the site remains readable but submissions fail closed. The POST endpoint stores each validated entry privately, returns a receipt, and limits writes to one per network address per minute. There is no public read endpoint. Use a protected owner machine and put just the store token in `.state/intake.env` with mode 600, or supply it in the environment.
+Connect a **private** Vercel Blob store and configure the server-only `BLOB_READ_WRITE_TOKEN`. Without it the site remains readable but submissions fail closed. The POST endpoint stores each validated entry privately, returns a receipt, and limits writes to one per network address per minute. Neither private form exposes records for public reading. Use a protected owner machine and put just the store token in `.state/intake.env` with mode 600, or supply it in the environment.
 
 ```sh
 npm run inbox

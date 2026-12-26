@@ -108,6 +108,11 @@ class DiscoveryTests(TestCase):
             def reply(prompt, timeout):
                 cmd = process.call_args.args[0]
                 self.assertIn("web", json.loads(prompt)["capabilities"]["codex"])
+                if json.loads(prompt)["id"] == "assess":
+                    Path(cmd[cmd.index("-o") + 1]).write_text(
+                        json.dumps(dict(ready=True, reason="Checked."))
+                    )
+                    return "", ""
                 Path(cmd[cmd.index("-o") + 1]).write_text(json.dumps(finding()))
                 return stream, ""
 
@@ -115,6 +120,8 @@ class DiscoveryTests(TestCase):
             process.return_value.returncode = 0
             n = self.desk.run(["codex"])
             self.assertEqual(self.desk.read(n)["searches"], [{"query": "gap"}])
+            self.assertEqual(self.desk.read(n)["trace"]["calls"], 2)
+            self.assertTrue(self.desk.read(n)["trace"]["assessments"][0]["ready"])
 
     def test_worker_reopens_with_the_same_unresolved_opportunity(self):
         now = [1000]

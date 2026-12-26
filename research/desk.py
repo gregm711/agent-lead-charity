@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from contextlib import contextmanager
 from civ import Board, Civilization, Objective
 from .sources import fetch
+from .quality import assessment, LIMIT, STANDARD
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data/catalog.json"
@@ -330,6 +331,7 @@ class Desk:
 
     def run(self, models=(), invoke=None, cycle=None, *, continuation=None):
         mode = "models" if models else "rules"
+        live = bool(models) and invoke is None
         with self.db() as c:
             if self.setting(c, "paused"):
                 raise ValueError("Paused")
@@ -343,6 +345,7 @@ class Desk:
                     else cycle or stamp()[:10],
                     self.setting(c, "revision", 0),
                     *([GOAL] if models else []),
+                    *([STANDARD] if live else []),
                 ]
             )
             c.execute(
@@ -415,15 +418,36 @@ class Desk:
         if isinstance(getattr(invoke, "capabilities", None), dict):
             counted.capabilities = invoke.capabilities
 
+        reviews = []
+
+        def assess(answer, inputs, history):
+            valid = evaluate(answer, inputs, history)
+            if valid is not True or not live:
+                return valid
+            return assessment(
+                counted,
+                "codex" if "codex" in models else models[0],
+                GOAL,
+                answer,
+                inputs,
+                reviews,
+            )
+
         world = Civilization.autonomous(
             GOAL,
             agents=models or ["rules", "comparison", "capacity"],
             invoke=counted,
             check=check,
-            evaluate=evaluate,
-            max_calls=32 if models else 8,
+            evaluate=assess,
+            max_calls=32 - LIMIT if live else 32 if models else 8,
         )
         trace = world.run(facts, continuation=continuation)
+        if live:
+            trace["assessments"] = reviews
+            with self.db() as c:
+                trace["calls"] = c.execute(
+                    "select count(*) from calls where run=?", (rid,)
+                ).fetchone()[0]
         with self.db() as c:
             old = c.execute("select trace from runs where id=?", (rid,)).fetchone()
             if old[0]:

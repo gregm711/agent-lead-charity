@@ -10,7 +10,8 @@
     "globe": "node scripts/globe.mjs",
     "inbox": "node --env-file-if-exists=.state/intake.env scripts/inbox.mjs",
     "leads": "node --env-file-if-exists=.state/intake.env scripts/alerts.mjs export",
-    "alerts": "node --env-file-if-exists=.state/intake.env --env-file-if-exists=.state/alerts.env scripts/alerts.mjs"
+    "alerts": "node --env-file-if-exists=.state/intake.env --env-file-if-exists=.state/alerts.env scripts/alerts.mjs",
+    "field": "node --env-file-if-exists=.state/intake.env scripts/broadcast.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",

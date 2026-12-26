@@ -10,6 +10,13 @@ import {
   Minus,
   Search,
   SlidersHorizontal,
+  Activity as Wave,
+  Compass,
+  Landmark,
+  Leaf,
+  PawPrint,
+  GraduationCap,
+  Utensils,
   Scale,
   ShieldCheck,
   Sun,
@@ -24,12 +31,22 @@ import {
   LockKeyhole,
   CheckCircle2,
 } from "lucide-react";
+import { cite, Account, ratio } from "./reports";
 import book from "../public/reviews.json";
 import { fields, validate } from "./intake.mjs";
 const programs = book.programs;
-const nSources = new Set(programs.flatMap((x) => x.sources.map((s) => s.url)))
-  .size;
-const actions = programs.reduce((n, x) => n + x.webActions, 0);
+const graded = programs.filter((x) => x.category !== "Fund");
+const scoreCount = (n) =>
+  graded.filter((x) => x.checks.reduce((a, b) => a + b, 0) === n).length;
+const nSources = new Set(
+  programs.flatMap((x) =>
+    [...x.sources, ...(x.finance?.sources || [])].map((s) => s.url),
+  ),
+).size;
+const actions = programs.reduce(
+  (n, x) => n + x.webActions + (x.finance?.webActions ?? 0),
+  0,
+);
 const repo = "https://github.com/gregm711/agent-lead-charity";
 const icons = {
   vitamin: Sun,
@@ -56,9 +73,22 @@ export function Heading({ k, title, children }) {
   );
 }
 function Icon({ x }) {
-  const I = icons[x.id] || Layers;
+  const I =
+    icons[x.id] ||
+    {
+      Health: HeartPulse,
+      Animals: PawPrint,
+      Water: Droplets,
+      Housing: House,
+      Education: GraduationCap,
+      Environment: Leaf,
+      Food: Utensils,
+      Safety: ShieldCheck,
+      Income: Banknote,
+    }[x.category] ||
+    Layers;
   return (
-    <span className={"symbol " + x.id}>
+    <span className={"symbol " + x.id + " " + x.category}>
       <I size={23} strokeWidth={1.7} />
     </span>
   );
@@ -83,7 +113,7 @@ function List({ list }) {
       <div className="drow dhead">
         <span>Organization &amp; program</span>
         <span>Location</span>
-        <span>Cost estimate</span>
+        <span>Key figure</span>
         <span>Evidence</span>
         <span />
       </div>
@@ -111,8 +141,8 @@ function List({ list }) {
 function Notice() {
   return (
     <p className="foot">
-      Each estimate applies to the place and period in its review. The grades
-      measure evidence coverage.{" "}
+      Figures cover different places, periods and outcomes. Grades measure how
+      much evidence we found for a specific program.{" "}
       <a href="#method" className="text">
         How we grade
       </a>
@@ -140,6 +170,32 @@ export function HomeResearch() {
           </a>
         </div>
       </div>
+      <div className="doors">
+        <a href="#live">
+          <Wave />
+          <div>
+            <b>Watch the research</b>
+            <small>Replay the agents’ work</small>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#funding">
+          <Landmark />
+          <div>
+            <b>Follow the money</b>
+            <small>Funding and public claims</small>
+          </div>
+          <ArrowRight />
+        </a>
+        <a href="#discover">
+          <Compass />
+          <div>
+            <b>Under the radar</b>
+            <small>Explore the agents’ picks</small>
+          </div>
+          <ArrowRight />
+        </a>
+      </div>
       <section className="homeResearch">
         <div className="sectiontop">
           <h2>Program reviews</h2>
@@ -148,7 +204,7 @@ export function HomeResearch() {
           </a>
         </div>
         <List
-          list={["ansh", "seasonal", "chicago", "water", "cash"].map((k) =>
+          list={["redcross", "stjude", "unicef", "ansh", "habitat"].map((k) =>
             programs.find((x) => x.id === k),
           )}
         />
@@ -157,10 +213,7 @@ export function HomeResearch() {
       <div className="more">
         <div>
           <h2>What could change the decision?</h2>
-          <p>
-            Ten public reviews. One open question. Which program would reach
-            people who would otherwise miss out?
-          </p>
+          <p>Which program would reach people who would otherwise miss out?</p>
           <a className="challengeLink" href="#challenge">
             <SlidersHorizontal size={16} />
             Test a cost estimate
@@ -173,27 +226,69 @@ export function HomeResearch() {
     </>
   );
 }
-export function Library() {
+export function Library({ discover = false }) {
   const [cat, set] = useState("All"),
-    [q, search] = useState("");
-  const list = programs.filter(
+    [q, search] = useState(""),
+    [grade, rank] = useState("All");
+  const pool = programs.filter((x) => !discover || x.overlooked);
+  const categories = ["All", ...new Set(pool.map((x) => x.category).sort())];
+  const list = pool.filter(
     (x) =>
       (cat === "All" || x.category === cat) &&
-      [x.name, x.program, x.place, x.claim, x.unit, x.category]
+      (grade === "All" ||
+        (x.category !== "Fund" &&
+          x.checks.reduce((a, b) => a + b, 0) === Number(grade))) &&
+      [
+        x.name,
+        x.program,
+        x.place,
+        x.claim,
+        x.unit,
+        x.category,
+        x.finance?.entity,
+        x.finance?.ein,
+        {
+          msf: "MSF Médecins Sans Frontières",
+          irc: "IRC",
+          wfp: "WFP",
+          wwf: "WWF",
+          heart: "AHA",
+          cancer: "ACS",
+          wck: "WCK",
+        }[x.id],
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
   );
   return (
     <>
-      <Heading k="Open research · Dec 26, 2026" title="Program reviews">
-        Explore {programs.length} programs and funding options. Open a review to
-        see what the estimate covers, read the objection or submit better
-        evidence.
+      <Heading
+        k="Open research · Dec 26, 2026"
+        title={discover ? "Under the radar" : "Program reviews"}
+      >
+        {discover
+          ? "We asked Civilization to find less obvious candidates in eight areas. These are research leads. Each agent explains its choice, the case against it and what it still needs to know. Visibility is a judgment here, not a measured ranking."
+          : "Explore " +
+            programs.length +
+            " programs and funding options. Each grade covers the evidence for one intervention. It does not rate the entire organization."}
       </Heading>
+      <div className="indexLinks">
+        <a href={discover ? "#research" : "#discover"} className="link text">
+          <Compass size={16} />
+          {discover ? "All programs" : "Under the radar"}
+        </a>
+        <a className="link text" href="#funding">
+          <Landmark size={16} />
+          Compare financial reports
+        </a>
+        <a className="link text" href="#method">
+          How grades work <ArrowRight size={15} />
+        </a>
+      </div>
       <div className="tools">
         <div className="tabs">
-          {["All", "Health", "Housing", "Income", "Fund"].map((k) => (
+          {categories.map((k) => (
             <button
               key={k}
               className={k === cat ? "selected" : ""}
@@ -204,26 +299,63 @@ export function Library() {
             </button>
           ))}
         </div>
-        <label className="search">
-          <Search size={17} />
-          <input
-            placeholder="Program or place"
-            aria-label="Search programs"
-            value={q}
-            onChange={(e) => search(e.target.value)}
-          />
-        </label>
+        <div className="searchLine">
+          <label className="search">
+            <Search size={17} />
+            <input
+              placeholder="Search name or place"
+              aria-label="Search programs"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <select
+            aria-label="Evidence grade"
+            value={grade}
+            onChange={(e) => rank(e.target.value)}
+          >
+            <option value="All">All grades</option>
+            {[4, 3, 2, 1].map((v, i) => (
+              <option key={v} value={v}>
+                {"ABCD"[i]} · {v}/4
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <div className="between">
         <small aria-live="polite">
-          {list.length} of {programs.length} reviews
+          {list.length} of {pool.length} reviews
         </small>
         <a className="link text" href="#side">
           <Scale size={16} /> Compare two
         </a>
       </div>
       {list.length ? (
-        <List list={list} />
+        discover ? (
+          <div className="discoveries">
+            {list.map((x) => (
+              <article key={x.id}>
+                <div className="between">
+                  <Icon x={x} />
+                  <Grade x={x} />
+                </div>
+                <h2>
+                  <a href={"#" + x.id}>{x.name}</a>
+                </h2>
+                <small>
+                  {x.program} · {x.place}
+                </small>
+                <p>{cite(x.overlooked, x.sources)}</p>
+                <a className="link text" href={"#" + x.id}>
+                  Inspect the evidence <ArrowRight size={16} />
+                </a>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <List list={list} />
+        )
       ) : (
         <div className="card">
           <h3>No matching reviews</h3>
@@ -238,6 +370,7 @@ export function Library() {
             className="link text"
             onClick={() => {
               set("All");
+              rank("All");
               search("");
             }}
           >
@@ -263,7 +396,11 @@ function Checks({ x }) {
     <div className="checks">
       {book.rubric.map((k, i) => (
         <div key={k} className={x.checks[i] ? "yes" : ""}>
-          {x.checks[i] ? <Check size={16} /> : <Minus size={16} />} {k}
+          {x.checks[i] ? <Check size={16} /> : <Minus size={16} />}{" "}
+          <span>
+            {k}
+            {x.reasons && <small>{cite(x.reasons[i], x.sources)}</small>}
+          </span>
           <small>{x.checks[i] ? "Supported" : "Open"}</small>
         </div>
       ))}
@@ -314,13 +451,36 @@ export function Profile({ x }) {
           <Grade x={x} />
         </div>
         <small className="period">{x.period}</small>
-        <p>{x.claim}</p>
+        {x.verdict && (
+          <div className="callout">
+            <b>Agent assessment</b>
+            <p>{cite(x.verdict, x.sources)}</p>
+          </div>
+        )}
+        {x.overlooked && (
+          <>
+            <h3>Why this stood out</h3>
+            <p>{cite(x.overlooked, x.sources)}</p>
+          </>
+        )}
+        {x.finance && (
+          <a className="link text jump" href={"#" + x.id + "/accounts"}>
+            Financial report and claim check <ArrowRight size={16} />
+          </a>
+        )}
+        <p>{cite(x.claim, x.sources)}</p>
         <h3>What the estimate covers</h3>
-        <p>{x.evidence}</p>
+        <p>{cite(x.evidence, x.sources)}</p>
+        {x.comparison && (
+          <>
+            <h3>What changed for recipients?</h3>
+            <p>{cite(x.comparison, x.sources)}</p>
+          </>
+        )}
         <h3>The strongest objection</h3>
-        <p>{x.risk}</p>
+        <p>{cite(x.risk, x.sources)}</p>
         <h3>Can another $10,000 help?</h3>
-        <p>{x.gap}</p>
+        <p>{cite(x.gap, x.sources)}</p>
         <div className="callout">
           <b>Our question for {x.name}</b>
           <p>{x.question}</p>
@@ -335,17 +495,22 @@ export function Profile({ x }) {
         </a>
         <div className="sources">
           <h3>Sources</h3>
-          {x.sources.map((s) => (
+          {x.sources.map((s, i) => (
             <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
-              {s.title} <ArrowUpRight size={15} />
+              <span>
+                [{i + 1}] {s.title}
+              </span>{" "}
+              <ArrowUpRight size={15} />
             </a>
           ))}
           <small>
-            AI-assisted review · Dec 26, 2026 · {x.webActions} web actions
-            including repeated visits. Figures can change.
+            AI-assisted program review · Dec 26, 2026 · {x.webActions} web
+            actions including repeated visits. Figures can change. Some source
+            websites require a browser check.
           </small>
         </div>
       </section>
+      {x.finance && <Account f={x.finance} />}
       <div className="between">
         <a className="link" href={"#side/" + x.id}>
           Compare with another <Scale size={16} />
@@ -357,12 +522,112 @@ export function Profile({ x }) {
     </article>
   );
 }
+const average = { vitamin: 3500, seasonal: 4000, incentives: 4500, nets: 5500 };
+function CommonBasis({ both }) {
+  if (both.every((x) => average[x.id]))
+    return (
+      <div className="callout basis">
+        <b>Same evaluator, outcome and period</b>
+        <p>
+          GiveWell’s modeled average cost per life saved across grants directed
+          in 2022–24. Lower means a lower modeled cost. These historical
+          averages differ from the individual grants below.
+        </p>
+        {both.map((x) => (
+          <div className="costBar" key={x.id}>
+            <div>
+              {x.name}
+              <b>${average[x.id].toLocaleString("en-US")}</b>
+            </div>
+            <div>
+              <span
+                style={{
+                  width: average[x.id] / 55 + "%",
+                  background:
+                    average[x.id] ===
+                    Math.min(...both.map((p) => average[p.id]))
+                      ? "var(--blue)"
+                      : "#9daadf",
+                }}
+              />
+            </div>
+          </div>
+        ))}
+        <a
+          className="link text"
+          href="https://www.givewell.org/charities/top-charities"
+          rel="noreferrer"
+          target="_blank"
+        >
+          Source and assumptions <ArrowUpRight size={15} />
+        </a>
+      </div>
+    );
+  if (both.every((x) => ["ansh", "prevention"].includes(x.id)))
+    return (
+      <div className="callout">
+        <b>Too close to rank</b>
+        <p>
+          Both estimates model newborn deaths averted in India. A $5 difference
+          is tiny next to the uncertainty in mortality assumptions, the quality
+          of existing care and how many hospitals could use a new gift.
+        </p>
+      </div>
+    );
+  if (both.every((x) => x.finance?.government != null))
+    return (
+      <div className="callout basis">
+        <b>Same filing definition · grants as a share of revenue</b>
+        {both.map(({ name, finance: f, id }) => (
+          <div className="costBar" key={id}>
+            <div>
+              {name} · {f.year}
+              <b>{ratio(f.government, f.revenue)}</b>
+            </div>
+            <div>
+              <span
+                style={{
+                  width: (100 * f.government) / f.revenue + "%",
+                  background: "var(--blue)",
+                }}
+              />
+            </div>
+          </div>
+        ))}
+        <p>
+          Both ratios use Form 990 Part VIII line 1e divided by line 12. Check
+          the fiscal periods and entities. These figures describe funding mix.
+          They do not rank results or include all government contracts.
+        </p>
+      </div>
+    );
+  return (
+    <div className="callout">
+      {both.every((x) => x.unit.includes("death averted"))
+        ? "Both figures model mortality. The populations, periods and assumptions differ. No current funding gap has been verified."
+        : "These measures use different units or lack a comparable estimate. We leave them unranked."}
+    </div>
+  );
+}
 export function Side({ id }) {
-  const [a, first] = useState(programs.find((x) => x.id === id) || programs[0]);
+  const [a, first] = useState(reviewFor(id) || reviewFor("vitamin"));
   const [b, second] = useState(
-    a.id === "seasonal"
-      ? programs[0]
-      : programs.find((x) => x.id === "seasonal"),
+    reviewFor(
+      {
+        ansh: "prevention",
+        prevention: "ansh",
+        seasonal: "nets",
+        redcross: "ymca",
+        irc: "care",
+        chicago: "evictions",
+        watercharity: "worldvision",
+        care: "irc",
+        stjude: "cancer",
+        vitamin: "seasonal",
+      }[a.id],
+    ) ||
+      programs.find((p) => p.id !== a.id && p.category === a.category) ||
+      programs[0],
   );
   const both = [a, b];
   return (
@@ -374,6 +639,26 @@ export function Side({ id }) {
         Read the unit and period before comparing estimates. A lower cost only
         matters if the outcomes are comparable.
       </Heading>
+      <div className="chips pairNav">
+        {[
+          ["Global health", "vitamin", "seasonal"],
+          ["Newborn care", "ansh", "prevention"],
+          ["Housing", "chicago", "evictions"],
+          ["Government funding", "irc", "care"],
+          ["Water access", "worldvision", "watercharity"],
+        ].map(([label, left, right]) => (
+          <button
+            key={label}
+            aria-pressed={left === a.id && right === b.id}
+            onClick={() => {
+              first(reviewFor(left));
+              second(reviewFor(right));
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="duo">
         {both.map((x, i) => (
           <label key={i}>
@@ -399,19 +684,19 @@ export function Side({ id }) {
           </label>
         ))}
       </div>
-      <div className="callout">
-        {both.every((x) => x.unit.includes("death averted"))
-          ? "Both figures model mortality. They cover different populations, time periods and assumptions. No current funding gap has been verified."
-          : "These measures use different units or lack a comparable estimate. We leave them unranked."}
-      </div>
+      <CommonBasis both={both} />
       <div className="card comparison">
         {[
-          "Estimate",
+          "Program figure",
           "Evidence",
           "Why it matters",
+          "Agent assessment",
           "Funding need",
           "Main risk",
           "Next question",
+          "Reporting entity",
+          "Government grants / revenue · 990",
+          "Program share of expenses",
           "Full review",
         ].map((title, j) => (
           <div className="block" key={j}>
@@ -428,10 +713,16 @@ export function Side({ id }) {
                         </small>
                       </>,
                       <Grade x={x} />,
-                      x.claim,
-                      x.gap,
-                      x.risk,
+                      cite(x.claim, x.sources),
+                      cite(x.verdict || x.evidence, x.sources),
+                      cite(x.gap, x.sources),
+                      cite(x.risk, x.sources),
                       x.question,
+                      x.finance
+                        ? x.finance.entity + " · " + x.finance.year
+                        : "Not reviewed",
+                      ratio(x.finance?.government, x.finance?.revenue),
+                      ratio(x.finance?.program, x.finance?.expenses),
                       <a href={"#" + x.id} className="link text">
                         {x.name} <ArrowRight size={15} />
                       </a>,
@@ -450,7 +741,7 @@ export function Method() {
   const notes = [
     "Is there a documented implementation, transfer or allocation with a place, amount or time period?",
     "Has someone outside the provider assessed this intervention? A funder can count here and may still have an interest in the finding.",
-    "Is there a cost for a health or welfare outcome? Purchasing an asset or making a transfer alone does not qualify.",
+    "Is there a cost for a health, welfare or environmental outcome? Purchasing an asset or making a transfer alone does not qualify.",
     "Is there a dated, still-unfunded opportunity with a specific use and commitments from other donors accounted for?",
   ];
   return (
@@ -484,14 +775,38 @@ export function Method() {
           the same allocation today. We compare like outcomes and show the
           underlying units for everything else.
         </p>
+        <h3>Reading the result</h3>
+        <p>
+          Across {graded.length} graded interventions, {scoreCount(4)} met all
+          four checks, {scoreCount(3)} met three, {scoreCount(2)} met two and{" "}
+          {scoreCount(1)} met one. The most common missing evidence was a
+          specific use for additional money after other donors’ commitments. An
+          open question does not prove a program is fully funded.
+        </p>
         <h3>How this batch was made</h3>
         <p>
-          We selected ten cases, including options previously found by
-          Civilization. A separate Codex session reviewed each case with up to
-          four sessions working at once. We checked the key figures, edited the
-          summaries and applied the rubric. These reviews share a model and
-          often a source. Disagreement and gaps stay visible.
+          We began with ten reviews. For the next 32, we selected widely
+          recognized US charities and international NGOs across causes. These
+          are examples, not a complete list or a measured popularity ranking. We
+          specified one intervention per name and Civilization researched six at
+          a time. Separate AI reviewers checked key numbers and sources. The
+          site also shows a second investigation into each reporting entity, and
+          a search for less familiar organizations in eight areas. These
+          sessions share a model family and may repeat a source or mistake. The
+          separate $10,000 simulation predates this survey.
         </p>
+        <h3>Can I compare scores?</h3>
+        <p>
+          Yes for evidence coverage. A D can mean that the only study we located
+          tested a related program elsewhere. A C can include an external
+          assessment without a control group. Neither letter establishes
+          causality or distinguishes harm from benefit. Compare cost per outcome
+          only when scope, population, time horizon and counterfactual match.
+          Financial ratios are separate from the grade.
+        </p>
+        <a href="#live" className="link text">
+          See the research process <ArrowRight size={15} />
+        </a>
         <h3>What remains private?</h3>
         <p>
           We publish our assessments, source links, open questions and decision
@@ -507,7 +822,7 @@ export function Method() {
           <a href="/reviews.json" download>
             Reviews and checks · JSON <ArrowDown size={15} />
           </a>
-          <a href={repo + "/blob/main/research/survey.py"}>
+          <a href={repo + "/tree/main/research"}>
             Research instructions and code <ArrowUpRight size={15} />
           </a>
           <a href="#charter">
@@ -623,13 +938,22 @@ export function Activity() {
       <section className="card prose">
         {[
           [
-            "10 program reviews",
-            "Ten separate reviews used " +
-              actions +
-              " web actions, with four running at once. Explore " +
+            programs.length + " program reviews and funding options",
+            actions +
+              " recorded web actions in the published research, including repeat searches. Inspect " +
               nSources +
-              " distinct source links and the unanswered questions.",
+              " distinct links, study limitations and unresolved questions.",
             "research",
+          ],
+          [
+            "Inside Civilization",
+            "Follow a recorded survey from its first six investigations through the last returned draft.",
+            "live",
+          ],
+          [
+            "Under the radar",
+            "The agents searched for overlooked alternatives in eight areas. Read the case and counterargument for each.",
+            "discover",
           ],
           [
             "$10,000 · Three parallel investigations",
@@ -659,6 +983,41 @@ export function Activity() {
             <p>{p}</p>
           </a>
         ))}
+      </section>
+      <section className="card prose">
+        <h2>Would Civilization do this unprompted?</h2>
+        <p>
+          We ran a separate experiment without a list of charities or required
+          research steps. We asked which well-known and overlooked organizations
+          deliver results, and how a donor could compare them fairly.
+        </p>
+        <h3>First answer · one model call</h3>
+        <p>
+          With 20 calls available, the agent chose to answer alone. It recorded
+          21 web actions and drew useful comparisons in global health. It left
+          12 familiar organizations ungraded, with little investigation of their
+          public funding. Our first check accepted any nonempty answer.
+        </p>
+        <h3>What the reviewer caught</h3>
+        <p>
+          We replayed that same proposal and asked a fresh session whether it
+          answered the question. It rejected the gaps. The next attempt recorded
+          40 more web actions. The second review flagged an inconsistent grade
+          and the narrow scope of the government-funded examples. More searching
+          alone did not resolve those problems.
+        </p>
+        <p>
+          This test is separate from the published directory. The directory used
+          assigned cases, independently checked by other AI sessions. We keep
+          review of new proposals separate from permission to publish or give
+          money.
+        </p>
+        <a
+          className="link text jump"
+          href={repo + "/blob/main/research/inquiry.py"}
+        >
+          Read the objective and experiment <ArrowUpRight size={16} />
+        </a>
       </section>
       <section className="card prose">
         <h2>When the cheapest option costs more</h2>

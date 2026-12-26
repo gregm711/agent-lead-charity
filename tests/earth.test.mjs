@@ -4,12 +4,12 @@ import { places, project } from "../app/earth.mjs";
 import reviews from "../public/reviews.json" with { type: "json" };
 import land from "../app/land.json" with { type: "json" };
 
-test("Each region leads to a published program, excluding the pooled fund", () => {
+test("The original nine globe examples each lead to a published program", () => {
   const ids = places.map(([id]) => id);
   assert.deepEqual(
     ids.sort(),
     reviews.programs
-      .filter((x) => x.category !== "Fund")
+      .filter((x) => x.category !== "Fund" && !x.session)
       .map((x) => x.id)
       .sort(),
   );
