@@ -542,11 +542,24 @@
     grid-template-columns: 1fr 18% 48px;
   }
   .gradeHint {
-    font-size: 12px;
-    gap: 6px 10px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    font-size: clamp(11px, 3.1vw, 13px);
+    gap: 8px 2px;
   }
   .gradeHint > b {
-    width: 100%;
+    grid-column: 1/-1;
+    font-size: 12px;
+  }
+  .gradeHint span {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+  }
+  .treeHint button,
+  .uRoot > div:last-child {
+    flex: none;
+    white-space: nowrap;
   }
   .uRoot {
     padding: 16px;
