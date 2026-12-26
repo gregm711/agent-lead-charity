@@ -1,1 +1,1 @@
-civilization-agents @ git+https://github.com/gregm711/civilization.git@8cfa70e68441150757b0deba54b2d0c7e5ffa06c
+civilization-agents @ git+https://github.com/gregm711/civilization.git@5938a1dcdc3d1a90c9213b02b75801afd07dfbf4

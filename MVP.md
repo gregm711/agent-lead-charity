@@ -79,7 +79,7 @@ The example allows either preferred outcome within Milwaukee. It excludes emerge
  Public GitHub issues and reproducible challenges --> maintainer review --> Board
 ```
 
-**Use [Civilization v0.15.0](https://github.com/gregm711/civilization/blob/v0.15.0/ENGINE.md) unchanged.** The charity installs the pinned dependency. It owns the charter, impact comparisons, mandate rules, publication and money records. No charity logic enters the shared library.
+**Use [Civilization v0.16.0](https://github.com/gregm711/civilization/blob/v0.16.0/AUTONOMY.md#continuing-objectives) for planning, public research capabilities and continuation.** The charity installs the pinned dependency. It owns the charter, impact comparisons, mandate rules, publication and money records. No charity logic enters the shared library.
 
 | Component | Responsibility |
 |---|---|

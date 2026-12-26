@@ -1,6 +1,5 @@
 import argparse
 import json
-import time
 from pathlib import Path
 from .desk import Desk, ROOT
 
@@ -11,7 +10,7 @@ def main():
     )
     p.add_argument(
         "command",
-        choices="run watch show refresh pause resume config brief review decline paid note draft export".split(),
+        choices="run watch tick schedule show refresh pause resume config brief review decline paid note draft export".split(),
     )
     p.add_argument("id", type=int, nargs="?")
     p.add_argument("--models", nargs="+", choices=["codex", "claude", "gemini"])
@@ -33,24 +32,37 @@ def main():
         return desk.set("brief", args.file.read_text()[:15000])
     if cmd == "refresh":
         return desk.refresh()
-    if cmd in ("run", "watch"):
-        while True:
-            with desk.db() as c:
-                paused = desk.setting(c, "paused")
-            if not paused:
-                if cmd == "watch":
-                    desk.refresh()
-                n = desk.run(args.models or ())
-                r = desk.read(n)
-                print(
-                    json.dumps(
-                        {"round": n, "state": r["state"], "calls": r["trace"]["calls"]}
-                    ),
-                    flush=True,
-                )
-            if cmd == "run":
-                return "paused" if paused else None
-            time.sleep(21600)
+    if cmd == "schedule":
+        return desk.objective().state()
+    if cmd in ("run", "watch", "tick"):
+        models = args.models or (() if cmd == "run" else ["codex"])
+
+        def step(continuation=None):
+            n = desk.run(models, continuation=continuation)
+            r = desk.read(n)
+            print(
+                json.dumps(
+                    {
+                        "round": n,
+                        "state": r["state"],
+                        "calls": r["trace"]["calls"],
+                        "web_actions": len(r["searches"]),
+                    }
+                ),
+                flush=True,
+            )
+            return r["trace"]
+
+        if cmd == "watch":
+            desk.objective().watch(step, paused=desk.paused)
+        elif desk.paused():
+            return "paused"
+        elif cmd == "tick":
+            if desk.objective().run(step) is None:
+                return "not due or already running"
+        else:
+            step()
+        return None
     if not rid:
         p.error("Provide a round number")
     if cmd == "draft":

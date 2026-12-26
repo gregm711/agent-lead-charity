@@ -1,12 +1,12 @@
 # Common Good
 
-An open experiment in autonomous philanthropy. [Civilization](https://github.com/gregm711/civilization/tree/v0.15.0) coordinates research about existing organizations. The owner reviews proposals and makes any gifts separately. The public site never collects or transfers money.
+An open experiment in autonomous philanthropy. [Civilization](https://github.com/gregm711/civilization/tree/v0.16.0) coordinates research about existing organizations. The owner reviews proposals and makes any gifts separately. The public site never collects or transfers money.
 
 ## What works today
 
 - Explore four cases, inspect sources, challenge a cost estimate and see an alternative take the lead. The first $1,000 is a hypothetical example. The rules-based baseline proposes $0 because the catalog has no verified current opening.
 - Try a personal scenario in the browser. Leave the goal blank, state a preference or require exact conditions. Review the tags. This is conservative English keyword matching on a small catalog. Unknowns stay unresolved. No visitor input goes to the worker.
-- Run private research against the catalog, optional source excerpts and an operator brief. Models can decide alone, form a temporary team, hand off the decision or wait. The host validates references, available funding, minimums and shared limits. Human review is still needed to assess claims.
+- Give the private worker the charter and a budget. It can discover programs beyond the published catalog, find public evidence and revisit an earlier conclusion without a custom brief. Models can decide alone, form a temporary team, hand off the decision or wait. The host validates references, available funding, minimums and shared limits. Human review is still needed to assess claims.
 - Keep proposals, decisions, payments and subsequent notes separately. The default owner budget is zero. The publication step exports selected fields into a static site.
 
 This release does not establish which grant is best globally or whether multiple models beat a single one. The public example is a reproducible baseline. No continuous live worker, inbox, donation collection, payment integration or verified outcome is represented by it. [MVP.md](MVP.md) describes the broader design target.
@@ -39,19 +39,25 @@ python -m research draft 1 --item vitamin
 
 The last command prints an unsent question. Use the actual round ID printed by the worker. The separate `pilot.py` exercises fictional solo, team and wait cases.
 
-### Optional model research
+### Continuing research
 
 ```sh
-python -m research refresh
-python -m research run --models codex
-python -m research watch --models codex claude
+python -m research tick --models codex claude gemini
+python -m research schedule
+python -m research watch --models codex claude gemini
 ```
 
-These are alternative operating choices. Refresh reads only preselected public pages. A blocked or unusable page is marked as an error. A fetch never changes the reviewed catalog or verifies grant capacity. Watch runs in the foreground, refreshes every six hours and reuses unchanged rounds within a UTC day. Use `python -m research pause` or `resume` in a second terminal. Pause prevents new dispatches. An in-flight call may finish.
+Use `tick` to run a single due cycle or `watch` to keep the foreground worker running. **Both commands use a live Codex subscription by default.** They share [Civilization’s persistent objective](https://github.com/gregm711/civilization/blob/v0.16.0/AUTONOMY.md#continuing-objectives). The first cycle starts immediately. A second worker skips the cycle if another holds the claim. The model may choose a revisit delay from one minute to 30 days. The fallback is six hours. `schedule` shows the private handoff and due time in Unix seconds. The due time alone starts no process. Use `python -m research pause` or `resume` in another terminal. Pause prevents new dispatches. In-flight calls can finish.
 
-Live modes use the named local subscription CLIs and can consume quota. The first alias starts. The other aliases are available if useful. The limit is eight attempted steps per run and 24 model dispatches per UTC day. Persisted answers are reused on restart. An interrupted call with no saved response is treated as unresolved. Investigate failed rounds before retrying with changed inputs.
+The first alias decides whether to work alone, wait, delegate or change the plan. Include Codex for read-only public web access. Civilization advertises its availability to the team and records completed web actions through an observer. A cycle receives the previous accepted result, including newly discovered programs and sources, and any subsequent wait reason. This memory is provisional. The owner must still review claims. The separate optional `refresh` command reads preselected catalog pages only. Its allowlist is independent of live searches.
 
-**Keep model inputs safe to share.** The selected providers receive the catalog, fetched excerpts, budget, opening details and optional brief. Later model rounds also receive the prior lead, dissent and open question. Use `python -m research brief --file .state/brief.txt` for a sanitized summary of further evidence. Never include private correspondence, credentials, account numbers or personal information. Protect and back up the local `.state/` SQLite files. Only trusted local users should have access. The CLI is the owner interface.
+Bare `run` remains the offline rules replay. `run --models codex` runs a separate live comparison without advancing the watch schedule. It reuses an existing result for unchanged inputs and models on the same UTC day.
+
+**Read the private record** with `python -m research show ROUND`. The `searches` list records Codex web actions observed by the host. An action does not guarantee a successful read. Citation checks validate format and references. They cannot confirm a claim or its additional impact. The model's `recommendation` may include new opportunities. Only `grants` within configured openings can reach owner approval. New recommendations must be curated into the catalog and reconsidered before publication. Web results never update budgets, payment permissions or the public site directly.
+
+A live run can consume subscription quota. The app no longer imposes a daily dispatch cap. The pinned engine permits up to 32 model steps per round. Native web actions within a call do not use extra steps. A Codex call times out after 20 minutes. Persisted answers are reused on restart. Investigate interrupted calls and failed rounds before retrying.
+
+**Keep model inputs safe to share.** The selected providers receive the catalog, fetched excerpts, budget, opening limits and optional brief. Web queries can leave the provider. The worker omits opening evidence text, payment references and private notes from the model packet. Use `python -m research brief --file .state/brief.txt` only for sanitized material. Never include private correspondence, credentials, account numbers or personal information. Protect and back up the local `.state/` SQLite files. Only trusted local users should have access. The CLI is the owner interface.
 
 ### Owner controls
 
