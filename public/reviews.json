@@ -106,8 +106,8 @@
           "url": "https://www.givewell.org/research/grants/malaria-consortium-SMC-renewals-in-nigeria-burkina-faso-chad-and-togo"
         },
         {
-          "title": "Malaria Consortium – SMC Philanthropy Report 2025",
-          "url": "https://www.malariaconsortium.org/smc-philanthropy-report-2025"
+          "title": "Malaria Consortium – SMC Coverage Report 2025",
+          "url": "https://www.malariaconsortium.org/assets/global/2025_SMC_Coverage_Report.pdf"
         },
         {
           "title": "GiveWell · Historical portfolio averages",
@@ -280,7 +280,7 @@
       ],
       "period": "2022 publication",
       "claim": "The foundation acquires apartments that provide permanent tenancies for people experiencing homelessness.",
-      "evidence": "The foundation reported an average acquisition cost of €150,000 for existing apartments. A Finnish program evaluation also examined changes in service use after housing.",
+      "evidence": "The foundation reported an average acquisition cost of €150,000 for existing apartments. An external review of Finland’s national program describes how permanent tenancies replaced shared shelters.",
       "risk": "A property can house more than one tenant over time. The purchase price omits ongoing support and cannot establish a cost per long-term tenancy.",
       "gap": "Public financing and rental income contribute to purchases. We found no specific acquisition that would proceed only if a new gift arrived.",
       "question": "Which additional permanent tenancy would $10,000 enable beyond committed financing, and how would you verify housing retention after 12 months?",
@@ -290,8 +290,8 @@
           "url": "https://ysaatio.fi/wp-content/uploads/2022/03/Home-for-all.pdf"
         },
         {
-          "title": "Finnish Long-Term Homelessness Reduction Programme Final Report (2008–2011)",
-          "url": "https://housingfirst.wp.tri.haus/assets/files/2017/02/Final_report_PAAVO_I_2008-2011.pdf"
+          "title": "Finnish Ministry of the Environment · International review of Paavo I and II, p. 18",
+          "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/bc559007-315e-4d8d-9929-441781f0edfc/content#page=18"
         },
         {
           "title": "Y-Foundation Sustainability Report 2025",
