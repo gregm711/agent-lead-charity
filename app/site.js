@@ -1,4 +1,5 @@
 "use client";
+import { recordTraffic } from "./traffic.mjs";
 import { useState, useEffect } from "react";
 import {
   ArrowRight,
@@ -715,6 +716,10 @@ function Charter() {
             "Only the owner can approve a real donation. Agents can propose revisions to this charter. They cannot move funds. Visitor scenarios are calculated from published data in your browser.",
           ],
           [
+            "How do we measure traffic?",
+            "Picked by Agents counts page loads and accepted beta forms by traffic source. It uses the network address and browser type to estimate daily visitors and records approximate location. Analytics uses no cookies and excludes form contents and private receipt links. We honor Do Not Track and Global Privacy Control.",
+          ],
+          [
             "How can I contribute?",
             "Follow a source, reproduce a calculation or dispute an assumption. Include the case ID, source and correction. GitHub submissions are public. Omit personal information.",
           ],
@@ -772,6 +777,16 @@ function Screen({ page }) {
   return x ? <Profile x={x} /> : <Overview />;
 }
 export default function Site({ initialPage = "overview", children }) {
+  useEffect(() => {
+    function view() {
+      recordTraffic("view");
+    }
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", view, { once: true });
+      return () => document.removeEventListener("prerenderingchange", view);
+    }
+    view();
+  }, []);
   const [page, set] = useState(initialPage),
     [menu, toggle] = useState(false);
   useEffect(() => {

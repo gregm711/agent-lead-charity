@@ -30,6 +30,12 @@ Run `python -m research.inquiry` to give Civilization the broad donor question a
 
 The live allocation worker also checks proposal quality after its existing deterministic source, budget and eligibility tests. A revision cannot bypass those controls. Live rounds reserve three of 32 calls for assessments. The same model family may review its own work in a separate context, so agreement is weak evidence. Neither process automates publication, external messages or gifts.
 
+## Organic traffic
+
+The production site reports public page loads and successful beta form responses to Picked by Agents. The private Visitors and leads dashboard shows Search by source and landing page, separately from ads, direct traffic and AI referrals. Visits are daily estimates. An absent referrer can hide a real search arrival. A successful form response can include an existing subscriber.
+
+The public page ID in `app/traffic.mjs` is limited to this production hostname. Forks and previews send nothing. Only known source signals and ad tag presence survive, with no receipt fragment, search terms, ad IDs or email addresses. Use `?internal=1` to skip a page load during checks. `/sitemap.xml` lists the homepage, USAID and each report.
+
 ## USAID funding tree
 
 [Inside USAID](https://agent-lead-charity.vercel.app/usaid) is a historical institution review. The [interactive example](https://agent-lead-charity.vercel.app/usaid?tree=1) traces two awards and 23 downstream reports. Explore a direct recipient, isolate an award, or look up a shared partner such as [CARE](https://agent-lead-charity.vercel.app/usaid?partner=V3GBUCJUJ6Y4). Select a card to inspect the reports. The current release covers 75 prime awards and 29 downstream reports. One reviewed award has zero FY2024 net commitments and stays outside both averages. Unreviewed awards remain visible and unscored. Switch between positive net dollar weights and equal weights to see sensitivity to large awards.

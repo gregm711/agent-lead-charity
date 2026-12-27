@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
+import { recordTraffic } from "./traffic.mjs";
 import { subscriber } from "./beta.mjs";
 
 export function Updates({ page = false }) {
@@ -32,6 +33,7 @@ export function Updates({ page = false }) {
         return;
       }
       set("done");
+      recordTraffic("form");
     } catch {
       fail("Couldn’t save your email. Please try again.");
       set("");
